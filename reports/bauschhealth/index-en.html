@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#17211E" />
+    <title>Bausch Health audit · QA por Sorpresa</title>
+    <meta name="description" content="Independent audit of Bausch Health: design, UX, conversion, accessibility, performance, and privacy. Overall score: 42/100." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #F7F3EC;
+            --card: #FFFDF9;
+            --ink: #17211E;
+            --muted: #5E6A64;
+            --line: #E2DCD0;
+            --copper: #B44A24;
+            --copper-d: #9C3F1E;
+            --teal: #0B6E77;
+            --teal-soft: #E3F0F1;
+            --copper-soft: #F7E7DE;
+            --red: #C0351F;
+            --green: #0E7C4F;
+            --gold: #C29436;
+            --water: #0E7C86;
+            --max: 1080px
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 16.5px;
+            line-height: 1.62
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        a {
+            color: var(--teal)
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 2px
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: .9em;
+            background: #F1EBDF;
+            border-radius: 4px;
+            padding: 1px 5px
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+
+        .topline {
+            background: var(--ink);
+            color: #EDE7DA;
+            font-size: 13px;
+            text-align: center;
+            padding: 9px 16px;
+            letter-spacing: .02em
+        }
+
+        .topline b {
+            color: #F0A589
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(247, 243, 236, .9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 13px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -.02em;
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand .sq {
+            width: 32px;
+            height: 32px;
+            background: var(--copper);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            flex: none
+        }
+
+        .brand small {
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-weight: 500;
+            font-size: 10.5px;
+            letter-spacing: .14em;
+            color: var(--muted);
+            text-transform: uppercase
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-left: auto
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .nav-links a:hover {
+            color: var(--copper)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--copper);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14.5px;
+            text-decoration: none;
+            padding: 11px 22px;
+            border: 1px solid var(--copper-d);
+            transition: background .12s, transform .12s;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: var(--copper-d)
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            border-color: var(--line)
+        }
+
+        .btn-ghost:hover {
+            background: #fff
+        }
+
+        button.btn {
+            font: inherit;
+            font-weight: 600;
+            line-height: normal
+        }
+
+        .rail {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 8px;
+            box-shadow: 0 10px 30px rgba(23, 33, 30, .10)
+        }
+
+        .rail a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 9px;
+            white-space: nowrap;
+            transition: background .12s, color .12s
+        }
+
+        .rail a .n {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .rail a .t {
+            max-width: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-width .22s ease, opacity .18s ease
+        }
+
+        .rail:hover a .t {
+            max-width: 150px;
+            opacity: 1
+        }
+
+        .rail a:hover {
+            background: var(--copper-soft);
+            color: var(--copper-d)
+        }
+
+        .rail a.active {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .rail a.active .n {
+            background: var(--copper);
+            border-color: var(--copper);
+            color: #fff
+        }
+
+        .hero {
+            padding: 70px 0 44px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .kicker {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--copper)
+        }
+
+        h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: clamp(38px, 5.4vw, 60px);
+            line-height: 1.02;
+            letter-spacing: -.03em;
+            margin-top: 14px;
+            max-width: 16ch
+        }
+
+        h1 span {
+            color: var(--copper)
+        }
+
+        .hero>p {
+            margin-top: 18px;
+            max-width: 56ch;
+            font-size: 18px;
+            color: #39433F
+        }
+
+        .hero .ctas {
+            display: flex;
+            gap: 14px;
+            margin-top: 26px;
+            flex-wrap: wrap
+        }
+
+        .hero-card {
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(23, 33, 30, .22)
+        }
+
+        .hero-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff
+        }
+
+        .hero-card ul {
+            list-style: none;
+            margin-top: 16px
+        }
+
+        .hero-card li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-top: 1px solid rgba(255, 255, 255, .14);
+            font-size: 14.5px;
+            color: #C7C0B2
+        }
+
+        .hero-card li b {
+            color: #F0A589;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .hero-card .foot {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #8F988F
+        }
+
+        .note {
+            margin-top: 24px;
+            background: var(--copper-soft);
+            border-left: 4px solid var(--copper);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            font-size: 15px;
+            color: #5A453A;
+            max-width: 60ch
+        }
+
+        .note b {
+            color: var(--ink)
+        }
+
+        section {
+            padding: 52px 0 0;
+            scroll-margin-top: 84px
+        }
+
+        .snum {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            font-size: 12.5px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal)
+        }
+
+        .snum::before {
+            content: "";
+            width: 26px;
+            height: 2px;
+            background: var(--teal)
+        }
+
+        h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: clamp(28px, 3.8vw, 42px);
+            line-height: 1.06;
+            letter-spacing: -.03em;
+            margin-top: 12px;
+            max-width: 24ch
+        }
+
+        h2.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center
+        }
+
+        h2 span {
+            color: var(--copper)
+        }
+
+        .sub {
+            color: var(--muted);
+            max-width: 62ch;
+            margin-top: 12px;
+            font-size: 16.5px
+        }
+
+        .sub.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 36px 34px;
+            margin-top: 22px;
+            box-shadow: 0 6px 22px rgba(23, 33, 30, .05)
+        }
+
+        .card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.01em
+        }
+
+        .article {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 34px;
+            margin-top: 18px
+        }
+
+        .article p {
+            color: #39433F
+        }
+
+        .article p+p {
+            margin-top: 14px
+        }
+
+        .drop::first-letter {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 56px;
+            line-height: .82;
+            float: left;
+            padding: 6px 12px 0 0;
+            color: var(--copper);
+            font-weight: 700
+        }
+
+        .pull {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border-radius: 14px;
+            padding: 22px 24px
+        }
+
+        .yesno {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 24px
+        }
+
+        .yn {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px
+        }
+
+        .yn h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--green);
+            color: var(--green)
+        }
+
+        .yn.no h3 {
+            border-bottom-color: var(--red);
+            color: var(--red)
+        }
+
+        .yn ul {
+            list-style: none;
+            margin-top: 6px
+        }
+
+        .yn li {
+            padding: 10px 0 10px 28px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+            font-size: 15px
+        }
+
+        .yn li:last-child {
+            border-bottom: 0
+        }
+
+        .yn li::before {
+            position: absolute;
+            left: 0;
+            font-weight: 700
+        }
+
+        .yn.yes li::before {
+            content: "✓";
+            color: var(--green)
+        }
+
+        .yn.no li::before {
+            content: "✕";
+            color: var(--red)
+        }
+
+        /* ===== Report additions ===== */
+
+        .report-hero {
+            padding-top: 56px
+        }
+
+        .report-hero h1 {
+            max-width: 18ch
+        }
+
+        .hero-lede {
+            margin-top: 18px;
+            max-width: 58ch;
+            font-size: 18px;
+            color: #39433F
+        }
+
+        .hero-lede strong {
+            color: var(--ink)
+        }
+
+        .score-card {
+            position: relative;
+            overflow: hidden
+        }
+
+        .score-card::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            right: -70px;
+            top: -70px;
+            background: rgba(194, 84, 45, .22);
+            pointer-events: none
+        }
+
+        .score-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            position: relative;
+            z-index: 1
+        }
+
+        .score-label {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #C7C0B2
+        }
+
+        .grade {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 44px;
+            line-height: .9;
+            color: #F0A589;
+            font-weight: 700
+        }
+
+        .score-dial {
+            width: 150px;
+            height: 150px;
+            margin: 16px auto 0;
+            border-radius: 50%;
+            background: conic-gradient(var(--copper) calc(var(--score) * 1%), rgba(255, 255, 255, .12) 0);
+            display: grid;
+            place-items: center;
+            position: relative
+        }
+
+        .score-dial::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            background: var(--ink);
+            border-radius: 50%
+        }
+
+        .score-dial>div {
+            position: relative;
+            z-index: 1;
+            text-align: center
+        }
+
+        .score-dial strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 46px;
+            line-height: 1;
+            color: #fff
+        }
+
+        .score-dial span {
+            font-size: 12px;
+            color: #C7C0B2
+        }
+
+        .score-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #C7C0B2;
+            position: relative;
+            z-index: 1
+        }
+
+        .score-card ul {
+            position: relative;
+            z-index: 1
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 8px
+        }
+
+        .metric {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 14px rgba(23, 33, 30, .04)
+        }
+
+        .metric-k {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .metric strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 28px;
+            line-height: 1.1;
+            margin-top: 4px;
+            letter-spacing: -.02em
+        }
+
+        .metric small {
+            display: block;
+            color: var(--muted);
+            font-size: 12.5px;
+            margin-top: 2px
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        .meta {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .meta span {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .meta b {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 14.5px;
+            margin-top: 3px;
+            line-height: 1.3
+        }
+
+        .score-panel {
+            display: grid;
+            grid-template-columns: .38fr .62fr;
+            gap: 28px;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 30px;
+            margin-top: 22px;
+            box-shadow: 0 8px 26px rgba(23, 33, 30, .06)
+        }
+
+        .score-summary {
+            text-align: center
+        }
+
+        .score-dial.big {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto
+        }
+
+        .score-dial.big strong {
+            font-size: 58px
+        }
+
+        .score-dial.big span {
+            font-size: 14px
+        }
+
+        .grade-line {
+            margin-top: 12px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            color: var(--muted)
+        }
+
+        .grade-line b {
+            color: var(--copper);
+            font-size: 24px;
+            margin-right: 4px
+        }
+
+        .cat-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .cat-row {
+            display: grid;
+            grid-template-columns: minmax(150px, 1.2fr) 2fr 34px;
+            gap: 12px;
+            align-items: center
+        }
+
+        .cat-row .cat-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.25
+        }
+
+        .cat-row .bar {
+            height: 8px;
+            background: #EFE9DE;
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .cat-row .bar i {
+            display: block;
+            height: 100%;
+            background: var(--copper);
+            border-radius: 99px
+        }
+
+        .cat-row.low .bar i {
+            background: var(--red)
+        }
+
+        .cat-row.high .bar i {
+            background: var(--teal)
+        }
+
+        .cat-row b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 13px;
+            text-align: right
+        }
+
+        .footnote {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 12.5px;
+            max-width: 80ch
+        }
+
+        .kill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .kill {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 6px 18px rgba(23, 33, 30, .04)
+        }
+
+        .kill .n {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            color: var(--copper)
+        }
+
+        .kill h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            line-height: 1.15;
+            margin-top: 8px;
+            letter-spacing: -.02em
+        }
+
+        .kill p {
+            color: var(--muted);
+            font-size: 14.5px;
+            margin-top: 10px
+        }
+
+        .kill-metric {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: baseline;
+            gap: 8px
+        }
+
+        .kill-metric b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 26px;
+            color: var(--copper);
+            line-height: 1
+        }
+
+        .kill-metric span {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .cat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .cat-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: 0 6px 18px rgba(23, 33, 30, .04);
+            scroll-margin-top: 92px
+        }
+
+        .cat-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-start
+        }
+
+        .cat-kicker {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal)
+        }
+
+        .cat-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 22px;
+            line-height: 1.15;
+            margin-top: 4px;
+            letter-spacing: -.02em
+        }
+
+        .cat-score {
+            flex: none;
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            background: var(--copper)
+        }
+
+        .cat-score.low {
+            background: var(--red)
+        }
+
+        .cat-score.mid {
+            background: var(--copper)
+        }
+
+        .cat-score.high {
+            background: var(--teal)
+        }
+
+        .cat-quote {
+            font-style: italic;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 14px;
+            font-size: 14.5px
+        }
+
+        .clean {
+            list-style: none;
+            margin-top: 14px
+        }
+
+        .clean li {
+            position: relative;
+            padding: 8px 0 8px 22px;
+            border-bottom: 1px dashed var(--line);
+            font-size: 14.8px;
+            color: #39433F
+        }
+
+        .clean li:last-child {
+            border-bottom: 0
+        }
+
+        .clean li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--copper);
+            font-weight: 700
+        }
+
+        .fix {
+            margin-top: 14px;
+            background: var(--copper-soft);
+            border-left: 4px solid var(--copper);
+            border-radius: 0 10px 10px 0;
+            padding: 12px 16px;
+            font-size: 14.2px;
+            color: #5A453A
+        }
+
+        .fix b {
+            color: var(--ink)
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .evidence {
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 22px rgba(23, 33, 30, .12)
+        }
+
+        .evidence .k {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #8F988F
+        }
+
+        .evidence strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 30px;
+            line-height: 1.1;
+            color: #F0A589;
+            margin-top: 6px
+        }
+
+        .evidence p {
+            font-size: 13px;
+            color: #C7C0B2;
+            margin-top: 4px
+        }
+
+        .table-hint {
+            display: none;
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+        .table-wrap {
+            margin-top: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--card)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+            vertical-align: top
+        }
+
+        th {
+            background: #F6F1E8;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        .sev {
+            display: inline-flex;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            white-space: nowrap
+        }
+
+        .sev.crit {
+            background: #FBE3DD;
+            color: #9C2A14
+        }
+
+        .sev.high {
+            background: #F7E7DE;
+            color: #9C3F1E
+        }
+
+        .sev.med {
+            background: #FBF0D8;
+            color: #7A5A18
+        }
+
+        .sev.ok {
+            background: #E1F2EA;
+            color: #0E7C4F
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px
+        }
+
+        .split .card {
+            margin-top: 0;
+            padding: 26px
+        }
+
+        .split h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            margin-bottom: 10px
+        }
+
+        .split p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--muted)
+        }
+
+        .tag.ok {
+            background: #E1F2EA;
+            border-color: #B7DCCB;
+            color: #0E7C4F
+        }
+
+        .tag.bad {
+            background: #FBE3DD;
+            border-color: #F0C4B8;
+            color: #9C2A14
+        }
+
+        .tag.warn {
+            background: #FBF0D8;
+            border-color: #E8D3A5;
+            color: #7A5A18
+        }
+
+        .consent {
+            margin-top: 14px;
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 16px;
+            padding: 24px 26px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            line-height: 1.4
+        }
+
+        .consent cite {
+            display: block;
+            margin-top: 10px;
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            color: #8F988F;
+            font-style: normal;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .quick-win {
+            margin-top: 22px;
+            background: var(--teal-soft);
+            border-left: 4px solid var(--teal);
+            border-radius: 0 12px 12px 0;
+            padding: 16px 20px;
+            color: #2C4A4B;
+            font-size: 15px
+        }
+
+        .quick-win b {
+            color: var(--teal)
+        }
+
+        .plan {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 18px
+        }
+
+        .action {
+            display: grid;
+            grid-template-columns: 54px 1fr;
+            gap: 18px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px 24px;
+            box-shadow: 0 5px 16px rgba(23, 33, 30, .04)
+        }
+
+        .action .num {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--ink);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .action h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            margin-top: 8px;
+            letter-spacing: -.01em
+        }
+
+        .action p {
+            color: var(--muted);
+            font-size: 14.5px;
+            margin-top: 4px
+        }
+
+        .badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        .badge.high {
+            background: #FBE3DD;
+            color: #9C2A14
+        }
+
+        .badge.med {
+            background: #FBF0D8;
+            color: #7A5A18
+        }
+
+        .badge.fast {
+            background: #E1F2EA;
+            color: #0E7C4F
+        }
+
+        .badge.slow {
+            background: #E3F0F1;
+            color: #0E7C86
+        }
+
+        .expected {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--line);
+            font-size: 13.5px;
+            color: var(--muted)
+        }
+
+        .expected b {
+            color: var(--ink)
+        }
+
+        .ba {
+            margin-top: 18px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--card)
+        }
+
+        .ba-head,
+        .ba-row {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr
+        }
+
+        .ba-head div {
+            padding: 13px 18px;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 15px
+        }
+
+        .ba-head .now {
+            background: var(--ink);
+            color: #EDE7DA
+        }
+
+        .ba-head .next {
+            background: var(--teal);
+            color: #fff
+        }
+
+        .ba-row {
+            border-top: 1px solid var(--line)
+        }
+
+        .ba-row div {
+            padding: 13px 18px;
+            font-size: 14.2px
+        }
+
+        .ba-row .now {
+            color: #6B5548;
+            background: #F6F1E8
+        }
+
+        .ba-row .next {
+            background: #F4FAFA
+        }
+
+        .ba-row .now::before {
+            content: "✕ ";
+            color: var(--copper);
+            font-weight: 700
+        }
+
+        .ba-row .next::before {
+            content: "✓ ";
+            color: var(--teal);
+            font-weight: 700
+        }
+
+        .positive-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .positive {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px
+        }
+
+        .positive .i {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            color: var(--teal)
+        }
+
+        .positive h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            margin-top: 4px
+        }
+
+        .positive p {
+            font-size: 13.8px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .source-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px
+        }
+
+        .source-list a {
+            font-size: 12.5px;
+            padding: 5px 10px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            background: var(--card);
+            text-decoration: none
+        }
+
+        .source-list a:hover {
+            border-color: var(--copper);
+            color: var(--copper-d)
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px
+        }
+
+        .visual-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 5px 16px rgba(23, 33, 30, .04)
+        }
+
+        .visual-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            letter-spacing: -.01em
+        }
+
+        .visual-card p {
+            color: var(--muted);
+            font-size: 13.5px;
+            margin-top: 4px
+        }
+
+        .viewport-demo {
+            position: relative;
+            height: 248px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 14px;
+            background: linear-gradient(160deg, #0B3B38 0%, #0B6E77 62%, #7FB9AE 100%);
+            color: #fff
+        }
+
+        .vd-page {
+            padding: 16px 16px 0
+        }
+
+        .vd-logo {
+            display: inline-block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 10px;
+            letter-spacing: .18em;
+            font-weight: 700;
+            color: #F0A589;
+            border: 1px solid rgba(255, 255, 255, .28);
+            border-radius: 5px;
+            padding: 3px 6px
+        }
+
+        .vd-h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            line-height: 1.12;
+            font-weight: 700;
+            margin-top: 12px;
+            max-width: 13ch;
+            letter-spacing: -.02em
+        }
+
+        .vd-cta {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #F0A589;
+            color: #17211E;
+            border-radius: 5px;
+            padding: 5px 10px
+        }
+
+        .vd-banner {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 56%;
+            background: rgba(23, 33, 30, .96);
+            border-top: 2px solid #F0A589;
+            padding: 14px 16px
+        }
+
+        .vd-banner b {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            color: #fff
+        }
+
+        .vd-banner span {
+            display: block;
+            font-size: 11px;
+            color: #C7C0B2;
+            margin-top: 4px;
+            line-height: 1.4
+        }
+
+        .vd-banner em {
+            display: inline-block;
+            margin-top: 8px;
+            font-style: normal;
+            font-size: 9.5px;
+            font-weight: 700;
+            background: #F0A589;
+            color: #17211E;
+            border-radius: 4px;
+            padding: 3px 7px
+        }
+
+        .scrollmap {
+            margin-top: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 16px 14px;
+            background: #FBF8F2
+        }
+
+        .sm-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .sm-head b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 13px;
+            color: var(--ink);
+            letter-spacing: 0;
+            text-transform: none
+        }
+
+        .sm-stop {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .sm-stop b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            color: var(--copper);
+            min-width: 80px
+        }
+
+        .sm-stop span {
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+        .sm-line {
+            width: 2px;
+            height: 26px;
+            margin: 4px 0 0 39px;
+            background: repeating-linear-gradient(to bottom, var(--copper) 0 4px, transparent 4px 8px)
+        }
+
+        .sm-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .final {
+            padding: 52px 0 0
+        }
+
+        .final .pull {
+            font-size: 24px;
+            padding: 28px 30px
+        }
+
+        .final-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px 24px
+        }
+
+        .final-cta p {
+            color: var(--muted);
+            font-size: 14.5px;
+            max-width: 62ch
+        }
+
+        .final-cta b {
+            color: var(--ink)
+        }
+
+        footer {
+            margin-top: 56px;
+            border-top: 1px solid var(--line);
+            padding: 26px 0 40px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        footer b {
+            color: var(--ink)
+        }
+
+        @media(max-width:1280px) {
+            .rail {
+                display: none
+            }
+        }
+
+        @media(max-width:980px) {
+
+            .metric-grid,
+            .evidence-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .positive-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .score-panel {
+                grid-template-columns: 1fr
+            }
+
+            .kill-grid {
+                grid-template-columns: 1fr
+            }
+
+            .split,
+            .visual-grid {
+                grid-template-columns: 1fr
+            }
+
+            .meta-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:880px) {
+            .nav-links {
+                display: none
+            }
+
+            .hero,
+            .article,
+            .yesno {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                padding-top: 46px
+            }
+
+            .card,
+            .side,
+            form {
+                padding: 26px 20px
+            }
+
+            .ba-head,
+            .ba-row {
+                grid-template-columns: 1fr
+            }
+
+            .ba-head .now {
+                display: none
+            }
+
+            .action {
+                grid-template-columns: 1fr
+            }
+
+            .action .num {
+                width: 38px;
+                height: 38px
+            }
+        }
+
+        @media(max-width:600px) {
+            body {
+                font-size: 16px
+            }
+
+            .metric-grid,
+            .evidence-grid,
+            .positive-grid,
+            .meta-grid {
+                grid-template-columns: 1fr
+            }
+
+            .nav {
+                flex-wrap: wrap
+            }
+
+            .nav .btn {
+                padding: 9px 14px;
+                font-size: 13px
+            }
+
+            .report-hero h1 {
+                font-size: clamp(34px, 9vw, 44px)
+            }
+
+            .score-panel {
+                padding: 22px 18px
+            }
+
+            .cat-row {
+                grid-template-columns: 1fr 34px
+            }
+
+            .cat-row .bar {
+                grid-column: 1 / -1;
+                grid-row: 2
+            }
+
+            .cat-row b {
+                grid-row: 1;
+                grid-column: 2
+            }
+
+            .cat-card {
+                padding: 22px 20px
+            }
+
+            .cat-top {
+                gap: 12px
+            }
+
+            .cat-score {
+                width: 48px;
+                height: 48px;
+                font-size: 17px
+            }
+
+            .action {
+                padding: 20px
+            }
+
+            .table-hint {
+                display: block
+            }
+
+            .table-wrap {
+                border-radius: 12px
+            }
+
+            .consent {
+                font-size: 16px
+            }
+
+            .final .pull {
+                font-size: 20px;
+                padding: 22px
+            }
+        }
+
+        @page {
+            margin: 14mm
+        }
+
+        @media print {
+
+            .rail,
+            header,
+            .topline,
+            .ctas,
+            .btn,
+            .quick-win {
+                display: none !important
+            }
+
+            body {
+                background: #fff;
+                font-size: 11pt
+            }
+
+            .wrap {
+                max-width: 100%;
+                padding: 0
+            }
+
+            .hero {
+                display: block;
+                padding: 0 0 20px
+            }
+
+            .hero-card,
+            .card,
+            .cat-card,
+            .kill,
+            .metric,
+            .evidence,
+            .action,
+            .positive,
+            .table-wrap,
+            .ba,
+            .score-panel,
+            .visual-card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .hero-card,
+            .evidence,
+            .consent,
+            .ba-head .now,
+            .ba-head .next,
+            .cat-score,
+            .action .num {
+                background: #fff !important;
+                color: #000 !important;
+                border: 1px solid #ccc
+            }
+
+            .hero-card h3,
+            .hero-card li,
+            .hero-card li b,
+            .hero-card .foot,
+            .score-label,
+            .score-caption,
+            .score-dial span,
+            .grade,
+            .evidence .k,
+            .evidence strong,
+            .evidence p,
+            .consent cite {
+                color: #000 !important
+            }
+
+            .score-card::after {
+                display: none
+            }
+
+            .score-dial {
+                background: conic-gradient(#C2542D calc(var(--score) * 1%), #ddd 0)
+            }
+
+            .score-dial::before {
+                background: #fff
+            }
+
+            .score-dial strong {
+                color: #000
+            }
+
+            h2,
+            h3 {
+                break-after: avoid
+            }
+
+            .cat-list,
+            .plan {
+                gap: 8px
+            }
+
+            a {
+                color: #000;
+                text-decoration: none
+            }
+        }
+    </style>
+    <style>
+        .skip {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 100;
+            background: var(--ink);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 0 0 8px 0;
+            font-weight: 600
+        }
+
+        .skip:focus {
+            left: 0
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px
+        }
+
+        .gallery figure {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px;
+            margin: 0;
+            box-shadow: 0 5px 16px rgba(23, 33, 30, .04)
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            display: block;
+            margin-top: 10px;
+            background: #fff
+        }
+
+        .gallery figcaption {
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin-top: 10px
+        }
+
+        .gallery .tag {
+            margin-bottom: 0
+        }
+
+        .method {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px
+        }
+
+        .method h3 {
+            margin-top: 0
+        }
+
+        @media (max-width: 800px) {
+            .gallery,
+            .method {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-score {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip" href="#top">Skip to content</a>
+
+    <div class="topline">Independent audit · <b>Bausch Health</b> · November 11, 2026 · Read-only · <a href="index.html" style="color:inherit;text-decoration:underline">Español</a></div>
+
+    <header>
+        <div class="nav">
+            <a class="brand" href="#top">
+                <span class="sq">QA</span>
+                <span>QA por Sorpresa<small>Audit report</small></span>
+            </a>
+            <nav class="nav-links" aria-label="Report links">
+                <a href="#resumen">Summary</a>
+                <a href="#puntuacion">Score</a>
+                <a href="#hallazgos">Kill shots</a>
+                <a href="#plan">Plan</a>
+            </nav>
+            <a class="nav-score" href="#puntuacion" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fff;background:var(--ink);padding:8px 12px;border-radius:8px;text-decoration:none;white-space:nowrap">42/100 · <b style="color:#F0A589">F</b></a>
+            <button class="btn btn-ghost" type="button" onclick="window.print()">Print</button>
+        </div>
+    </header>
+
+    <nav class="rail" aria-label="Report sections">
+        <a href="#resumen" data-sec="resumen"><span class="n">01</span><span class="t">Summary</span></a>
+        <a href="#puntuacion" data-sec="puntuacion"><span class="n">02</span><span class="t">Score</span></a>
+        <a href="#hallazgos" data-sec="hallazgos"><span class="n">03</span><span class="t">Kill shots</span></a>
+        <a href="#categorias" data-sec="categorias"><span class="n">04</span><span class="t">Categories</span></a>
+        <a href="#evidencias" data-sec="evidencias"><span class="n">05</span><span class="t">Evidence</span></a>
+        <a href="#plan" data-sec="plan"><span class="n">06</span><span class="t">Action plan</span></a>
+        <a href="#positivo" data-sec="positivo"><span class="n">07</span><span class="t">What works</span></a>
+        <a href="#metodologia" data-sec="metodologia"><span class="n">08</span><span class="t">Methodology</span></a>
+    </nav>
+
+    <main class="wrap" id="top">
+
+        <section class="hero report-hero">
+            <div>
+                <div class="kicker">Website Roast · Global pharma · Privacy, findability, and accessibility</div>
+                <h1>A clean corporate façade. <span>A broken layer of trust.</span></h1>
+                <p class="hero-lede">Independent audit of <strong>www.bauschhealth.com</strong>: design, UX,
+                    copy, conversion, accessibility, performance, and privacy. The brand is polished. Consent,
+                    search, and the keyboard betray it.</p>
+                <div class="ctas">
+                    <a class="btn" href="#hallazgos">See the 3 kill shots →</a>
+                    <a class="btn btn-ghost" href="#plan">Read the action plan</a>
+                    <button class="btn btn-ghost" type="button" onclick="window.print()">Print / PDF</button>
+                </div>
+                <div class="note"><b>Verdict:</b> Bausch Health has a website that looks global and behaves like a
+                    hostile funnel. It hides cookie rejection, cannot find its own news, and cannot be used with a
+                    keyboard. The overall score is 42/100 because the first impression is decided in the trust layer,
+                    not in the logo.</div>
+            </div>
+            <aside class="hero-card score-card" aria-label="Score summary">
+                <div class="score-card-top">
+                    <span class="score-label">Overall score</span>
+                    <span class="grade">F</span>
+                </div>
+                <div class="score-dial" style="--score:42" role="img" aria-label="Overall score: 42 out of 100, grade F">
+                    <div><strong>42</strong><span>/100</span></div>
+                </div>
+                <p class="score-caption">Brand 60. Trust 30. The average does not forgive.</p>
+                <ul>
+                    <li><span>Cookie rejection</span><b>display:none</b></li>
+                    <li><span>Tracking before consent</span><b>6 cookies</b></li>
+                    <li><span>Search for “cirrhosis”</span><b>8 PDFs · 0 news</b></li>
+                    <li><span>Keyboard navigation</span><b>broken</b></li>
+                    <li><span>Lighthouse performance</span><b>25</b></li>
+                </ul>
+                <div class="foot">Audited on 11/11/2026 · Chrome headless · 1440x1000 / 390x844</div>
+            </aside>
+        </section>
+
+        <div class="metric-grid" aria-label="Key metrics">
+            <div class="metric"><span class="metric-k">Overall score</span><strong>42/100</strong><small>F · weighted by business impact</small></div>
+            <div class="metric"><span class="metric-k">Lighthouse performance</span><strong>25</strong><small>LCP 5.7 s · CLS 0.504</small></div>
+            <div class="metric"><span class="metric-k">Search</span><strong>8 PDFs</strong><small>0 results for the 6 Nov 2026 news</small></div>
+            <div class="metric"><span class="metric-k">Accessibility</span><strong>86</strong><small>Lighthouse · keyboard and zoom broken</small></div>
+        </div>
+
+        <section id="resumen">
+            <span class="snum">01 · Executive summary</span>
+            <h2>The brand is not failing. <span>The layer that turns a brand into trust is.</span></h2>
+            <p class="sub">Bausch Health has identity, legal content, and a real corporate structure. The problem is the
+                journey: the user arrives, cookie rejection is hidden, they try to search and cannot find, and if they
+                use a keyboard they are locked out.</p>
+
+            <div class="meta-grid">
+                <div class="meta"><span>Site</span><b>www.bauschhealth.com</b></div>
+                <div class="meta"><span>Sector</span><b>Global pharma · 90 countries</b></div>
+                <div class="meta"><span>Stack</span><b>DNN · Cloudflare · consent CMP</b></div>
+                <div class="meta"><span>Audit</span><b>11/11/2026 · Chrome headless · 1440x1000 / 390x844</b></div>
+            </div>
+
+            <div class="card">
+                <div class="article">
+                    <div>
+                        <p class="drop">Bausch Health is a global pharmaceutical company with 90 countries, 7,000
+                            employees, and a portfolio that ranges from gastroenterology to vision care. The website
+                            tells that story with a clean palette and a classic corporate architecture. So far,
+                            correct.</p>
+                        <p>The problem appears in the first interaction: the cookie banner takes over the screen, hides
+                            the reject button, and starts tracking before the user chooses. Then search cannot find the
+                            November 6, 2026 news item, and <code>/search-results/</code> without a query returns 500.
+                            If the visitor uses a keyboard, the hamburger, the search icon, and the submenus do not
+                            respond.</p>
+                        <p>The site has a broad legal layer, a Careers page with concrete numbers, and a U.S. Product
+                            List with useful filters. The problem is not missing content. It is that the content sits
+                            behind a layer of friction and an architecture that does not distinguish patient,
+                            healthcare professional, investor, and press.</p>
+                        <p>The good news: the highest-impact fixes do not require a redesign. Honest consent, operable
+                            navigation, an indexed search, and security headers. That already changes the
+                            conversation.</p>
+                    </div>
+                    <div>
+                        <div class="pull">“The brand is polished. Trust is not. And trust is the first thing people
+                            buy.”</div>
+                        <div class="note" style="margin-top:18px"><b>The good news:</b> visual identity, the legal
+                            layer, Careers, and the U.S. Product List already exist. What is missing is consent that
+                            does not lie, search that finds, and navigation that does not exclude.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="yesno">
+                <div class="yn yes">
+                    <h3>What already works</h3>
+                    <ul>
+                        <li>Coherent visual identity and responsive layout without general overflow.</li>
+                        <li>Privacy, terms, ESG, misconduct reporting, patient assistance, and medical inquiry.</li>
+                        <li>Careers with concrete data: 7,000 people, 24 languages, 35 locations.</li>
+                        <li>U.S. Product List with filters and 13 rows; useful when you find it.</li>
+                        <li>HTTPS and 301 from HTTP to HTTPS; 67 of 68 internal URLs return 200.</li>
+                        <li>Server at 230 ms; the bottleneck is the front end, not the back end.</li>
+                    </ul>
+                </div>
+                <div class="yn no">
+                    <h3>What blocks trust</h3>
+                    <ul>
+                        <li>“Reject all” exists, but it is set to <code>display:none</code>.</li>
+                        <li>GA, Marketo, and Application Insights set cookies before consent.</li>
+                        <li>Search cannot find the 6 Nov 2026 news and <code>/search-results/</code> returns 500.</li>
+                        <li>Hamburger, search, and submenus cannot be used with a keyboard.</li>
+                        <li>Lighthouse performance 25; LCP 5.7 s and CLS 0.504.</li>
+                        <li>No HSTS, CSP, XFO, XCTO, Referrer-Policy, Permissions-Policy, or COOP.</li>
+                        <li>No accessibility statement; <code>/accessibility/</code> returns 404.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="puntuacion">
+            <span class="snum">02 · Score</span>
+            <h2>42/100. <span>Brand 60, trust 30.</span></h2>
+            <p class="sub">The overall score weighs business impact. It is not the arithmetic average of the eleven
+                categories. A clean logo does not compensate for a hidden rejection.</p>
+
+            <div class="score-panel">
+                <div class="score-summary">
+                    <div class="score-dial big" style="--score:42" role="img" aria-label="Overall score: 42 out of 100, grade F">
+                        <div><strong>42</strong><span>/100</span></div>
+                    </div>
+                    <div class="grade-line"><b>F</b> Fail with real assets</div>
+                </div>
+                <div class="cat-bars" aria-label="Score by category">
+                    <div class="cat-row low"><span class="cat-name">Hero &amp; first impression</span><div class="bar"><i style="width:44%"></i></div><b>44</b></div>
+                    <div class="cat-row low"><span class="cat-name">Message clarity</span><div class="bar"><i style="width:46%"></i></div><b>46</b></div>
+                    <div class="cat-row low"><span class="cat-name">CTA &amp; visibility</span><div class="bar"><i style="width:40%"></i></div><b>40</b></div>
+                    <div class="cat-row low"><span class="cat-name">Social proof &amp; trust</span><div class="bar"><i style="width:41%"></i></div><b>41</b></div>
+                    <div class="cat-row mid"><span class="cat-name">Design &amp; hierarchy</span><div class="bar"><i style="width:60%"></i></div><b>60</b></div>
+                    <div class="cat-row low"><span class="cat-name">UX, navigation &amp; IA</span><div class="bar"><i style="width:38%"></i></div><b>38</b></div>
+                    <div class="cat-row low"><span class="cat-name">Mobile experience</span><div class="bar"><i style="width:48%"></i></div><b>48</b></div>
+                    <div class="cat-row low"><span class="cat-name">Performance &amp; technical SEO</span><div class="bar"><i style="width:31%"></i></div><b>31</b></div>
+                    <div class="cat-row low"><span class="cat-name">Accessibility</span><div class="bar"><i style="width:45%"></i></div><b>45</b></div>
+                    <div class="cat-row low"><span class="cat-name">Security &amp; privacy</span><div class="bar"><i style="width:31%"></i></div><b>31</b></div>
+                    <div class="cat-row low"><span class="cat-name">Conversion &amp; friction</span><div class="bar"><i style="width:37%"></i></div><b>37</b></div>
+                </div>
+            </div>
+            <p class="footnote">Measured on 11/11/2026 at 1440x1000 desktop and 390x844 mobile, with Chrome headless,
+                Lighthouse, a crawl of 68 internal URLs, and inspection of DOM, cookies, consent, and keyboard.
+                Read-only. No penetration testing. <code>ir.bauschhealth.com</code> was not audited.</p>
+        </section>
+
+        <section id="hallazgos">
+            <span class="snum">03 · Critical findings</span>
+            <h2>Three things that <span>cost you more than a redesign.</span></h2>
+            <p class="sub">They are not polish details. They are decisions that affect who trusts, who finds, and who
+                can use the website.</p>
+
+            <div class="kill-grid">
+                <article class="kill">
+                    <div class="n">01 · PRIVACY</div>
+                    <h3>Rejection is hidden, and tracking does not wait.</h3>
+                    <p>The “Reject all” button exists in the DOM with <code>display:none</code>. The user only sees
+                        “Settings” and the X. Before consent, there are already GA, Marketo, and Application Insights
+                        cookies, plus requests to DoubleClick. After the hidden rejection and a reload, GA and
+                        DoubleClick remain.</p>
+                    <div class="kill-metric"><b>display:none</b><span>the reject button</span></div>
+                </article>
+                <article class="kill">
+                    <div class="n">02 · FINDABILITY</div>
+                    <h3>Search cannot find the content the site publishes.</h3>
+                    <p>“cirrhosis” returns eight old PDFs and PPTs and misses the November 6, 2026 news item.
+                        <code>/search-results/</code> without <code>q</code> returns 500. The search icon is not
+                        focusable. Products shows categories, not products.</p>
+                    <div class="kill-metric"><b>8 PDFs</b><span>0 recent news</span></div>
+                </article>
+                <article class="kill">
+                    <div class="n">03 · ACCESSIBILITY</div>
+                    <h3>Navigation does not work with a keyboard.</h3>
+                    <p>The hamburger is a <code>div</code> with <code>tabindex=-1</code>; the search icon is an
+                        <code>li</code>; submenus are hover-only; Tab jumps from Products to R&amp;D. The carousel
+                        rotates every 6 s with no pause, and zoom is blocked.</p>
+                    <div class="kill-metric"><b>tabindex=-1</b><span>the mobile hamburger</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="categorias">
+            <span class="snum">04 · Category analysis</span>
+            <h2>Eleven scores. <span>One clear pattern: solid façade, fragile trust.</span></h2>
+            <p class="sub">Each category includes the evidence, the diagnosis, and the concrete fix. No filler.</p>
+
+            <div class="cat-list">
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">01 · Hero &amp; first impression</span>
+                            <h3>Three messages, three H1s, and no quick answer.</h3>
+                        </div>
+                        <div class="cat-score low">44</div>
+                    </div>
+                    <p class="cat-quote">“The carousel does not say what Bausch Health sells; it says three different things and rotates before you choose.”</p>
+                    <ul class="clean">
+                        <li>The carousel launches three H1s and three messages: “Delivering on our commitments”, “Working at Bausch Health”, and “A Commitment to Innovation”. In three seconds you do not know whether you landed on a pharma company, a job board, or an annual report.</li>
+                        <li>It rotates every 6 seconds, with no pause and no respect for <code>prefers-reduced-motion</code>. The message you care about disappears while you read it.</li>
+                        <li>The photo is generic stock office and lab-coat imagery. The brand is there; the proof that a product or a patient is behind it is not.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> a static hero with one sentence that says what Bausch Health sells, who it helps, and what to do next. One primary CTA per audience.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">02 · Message clarity</span>
+                            <h3>Corporate purpose; little translation into product.</h3>
+                        </div>
+                        <div class="cat-score low">46</div>
+                    </div>
+                    <p class="cat-quote">“The visitor understands that Bausch Health wants to improve lives; they do not understand what it treats, for whom, or how to find a product.”</p>
+                    <ul class="clean">
+                        <li>The copy sells purpose, not competence: “enrich lives”, “relentless drive”, “delivering on our commitments”. A new visitor does not leave knowing which therapeutic areas the company covers.</li>
+                        <li>Products shows seven categories and zero product names. The U.S. Product List exists, but it is on another page and search does not rescue it.</li>
+                        <li>R&amp;D is reduced to two sections and a pipeline link. For a pharma company, R&amp;D is the credibility proof. Here it is a business card.</li>
+                        <li>In a Spanish-language session, the cookie banner appears in Spanish and the rest of the site stays in English. Localization starts and ends at the CMP.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> rewrite the hero with therapeutic categories and audiences; add a product search; give R&amp;D data, pipeline, and milestones.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">03 · CTA &amp; visibility</span>
+                            <h3>“More About Bausch Health” is not an action; it is an evasion.</h3>
+                        </div>
+                        <div class="cat-score low">40</div>
+                    </div>
+                    <p class="cat-quote">“The main CTA invites you to read more about the company, not to solve a problem.”</p>
+                    <ul class="clean">
+                        <li>The main CTA is “More About Bausch Health”. There is no top-level access for patients, healthcare professionals, investors, or press.</li>
+                        <li>Search is an <code>&lt;li class="serch-icon"&gt;</code> with an icon, no link and no button. It cannot be focused with Tab.</li>
+                        <li>Contact has a phone number, emails, and chat, but no general form. The chat widget covers text on mobile.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> three or four audience CTAs in the header; search as a real button; contact form; product CTA in the hero.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">04 · Social proof &amp; trust</span>
+                            <h3>The company talks about itself; no one else does.</h3>
+                        </div>
+                        <div class="cat-score low">41</div>
+                    </div>
+                    <p class="cat-quote">“The ticker and press releases are not social proof. They are the company applauding itself.”</p>
+                    <ul class="clean">
+                        <li>There are no patient stories, professional testimonials, awards, certifications, or external validation on the home page.</li>
+                        <li>The ticker shows NYSE:BHC $8.39 and TSX:BHC $11.96 without change or time. An investor does not know whether the data is from now or yesterday.</li>
+                        <li>The legal layer exists and is broad: privacy, terms, ESG, misconduct reporting, patient assistance, medical inquiry. It is buried in the footer and interior pages.</li>
+                        <li>There is no accessibility statement. <code>/accessibility/</code> and <code>/accessibility-statement/</code> return 404.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> trust bar with certifications, quality, compliance, patient assistance, and medical inquiry; ticker with time and change; accessibility statement.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">05 · Design &amp; hierarchy</span>
+                            <h3>Identity is there; photography and hierarchy are not.</h3>
+                        </div>
+                        <div class="cat-score mid">60</div>
+                    </div>
+                    <p class="cat-quote">“The palette is coherent. The photos look like any pharma company.”</p>
+                    <ul class="clean">
+                        <li>The blue, white, and gray palette and the typography are coherent. The brand looks polished.</li>
+                        <li>The photography is stock: office, lab coat, keyboard, meeting. It could be any pharma company.</li>
+                        <li>Products is a stack of gray and white blocks with seven categories and no products. The page reads like an accordion without an accordion.</li>
+                        <li>Lighthouse flags five contrast failures: the cookie settings button, the news heading, the product list link, and the stock prices. Sixteen decorative arrows use <code>alt="logo"</code>.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> real photography of plants, labs, and products; product cards; AA contrast; <code>alt=""</code> on decorative icons.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">06 · UX, navigation &amp; IA</span>
+                            <h3>The menu exists; the keyboard cannot use it.</h3>
+                        </div>
+                        <div class="cat-score low">38</div>
+                    </div>
+                    <p class="cat-quote">“Submenus open on hover. If you do not have a mouse, the categories do not exist.”</p>
+                    <ul class="clean">
+                        <li>Desktop submenus open on hover. When Products receives keyboard focus, the submenu stays at <code>display:none</code>; Tab jumps to R&amp;D.</li>
+                        <li>The mobile hamburger is a <code>div</code> with three spans, <code>tabindex=-1</code>, no role, no <code>aria-expanded</code>, and no label. When the menu opens, focus stays on <code>body</code>.</li>
+                        <li>Search cannot find what the site publishes: “cirrhosis” returns eight old PDFs and PPTs and misses the November 6, 2026 news item. <code>/search-results/</code> without <code>q</code> returns 500.</li>
+                        <li>The mobile privacy policy is 17,831 px tall with no table of contents. The site map has 54 links; the XML has 63. There is no patient, professional, and investor separation.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> menus with buttons and <code>aria-expanded</code>; focus management; indexed search; product finder; legal table of contents; audience hubs.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">07 · Mobile experience</span>
+                            <h3>The banner eats the first screen; the table eats the second.</h3>
+                        </div>
+                        <div class="cat-score low">48</div>
+                    </div>
+                    <p class="cat-quote">“297 px of banner, an 820 px table, and a chat that covers content.”</p>
+                    <ul class="clean">
+                        <li>The cookie banner takes 297 px of 844, 35% of the first screen. You only see “Settings” and the X; rejection is hidden.</li>
+                        <li>The hamburger is 30x30, the search input is 35.8 px high, and the banner X is 20x16. All are below 44x44.</li>
+                        <li>The U.S. Product List table is 820 px wide in a 390 viewport. Only two of six columns are visible, and there is no horizontal scroll indication.</li>
+                        <li>On Contact, the chat button floats over the Patient Assistance text. The footer is long but legible.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> compact banner with visible rejection; 44 px targets; table converted to cards; chat outside the content.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">08 · Performance &amp; technical SEO</span>
+                            <h3>Lighthouse 25. The server is fine; the front end needs help.</h3>
+                        </div>
+                        <div class="cat-score low">31</div>
+                    </div>
+                    <p class="cat-quote">“LCP 5.7 s, CLS 0.504, and TTI 17.5 s. The backend responds in 230 ms; the browser takes forever.”</p>
+                    <ul class="clean">
+                        <li>Lighthouse mobile: performance 25, FCP 4.4 s, LCP 5.7 s, TBT 670 ms, CLS 0.504, TTI 17.5 s, 1.6 MB.</li>
+                        <li>74% of LCP is spent in load delay. There are 2.6 s of render-blocking, 621 KiB of unused JS, 740 ms of third parties, and 34 short-cache assets. <code>Cache-Control: no-store</code> and an <code>unload</code> listener block bfcache. Lighthouse flags the footer logo as the layout shift culprit.</li>
+                        <li>SEO 92: the search clear link is not crawlable; the sitemap has 63 URLs, 33 with a 2022 <code>lastmod</code>; robots does not declare a sitemap; <code>/search-results/</code> is in the sitemap and returns 500; the 404 has no H1.</li>
+                        <li>The home page has no Organization JSON-LD, and <code>og:image</code> is the 319x31 logo SVG, not a social card. The title “Home | Bausch Health” does not say what the company does.</li>
+                        <li>Console: Application Insights 400 and a Bootstrap <code>TypeError</code> at <code>bootstrap.min.js:138</code>. Our passes also showed GTM, font, and Marketo timeouts.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> defer third parties, preload LCP, remove render-blocking, cache static assets, remove <code>unload</code>, fix the sitemap and robots, harden search-results, add JSON-LD and an OG image.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">09 · Accessibility</span>
+                            <h3>Lighthouse 86; the keyboard says otherwise.</h3>
+                        </div>
+                        <div class="cat-score low">45</div>
+                    </div>
+                    <p class="cat-quote">“A website that blocks zoom and hides focus is not accessible, even if Lighthouse smiles.”</p>
+                    <ul class="clean">
+                        <li>There is no <code>&lt;main&gt;</code> or <code>role="main"</code>, no skip link, and the viewport blocks zoom with <code>user-scalable=no, maximum-scale=1</code>.</li>
+                        <li>Keyboard broken: hamburger, search icon, and carousel dots are not focusable; submenus are hover-only; the carousel rotates every 6 s with no pause and ignores <code>prefers-reduced-motion</code>.</li>
+                        <li>Semantics: three H1s on the home page, H3 before H2 in news, H4 before H1 on Contact, two H1s on Search Results. Carousel indicators are <code>&lt;li&gt;&amp;nbsp;&lt;/li&gt;</code> with no name. Sixteen decorative images use <code>alt="logo"</code>.</li>
+                        <li>Contrast: five nodes fail, including the “Settings” button in the banner. Inline links are distinguished only by color.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> main and skip link; allow zoom; real buttons with names; carousel pause; heading order; <code>alt=""</code> on decorative images; AA contrast; visible focus.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">10 · Security &amp; privacy</span>
+                            <h3>HTTPS yes; consent and headers no.</h3>
+                        </div>
+                        <div class="cat-score low">31</div>
+                    </div>
+                    <p class="cat-quote">“The padlock is there. So is the tracking door, and it has no lock.”</p>
+                    <ul class="clean">
+                        <li>Missing HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and COOP. HTTPS and the 301 from HTTP to HTTPS work; header hygiene does not.</li>
+                        <li>Tracking starts before consent: <code>_ga</code>, <code>_gid</code>, <code>_gcl_au</code>, <code>_mkto_trk</code>, <code>ai_user</code>, <code>ai_session</code>, and requests to DoubleClick, Google Analytics, and Marketo on the first load.</li>
+                        <li>The “Reject all” button is in the DOM with <code>display:none</code>. The settings panel has optional toggles on and a single button, “Save + Exit”. The X closes the banner and leaves the cookies in place.</li>
+                        <li>The banner declares 23 third parties and promises to revoke consent with a bottom-left icon. In our test, after closing with the X, that icon stayed at <code>display:none</code>.</li>
+                        <li>After clicking the hidden rejection and reloading, <code>_ga</code> and <code>_gcl_au</code> cookies and GA and DoubleClick requests still appeared. The CMP stores a rejection, but the tags do not respect it.</li>
+                        <li>The cookie policy is an 83 KB PDF, not an HTML page. There is no accessibility statement.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> visible rejection at the same level; optional categories off; block tags until consent; delete cookies on rejection; security headers; accessibility statement.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">11 · Conversion &amp; friction</span>
+                            <h3>The first interaction is a dark pattern.</h3>
+                        </div>
+                        <div class="cat-score low">37</div>
+                    </div>
+                    <p class="cat-quote">“Before seeing the brand, the user already learned that this website will put obstacles in their way.”</p>
+                    <ul class="clean">
+                        <li>There is no clear next step: “More About Bausch Health” resolves nothing; finding a product requires knowing the category; search fails; contact requires calling or opening chat.</li>
+                        <li>The ticker without time or change adds noise, not trust. The cookie panel looks like a 2010 table with a white desert around it.</li>
+                        <li>The positives: Careers has concrete numbers and a clear CTA; the U.S. Product List has useful filters when you find it; Contact offers phone numbers and medical inquiry.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> frictionless consent; audience routes; product finder; form; ticker with context; redesign the cookie panel.</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="evidencias">
+            <span class="snum">05 · Evidence</span>
+            <h2>The numbers <span>behind the diagnosis.</span></h2>
+            <p class="sub">Everything below was measured or inspected. No “it feels slow”.</p>
+
+            <div class="evidence-grid">
+                <div class="evidence"><span class="k">Overall score</span><strong>42/100</strong><p>F. Brand 60, trust 30.</p></div>
+                <div class="evidence"><span class="k">Lighthouse performance</span><strong>25</strong><p>LCP 5.7 s · CLS 0.504 · TBT 670 ms.</p></div>
+                <div class="evidence"><span class="k">Cookie rejection</span><strong>display:none</strong><p>The user only sees “Settings” and the X.</p></div>
+                <div class="evidence"><span class="k">Search “cirrhosis”</span><strong>8 PDFs</strong><p>0 results for the 6 Nov 2026 news.</p></div>
+                <div class="evidence"><span class="k">Keyboard navigation</span><strong>0</strong><p>Accessible submenus; Tab jumps from Products to R&amp;D.</p></div>
+                <div class="evidence"><span class="k">Security headers</span><strong>0 of 7</strong><p>No HSTS, CSP, XFO, XCTO, Referrer-Policy, Permissions-Policy, or COOP.</p></div>
+                <div class="evidence"><span class="k">Mobile banner</span><strong>297/844</strong><p>35% of the first screen before reading the proposition.</p></div>
+                <div class="evidence"><span class="k">U.S. Product List</span><strong>820/390</strong><p>820 px table in a 390 viewport; only 2 of 6 columns.</p></div>
+            </div>
+
+            <div class="visual-grid">
+                <div class="visual-card">
+                    <h3>The first screen, occupied</h3>
+                    <p>The cookie banner takes 297 px of 844 on mobile. On desktop it takes 101 px. Rejection is not visible.</p>
+                    <div class="viewport-demo" aria-label="Schematic of the cookie banner taking over the first screen">
+                        <div class="vd-page">
+                            <span class="vd-logo">BAUSCH HEALTH</span>
+                            <div class="vd-h1">Delivering on our commitments</div>
+                            <span class="vd-cta">More About Bausch Health</span>
+                        </div>
+                        <div class="vd-banner">
+                            <b>Cookie banner</b>
+                            <span>297 px of 844 on mobile · 101 px on desktop</span>
+                            <em>Schematic · not a screenshot</em>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <h3>The search that cannot find</h3>
+                    <p>The query “cirrhosis” returns old documents and misses the latest news. Without a query, the page returns 500.</p>
+                    <div class="scrollmap">
+                        <div class="sm-head"><b>Search results</b><span>11/11/2026</span></div>
+                        <div class="sm-stop"><b>“cirrhosis”</b><span>8 PDFs and PPTs · 0 news from 6 Nov 2026</span></div>
+                        <div class="sm-line"></div>
+                        <div class="sm-stop"><b>/search-results/</b><span>without <code>q</code> · HTTP 500</span></div>
+                        <div class="sm-line"></div>
+                        <div class="sm-stop"><b>Search icon</b><span><code>li.serch-icon</code> · not focusable</span></div>
+                        <div class="sm-note">The content exists. Search cannot find it.</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="table-hint">On mobile, swipe the table horizontally to see all columns.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Check</th>
+                            <th>Result</th>
+                            <th>Severity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Consent</b></td>
+                            <td>“Reject all” set to <code>display:none</code>; 23 third parties; tracking before consent; after the hidden rejection and reload, GA and DoubleClick remain.</td>
+                            <td><span class="sev crit">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Search</b></td>
+                            <td>“cirrhosis” returns 8 PDFs/PPTs and misses the 6 Nov 2026 news; <code>/search-results/</code> without <code>q</code> returns 500.</td>
+                            <td><span class="sev crit">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Keyboard</b></td>
+                            <td>Hamburger <code>div tabindex=-1</code>; search icon <code>li</code>; submenus hover-only; Tab jumps from Products to R&amp;D.</td>
+                            <td><span class="sev crit">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Performance</b></td>
+                            <td>Lighthouse 25; LCP 5.7 s; CLS 0.504; TBT 670 ms; TTI 17.5 s; 1.6 MB; 2.6 s render-blocking; 621 KiB unused JS.</td>
+                            <td><span class="sev high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Headers</b></td>
+                            <td>Missing HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and COOP.</td>
+                            <td><span class="sev high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Accessibility</b></td>
+                            <td>No main or skip link; zoom blocked; 3 H1s; 16 <code>alt="logo"</code>; 5 contrast failures; carousel without pause.</td>
+                            <td><span class="sev high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Technical SEO</b></td>
+                            <td>Sitemap of 63 URLs, 33 with a 2022 <code>lastmod</code>; robots without a sitemap; 404 without H1; OG image is the logo SVG.</td>
+                            <td><span class="sev med">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Mobile</b></td>
+                            <td>Banner 297/844; hamburger 30x30; search 35.8 px; table 820/390; chat over Patient Assistance.</td>
+                            <td><span class="sev high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Legal</b></td>
+                            <td>Privacy, terms, ESG, misconduct reporting, patient assistance, and medical inquiry exist; no accessibility statement; cookies in a PDF.</td>
+                            <td><span class="sev med">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Technical base</b></td>
+                            <td>HTTPS and 301 from HTTP to HTTPS; 67 of 68 internal URLs return 200; server at 230 ms.</td>
+                            <td><span class="sev ok">OK</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="split">
+                <div class="card">
+                    <h3>Security headers</h3>
+                    <div class="tag-cloud">
+                        <span class="tag ok">HTTPS</span>
+                        <span class="tag ok">301 HTTP → HTTPS</span>
+                        <span class="tag bad">HSTS missing</span>
+                        <span class="tag bad">CSP missing</span>
+                        <span class="tag bad">X-Frame-Options missing</span>
+                        <span class="tag bad">X-Content-Type-Options missing</span>
+                        <span class="tag bad">Referrer-Policy missing</span>
+                        <span class="tag bad">Permissions-Policy missing</span>
+                        <span class="tag bad">COOP missing</span>
+                    </div>
+                    <p>There is a correct transport base, but the layer that limits injections, framing, and browser permissions is missing. On a site with tracking and contact data, it is not optional.</p>
+                </div>
+                <div class="card">
+                    <h3>Assets the website does not use</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">90 countries</span>
+                        <span class="tag">7,000 employees</span>
+                        <span class="tag">U.S. Product List</span>
+                        <span class="tag">Careers with data</span>
+                        <span class="tag">ESG and compliance</span>
+                        <span class="tag">Patient assistance</span>
+                        <span class="tag">Medical inquiry</span>
+                        <span class="tag">NYSE/TSX ticker</span>
+                    </div>
+                    <p>Each of these assets is a reason to trust. Today they are scattered across interior pages, with no story connecting them to the visitor and no CTA that puts them to work.</p>
+                </div>
+            </div>
+
+            <blockquote class="consent">display:none. The reject button exists, but the user cannot see it. The first experience of the website is a choice they cannot make.
+                <cite>CMP shadow DOM inspection · 11/11/2026</cite>
+            </blockquote>
+
+            <div class="gallery">
+                <figure>
+                    <span class="tag">Evidence · desktop 1440x1000</span>
+                    <img src="assets/home-desktop.png" width="1422" height="848" loading="lazy" alt="Bausch Health home on desktop: carousel with the message Delivering on our commitments and corporate navigation.">
+                    <figcaption>The home has identity and a clean palette. The hero does not say what the company sells or who it helps.</figcaption>
+                </figure>
+                <figure>
+                    <span class="tag">Evidence · cookie settings</span>
+                    <img src="assets/consent-settings.png" width="1422" height="848" loading="lazy" alt="Cookie settings panel with optional categories enabled and a single Save + Exit button.">
+                    <figcaption>Optional toggles are on by default. The only button is “Save + Exit”. There is no visible rejection.</figcaption>
+                </figure>
+                <figure>
+                    <span class="tag">Evidence · mobile 390x844</span>
+                    <img src="assets/home-mobile-banner.png" width="390" height="844" loading="lazy" alt="Bausch Health mobile home with the cookie banner taking 297 pixels of the first screen.">
+                    <figcaption>The banner takes 297 px of 844. Only “Settings” and the X are visible; rejection is hidden.</figcaption>
+                </figure>
+                <figure>
+                    <span class="tag">Evidence · search</span>
+                    <img src="assets/search-results.png" width="1422" height="848" loading="lazy" alt="Bausch Health search results for cirrhosis, with old PDF and PPT documents.">
+                    <figcaption>“cirrhosis” returns old documents and misses the 6 Nov 2026 news. The page duplicates the H1.</figcaption>
+                </figure>
+                <figure>
+                    <span class="tag">Evidence · mobile menu</span>
+                    <img src="assets/home-mobile-menu.png" width="390" height="844" loading="lazy" alt="Bausch Health mobile menu open, with the hamburger and search field.">
+                    <figcaption>The hamburger is a <code>div</code> with <code>tabindex=-1</code>. When the menu opens, focus stays on <code>body</code>.</figcaption>
+                </figure>
+                <figure>
+                    <span class="tag">Evidence · U.S. Product List</span>
+                    <img src="assets/usproducts-mobile.png" width="390" height="844" loading="lazy" alt="U.S. Product List table on mobile, with only two of six columns visible.">
+                    <figcaption>The table is 820 px in a 390 viewport. Only Product and Category are visible; there is no scroll indication.</figcaption>
+                </figure>
+                <figure>
+                    <span class="tag">Evidence · Products</span>
+                    <img src="assets/products.png" width="1422" height="848" loading="lazy" alt="Bausch Health Products page with seven categories and no product names.">
+                    <figcaption>Seven categories, zero product names. The U.S. Product List is on another page.</figcaption>
+                </figure>
+                <figure>
+                    <span class="tag">Evidence · 404</span>
+                    <img src="assets/404.png" width="1422" height="848" loading="lazy" alt="Bausch Health 404 page without an H1.">
+                    <figcaption>The 404 has no H1. It is a detail, but it adds to the pattern of careless semantics.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="plan">
+            <span class="snum">06 · Action plan</span>
+            <h2>Eight fixes. <span>First the ones that move the needle.</span></h2>
+            <p class="sub">Ordered by impact on trust and conversion, and by effort. Quick wins can ship this week; the
+                rest in two or three sprints.</p>
+
+            <div class="quick-win"><b>Quick wins:</b> visible rejection, security headers, accessibility statement,
+                ticker with time and change. They are configuration and content changes; they do not require a
+                redesign.</div>
+
+            <div class="plan">
+                <article class="action">
+                    <div class="num">01</div>
+                    <div>
+                        <div class="badges"><span class="badge high">High impact</span><span class="badge med">Medium effort</span></div>
+                        <h3>Honest consent</h3>
+                        <p>Visible rejection at the same level, optional categories off, tags blocked until consent,
+                            cookies deleted on rejection, and the revocation icon working.</p>
+                        <div class="expected"><b>What it moves:</b> removes legal risk and the hostile first
+                            impression. The user no longer feels the website is hiding the exit.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">02</div>
+                    <div>
+                        <div class="badges"><span class="badge high">High impact</span><span class="badge med">Medium effort</span></div>
+                        <h3>Operable navigation</h3>
+                        <p>Hamburger and search as real buttons, <code>aria-expanded</code>, focus management, keyboard
+                            submenus, carousel pause, and zoom allowed.</p>
+                        <div class="expected"><b>What it moves:</b> the website can be used without a mouse. Less
+                            exclusion, less abandonment, and an accessibility audit that does not start with an
+                            excuse.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">03</div>
+                    <div>
+                        <div class="badges"><span class="badge high">High impact</span><span class="badge med">Medium effort</span></div>
+                        <h3>Search and product finder</h3>
+                        <p>Index news and pages, harden <code>/search-results/</code>, add product search, and link the
+                            U.S. Product List from Products.</p>
+                        <div class="expected"><b>What it moves:</b> findability and conversion. Content stops hiding
+                            behind a search box that does not search.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">04</div>
+                    <div>
+                        <div class="badges"><span class="badge high">High impact</span><span class="badge fast">Quick effort</span></div>
+                        <h3>Security headers</h3>
+                        <p>HSTS, CSP, X-Frame-Options or <code>frame-ancestors</code>, X-Content-Type-Options,
+                            Referrer-Policy, Permissions-Policy, and COOP.</p>
+                        <div class="expected"><b>What it moves:</b> trust and basic compliance without touching the
+                            design. It is the invisible quick win that protects.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">05</div>
+                    <div>
+                        <div class="badges"><span class="badge high">High impact</span><span class="badge med">Heavy effort</span></div>
+                        <h3>Mobile performance</h3>
+                        <p>Defer third parties, preload LCP, remove render-blocking, cache static assets, remove
+                            <code>unload</code>, and fix CLS. Target: LCP &lt; 2.5 s, CLS &lt; 0.1, TBT &lt; 200 ms.</p>
+                        <div class="expected"><b>What it moves:</b> less mobile bounce and a first screen that does not
+                            take 5.7 s to appear.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">06</div>
+                    <div>
+                        <div class="badges"><span class="badge med">Medium impact</span><span class="badge fast">Quick effort</span></div>
+                        <h3>Accessibility cleanup</h3>
+                        <p>Main and skip link, heading order, alt text, contrast, labels, and visible focus. Test with
+                            keyboard and screen reader, not only Lighthouse.</p>
+                        <div class="expected"><b>What it moves:</b> move closer to WCAG AA and reduce legal risk. The
+                            website stops depending on the user having a mouse.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">07</div>
+                    <div>
+                        <div class="badges"><span class="badge med">Medium impact</span><span class="badge fast">Quick effort</span></div>
+                        <h3>Trust layer</h3>
+                        <p>Accessibility statement, ticker with time and change, certifications, patient assistance,
+                            medical inquiry, and ESG.</p>
+                        <div class="expected"><b>What it moves:</b> the home stops being only marketing. The visitor
+                            finds reasons to trust without opening five interior pages.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">08</div>
+                    <div>
+                        <div class="badges"><span class="badge med">Medium impact</span><span class="badge med">Heavy effort</span></div>
+                        <h3>Content and hero</h3>
+                        <p>Rewrite the hero, Products, and audience hubs. Real photography of plants, labs, and
+                            products.</p>
+                        <div class="expected"><b>What it moves:</b> clarity and conversion in the medium term. The brand
+                            starts to look like what it is, not a template with a ticker.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="positivo">
+            <span class="snum">07 · What already works</span>
+            <h2>You do not need to invent the brand. <span>You need to let people trust it and find it.</span></h2>
+
+            <div class="positive-grid">
+                <div class="positive">
+                    <div class="i">01 · IDENTITY</div>
+                    <h3>A coherent visual base</h3>
+                    <p>Blue, white, and gray palette, clean typography, and responsive layout without general overflow. The brand looks polished; the logo is not the problem.</p>
+                </div>
+                <div class="positive">
+                    <div class="i">02 · LEGAL</div>
+                    <h3>A broad compliance layer</h3>
+                    <p>Privacy, terms, ESG, misconduct reporting, patient assistance, and medical inquiry. The content exists; it needs to be put on the path.</p>
+                </div>
+                <div class="positive">
+                    <div class="i">03 · CAREERS</div>
+                    <h3>Concrete data and a clear CTA</h3>
+                    <p>7,000 people, 24 languages, 35 locations, and an “Explore Open Positions” that makes sense. It is the best-resolved page on the site.</p>
+                </div>
+                <div class="positive">
+                    <div class="i">04 · PRODUCTS</div>
+                    <h3>The U.S. Product List works</h3>
+                    <p>13 rows and filters by product, category, and classification. Useful when you find it; the problem is getting there.</p>
+                </div>
+                <div class="positive">
+                    <div class="i">05 · TECHNICAL BASE</div>
+                    <h3>HTTPS, 301, and 67/68 URLs</h3>
+                    <p>HTTP redirects to HTTPS with 301. The server responds in 230 ms. 67 of 68 internal URLs return 200; the exception is search-results.</p>
+                </div>
+                <div class="positive">
+                    <div class="i">06 · CONTENT</div>
+                    <h3>There is raw material</h3>
+                    <p>90 countries, 7,000 employees, news, ESG, investor relations, and a real catalog. The website is not empty; it is badly connected.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="metodologia">
+            <span class="snum">08 · Methodology</span>
+            <h2>How it was done <span>and what was not tested.</span></h2>
+            <div class="card">
+                <div class="method">
+                    <div>
+                        <h3>What was reviewed</h3>
+                        <ul>
+                            <li>Home, About, Products, R&amp;D, ESG, Newsroom, Careers, Contact, Privacy, U.S. Product List, Locations, search, 404, and cookie settings.</li>
+                            <li>Desktop 1440x1000 and mobile 390x844 with Chrome headless/Selenium.</li>
+                            <li>Lighthouse mobile; HTTP headers; crawl of 68 internal URLs; DOM, cookie, consent, and keyboard inspection.</li>
+                            <li>Search tests with “cirrhosis”; tracking before and after rejection; CMP shadow DOM review.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>What was not done</h3>
+                        <ul>
+                            <li>No pentest, load test, or server-side code audit.</li>
+                            <li>No forms submitted, no account created, and no data modified.</li>
+                            <li>No real screen reader; accessibility was measured with Lighthouse and manual review.</li>
+                            <li><code>ir.bauschhealth.com</code> and authenticated areas were not audited.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="footnote">Findings are a snapshot from 11/11/2026. The website is public and the audit was
+                    read-only. This document does not include credentials, user emails, or personal data. Screenshots are
+                    from the public website and contain no sensitive information.</p>
+            </div>
+        </section>
+
+        <section class="final" id="final">
+            <div class="pull">Bausch Health does not need a prettier website. It needs a website that does not sabotage
+                the user. The brand is already there; trust is what is missing.</div>
+            <div class="final-cta">
+                <p><b>Do you want this level of detail for your website?</b><br>This report is a sample of the kind of
+                    audit I deliver: eleven categories, screenshots, evidence, and a prioritized action plan.</p>
+                <a class="btn" href="../../index.html#contacto">Request my 5 free issues →</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span><b>QA por Sorpresa</b> · Independent product, design, and trust audit.</span>
+            <span>Independent report · 11/11/2026 · Not affiliated with Bausch Health · Not indexed · © 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        const links = [...document.querySelectorAll('.rail a')];
+        const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    links.forEach(link => link.classList.toggle('active', link.dataset.sec === entry.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        secs.forEach(section => io.observe(section));
+    </script>
+
+</body>
+
+</html>

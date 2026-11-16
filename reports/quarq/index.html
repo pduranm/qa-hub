@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#17211E" />
+    <title>Informe de auditoría — Quarq Enterprise · QA por Sorpresa</title>
+    <meta name="description"
+        content="Auditoría independiente de diseño, UX, conversión, SEO y seguridad de quarqenterprise.com. Nota global: 52/100." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #F7F3EC;
+            --card: #FFFDF9;
+            --ink: #17211E;
+            --muted: #5E6A64;
+            --line: #E2DCD0;
+            --copper: #B44A24;
+            --copper-d: #9C3F1E;
+            --teal: #0B6E77;
+            --teal-soft: #E3F0F1;
+            --copper-soft: #F7E7DE;
+            --red: #C0351F;
+            --green: #0E7C4F;
+            --gold: #C29436;
+            --water: #0E7C86;
+            --max: 1080px
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 16.5px;
+            line-height: 1.62
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        a {
+            color: var(--teal)
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 2px
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: .9em;
+            background: #F1EBDF;
+            border-radius: 4px;
+            padding: 1px 5px
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+
+        .topline {
+            background: var(--ink);
+            color: #EDE7DA;
+            font-size: 13px;
+            text-align: center;
+            padding: 9px 16px;
+            letter-spacing: .02em
+        }
+
+        .topline b {
+            color: #F0A589
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(247, 243, 236, .9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 13px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -.02em;
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand .sq {
+            width: 32px;
+            height: 32px;
+            background: var(--copper);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            flex: none
+        }
+
+        .brand small {
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-weight: 500;
+            font-size: 10.5px;
+            letter-spacing: .14em;
+            color: var(--muted);
+            text-transform: uppercase
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-left: auto
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .nav-links a:hover {
+            color: var(--copper)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--copper);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14.5px;
+            text-decoration: none;
+            padding: 11px 22px;
+            border: 1px solid var(--copper-d);
+            transition: background .12s, transform .12s;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: var(--copper-d)
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            border-color: var(--line)
+        }
+
+        .btn-ghost:hover {
+            background: #fff
+        }
+
+        button.btn {
+            font: inherit;
+            font-weight: 600;
+            line-height: normal
+        }
+
+        .rail {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 8px;
+            box-shadow: 0 10px 30px rgba(23, 33, 30, .10)
+        }
+
+        .rail a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 9px;
+            white-space: nowrap;
+            transition: background .12s, color .12s
+        }
+
+        .rail a .n {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .rail a .t {
+            max-width: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-width .22s ease, opacity .18s ease
+        }
+
+        .rail:hover a .t {
+            max-width: 150px;
+            opacity: 1
+        }
+
+        .rail a:hover {
+            background: var(--copper-soft);
+            color: var(--copper-d)
+        }
+
+        .rail a.active {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .rail a.active .n {
+            background: var(--copper);
+            border-color: var(--copper);
+            color: #fff
+        }
+
+        .hero {
+            padding: 70px 0 44px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .kicker {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--copper)
+        }
+
+        h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: clamp(38px, 5.4vw, 60px);
+            line-height: 1.02;
+            letter-spacing: -.03em;
+            margin-top: 14px;
+            max-width: 16ch
+        }
+
+        h1 span {
+            color: var(--copper)
+        }
+
+        .hero>p {
+            margin-top: 18px;
+            max-width: 56ch;
+            font-size: 18px;
+            color: #39433F
+        }
+
+        .hero .ctas {
+            display: flex;
+            gap: 14px;
+            margin-top: 26px;
+            flex-wrap: wrap
+        }
+
+        .hero-card {
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(23, 33, 30, .22)
+        }
+
+        .hero-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff
+        }
+
+        .hero-card ul {
+            list-style: none;
+            margin-top: 16px
+        }
+
+        .hero-card li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-top: 1px solid rgba(255, 255, 255, .14);
+            font-size: 14.5px;
+            color: #C7C0B2
+        }
+
+        .hero-card li b {
+            color: #F0A589;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .hero-card .foot {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #8F988F
+        }
+
+        .note {
+            margin-top: 24px;
+            background: var(--copper-soft);
+            border-left: 4px solid var(--copper);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            font-size: 15px;
+            color: #5A453A;
+            max-width: 60ch
+        }
+
+        .note b {
+            color: var(--ink)
+        }
+
+        section {
+            padding: 52px 0 0;
+            scroll-margin-top: 84px
+        }
+
+        .snum {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            font-size: 12.5px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal)
+        }
+
+        .snum::before {
+            content: "";
+            width: 26px;
+            height: 2px;
+            background: var(--teal)
+        }
+
+        h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: clamp(28px, 3.8vw, 42px);
+            line-height: 1.06;
+            letter-spacing: -.03em;
+            margin-top: 12px;
+            max-width: 24ch
+        }
+
+        h2.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center
+        }
+
+        h2 span {
+            color: var(--copper)
+        }
+
+        .sub {
+            color: var(--muted);
+            max-width: 62ch;
+            margin-top: 12px;
+            font-size: 16.5px
+        }
+
+        .sub.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 36px 34px;
+            margin-top: 22px;
+            box-shadow: 0 6px 22px rgba(23, 33, 30, .05)
+        }
+
+        .card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.01em
+        }
+
+        .article {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 34px;
+            margin-top: 18px
+        }
+
+        .article p {
+            color: #39433F
+        }
+
+        .article p+p {
+            margin-top: 14px
+        }
+
+        .drop::first-letter {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 56px;
+            line-height: .82;
+            float: left;
+            padding: 6px 12px 0 0;
+            color: var(--copper);
+            font-weight: 700
+        }
+
+        .pull {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border-radius: 14px;
+            padding: 22px 24px
+        }
+
+        .yesno {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 24px
+        }
+
+        .yn {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px
+        }
+
+        .yn h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--green);
+            color: var(--green)
+        }
+
+        .yn.no h3 {
+            border-bottom-color: var(--red);
+            color: var(--red)
+        }
+
+        .yn ul {
+            list-style: none;
+            margin-top: 6px
+        }
+
+        .yn li {
+            padding: 10px 0 10px 28px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+            font-size: 15px
+        }
+
+        .yn li:last-child {
+            border-bottom: 0
+        }
+
+        .yn li::before {
+            position: absolute;
+            left: 0;
+            font-weight: 700
+        }
+
+        .yn.yes li::before {
+            content: "✓";
+            color: var(--green)
+        }
+
+        .yn.no li::before {
+            content: "✕";
+            color: var(--red)
+        }
+
+        /* ===== Report additions ===== */
+
+        .report-hero {
+            padding-top: 56px
+        }
+
+        .report-hero h1 {
+            max-width: 18ch
+        }
+
+        .hero-lede {
+            margin-top: 18px;
+            max-width: 58ch;
+            font-size: 18px;
+            color: #39433F
+        }
+
+        .hero-lede strong {
+            color: var(--ink)
+        }
+
+        .score-card {
+            position: relative;
+            overflow: hidden
+        }
+
+        .score-card::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            right: -70px;
+            top: -70px;
+            background: rgba(194, 84, 45, .22);
+            pointer-events: none
+        }
+
+        .score-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            position: relative;
+            z-index: 1
+        }
+
+        .score-label {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #C7C0B2
+        }
+
+        .grade {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 44px;
+            line-height: .9;
+            color: #F0A589;
+            font-weight: 700
+        }
+
+        .score-dial {
+            width: 150px;
+            height: 150px;
+            margin: 16px auto 0;
+            border-radius: 50%;
+            background: conic-gradient(var(--copper) calc(var(--score) * 1%), rgba(255, 255, 255, .12) 0);
+            display: grid;
+            place-items: center;
+            position: relative
+        }
+
+        .score-dial::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            background: var(--ink);
+            border-radius: 50%
+        }
+
+        .score-dial>div {
+            position: relative;
+            z-index: 1;
+            text-align: center
+        }
+
+        .score-dial strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 46px;
+            line-height: 1;
+            color: #fff
+        }
+
+        .score-dial span {
+            font-size: 12px;
+            color: #C7C0B2
+        }
+
+        .score-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #C7C0B2;
+            position: relative;
+            z-index: 1
+        }
+
+        .score-card ul {
+            position: relative;
+            z-index: 1
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 8px
+        }
+
+        .metric {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 14px rgba(23, 33, 30, .04)
+        }
+
+        .metric-k {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .metric strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 28px;
+            line-height: 1.1;
+            margin-top: 4px;
+            letter-spacing: -.02em
+        }
+
+        .metric small {
+            display: block;
+            color: var(--muted);
+            font-size: 12.5px;
+            margin-top: 2px
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        .meta {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .meta span {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .meta b {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 14.5px;
+            margin-top: 3px;
+            line-height: 1.3
+        }
+
+        .score-panel {
+            display: grid;
+            grid-template-columns: .38fr .62fr;
+            gap: 28px;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 30px;
+            margin-top: 22px;
+            box-shadow: 0 8px 26px rgba(23, 33, 30, .06)
+        }
+
+        .score-summary {
+            text-align: center
+        }
+
+        .score-dial.big {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto
+        }
+
+        .score-dial.big strong {
+            font-size: 58px
+        }
+
+        .score-dial.big span {
+            font-size: 14px
+        }
+
+        .grade-line {
+            margin-top: 12px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            color: var(--muted)
+        }
+
+        .grade-line b {
+            color: var(--copper);
+            font-size: 24px;
+            margin-right: 4px
+        }
+
+        .cat-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .cat-row {
+            display: grid;
+            grid-template-columns: minmax(150px, 1.2fr) 2fr 34px;
+            gap: 12px;
+            align-items: center
+        }
+
+        .cat-row .cat-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.25
+        }
+
+        .cat-row .bar {
+            height: 8px;
+            background: #EFE9DE;
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .cat-row .bar i {
+            display: block;
+            height: 100%;
+            background: var(--copper);
+            border-radius: 99px
+        }
+
+        .cat-row.low .bar i {
+            background: var(--red)
+        }
+
+        .cat-row.high .bar i {
+            background: var(--teal)
+        }
+
+        .cat-row b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 13px;
+            text-align: right
+        }
+
+        .footnote {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 12.5px;
+            max-width: 80ch
+        }
+
+        .kill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .kill {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 6px 18px rgba(23, 33, 30, .04)
+        }
+
+        .kill .n {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            color: var(--copper)
+        }
+
+        .kill h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            line-height: 1.15;
+            margin-top: 8px;
+            letter-spacing: -.02em
+        }
+
+        .kill p {
+            color: var(--muted);
+            font-size: 14.5px;
+            margin-top: 10px
+        }
+
+        .kill-metric {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: baseline;
+            gap: 8px
+        }
+
+        .kill-metric b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 26px;
+            color: var(--copper);
+            line-height: 1
+        }
+
+        .kill-metric span {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .cat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .cat-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: 0 6px 18px rgba(23, 33, 30, .04);
+            scroll-margin-top: 92px
+        }
+
+        .cat-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-start
+        }
+
+        .cat-kicker {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal)
+        }
+
+        .cat-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 22px;
+            line-height: 1.15;
+            margin-top: 4px;
+            letter-spacing: -.02em
+        }
+
+        .cat-score {
+            flex: none;
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            background: var(--copper)
+        }
+
+        .cat-score.low {
+            background: var(--red)
+        }
+
+        .cat-score.mid {
+            background: var(--copper)
+        }
+
+        .cat-score.high {
+            background: var(--teal)
+        }
+
+        .cat-quote {
+            font-style: italic;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 14px;
+            font-size: 14.5px
+        }
+
+        .clean {
+            list-style: none;
+            margin-top: 14px
+        }
+
+        .clean li {
+            position: relative;
+            padding: 8px 0 8px 22px;
+            border-bottom: 1px dashed var(--line);
+            font-size: 14.8px;
+            color: #39433F
+        }
+
+        .clean li:last-child {
+            border-bottom: 0
+        }
+
+        .clean li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--copper);
+            font-weight: 700
+        }
+
+        .fix {
+            margin-top: 14px;
+            background: var(--copper-soft);
+            border-left: 4px solid var(--copper);
+            border-radius: 0 10px 10px 0;
+            padding: 12px 16px;
+            font-size: 14.2px;
+            color: #5A453A
+        }
+
+        .fix b {
+            color: var(--ink)
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .evidence {
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 22px rgba(23, 33, 30, .12)
+        }
+
+        .evidence .k {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #8F988F
+        }
+
+        .evidence strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 30px;
+            line-height: 1.1;
+            color: #F0A589;
+            margin-top: 6px
+        }
+
+        .evidence p {
+            font-size: 13px;
+            color: #C7C0B2;
+            margin-top: 4px
+        }
+
+        .table-hint {
+            display: none;
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+        .table-wrap {
+            margin-top: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--card)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+            vertical-align: top
+        }
+
+        th {
+            background: #F6F1E8;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        .sev {
+            display: inline-flex;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            white-space: nowrap
+        }
+
+        .sev.crit {
+            background: #FBE3DD;
+            color: #9C2A14
+        }
+
+        .sev.high {
+            background: #F7E7DE;
+            color: #9C3F1E
+        }
+
+        .sev.med {
+            background: #FBF0D8;
+            color: #7A5A18
+        }
+
+        .sev.ok {
+            background: #E1F2EA;
+            color: #0E7C4F
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px
+        }
+
+        .split .card {
+            margin-top: 0;
+            padding: 26px
+        }
+
+        .split h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            margin-bottom: 10px
+        }
+
+        .split p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--muted)
+        }
+
+        .tag.ok {
+            background: #E1F2EA;
+            border-color: #B7DCCB;
+            color: #0E7C4F
+        }
+
+        .tag.bad {
+            background: #FBE3DD;
+            border-color: #F0C4B8;
+            color: #9C2A14
+        }
+
+        .tag.warn {
+            background: #FBF0D8;
+            border-color: #E8D3A5;
+            color: #7A5A18
+        }
+
+        .consent {
+            margin-top: 14px;
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 16px;
+            padding: 24px 26px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            line-height: 1.4
+        }
+
+        .consent cite {
+            display: block;
+            margin-top: 10px;
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            color: #8F988F;
+            font-style: normal;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .quick-win {
+            margin-top: 22px;
+            background: var(--teal-soft);
+            border-left: 4px solid var(--teal);
+            border-radius: 0 12px 12px 0;
+            padding: 16px 20px;
+            color: #2C4A4B;
+            font-size: 15px
+        }
+
+        .quick-win b {
+            color: var(--teal)
+        }
+
+        .plan {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 18px
+        }
+
+        .action {
+            display: grid;
+            grid-template-columns: 54px 1fr;
+            gap: 18px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px 24px;
+            box-shadow: 0 5px 16px rgba(23, 33, 30, .04)
+        }
+
+        .action .num {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--ink);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .action h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            margin-top: 8px;
+            letter-spacing: -.01em
+        }
+
+        .action p {
+            color: var(--muted);
+            font-size: 14.5px;
+            margin-top: 4px
+        }
+
+        .badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        .badge.high {
+            background: #FBE3DD;
+            color: #9C2A14
+        }
+
+        .badge.med {
+            background: #FBF0D8;
+            color: #7A5A18
+        }
+
+        .badge.fast {
+            background: #E1F2EA;
+            color: #0E7C4F
+        }
+
+        .badge.slow {
+            background: #E3F0F1;
+            color: #0E7C86
+        }
+
+        .expected {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--line);
+            font-size: 13.5px;
+            color: var(--muted)
+        }
+
+        .expected b {
+            color: var(--ink)
+        }
+
+        .ba {
+            margin-top: 18px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--card)
+        }
+
+        .ba-head,
+        .ba-row {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr
+        }
+
+        .ba-head div {
+            padding: 13px 18px;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 15px
+        }
+
+        .ba-head .now {
+            background: var(--ink);
+            color: #EDE7DA
+        }
+
+        .ba-head .next {
+            background: var(--teal);
+            color: #fff
+        }
+
+        .ba-row {
+            border-top: 1px solid var(--line)
+        }
+
+        .ba-row div {
+            padding: 13px 18px;
+            font-size: 14.2px
+        }
+
+        .ba-row .now {
+            color: #6B5548;
+            background: #F6F1E8
+        }
+
+        .ba-row .next {
+            background: #F4FAFA
+        }
+
+        .ba-row .now::before {
+            content: "✕ ";
+            color: var(--copper);
+            font-weight: 700
+        }
+
+        .ba-row .next::before {
+            content: "✓ ";
+            color: var(--teal);
+            font-weight: 700
+        }
+
+        .positive-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .positive {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px
+        }
+
+        .positive .i {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            color: var(--teal)
+        }
+
+        .positive h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            margin-top: 4px
+        }
+
+        .positive p {
+            font-size: 13.8px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .source-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px
+        }
+
+        .source-list a {
+            font-size: 12.5px;
+            padding: 5px 10px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            background: var(--card);
+            text-decoration: none
+        }
+
+        .source-list a:hover {
+            border-color: var(--copper);
+            color: var(--copper-d)
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 14px
+        }
+
+        .visual-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 5px 16px rgba(23, 33, 30, .04)
+        }
+
+        .visual-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            letter-spacing: -.01em
+        }
+
+        .visual-card p {
+            color: var(--muted);
+            font-size: 13.5px;
+            margin-top: 4px
+        }
+
+        .viewport-demo {
+            position: relative;
+            height: 248px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 14px;
+            background: linear-gradient(160deg, #0B3B38 0%, #0B6E77 62%, #7FB9AE 100%);
+            color: #fff
+        }
+
+        .vd-page {
+            padding: 16px 16px 0
+        }
+
+        .vd-logo {
+            display: inline-block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 10px;
+            letter-spacing: .18em;
+            font-weight: 700;
+            color: #F0A589;
+            border: 1px solid rgba(255, 255, 255, .28);
+            border-radius: 5px;
+            padding: 3px 6px
+        }
+
+        .vd-h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            line-height: 1.12;
+            font-weight: 700;
+            margin-top: 12px;
+            max-width: 13ch;
+            letter-spacing: -.02em
+        }
+
+        .vd-cta {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #F0A589;
+            color: #17211E;
+            border-radius: 5px;
+            padding: 5px 10px
+        }
+
+        .vd-banner {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 56%;
+            background: rgba(23, 33, 30, .96);
+            border-top: 2px solid #F0A589;
+            padding: 14px 16px
+        }
+
+        .vd-banner b {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            color: #fff
+        }
+
+        .vd-banner span {
+            display: block;
+            font-size: 11px;
+            color: #C7C0B2;
+            margin-top: 4px;
+            line-height: 1.4
+        }
+
+        .vd-banner em {
+            display: inline-block;
+            margin-top: 8px;
+            font-style: normal;
+            font-size: 9.5px;
+            font-weight: 700;
+            background: #F0A589;
+            color: #17211E;
+            border-radius: 4px;
+            padding: 3px 7px
+        }
+
+        .scrollmap {
+            margin-top: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 16px 14px;
+            background: #FBF8F2
+        }
+
+        .sm-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .sm-head b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 13px;
+            color: var(--ink);
+            letter-spacing: 0;
+            text-transform: none
+        }
+
+        .sm-stop {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .sm-stop b {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            color: var(--copper);
+            min-width: 80px
+        }
+
+        .sm-stop span {
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+        .sm-line {
+            width: 2px;
+            height: 26px;
+            margin: 4px 0 0 39px;
+            background: repeating-linear-gradient(to bottom, var(--copper) 0 4px, transparent 4px 8px)
+        }
+
+        .sm-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .final {
+            padding: 52px 0 0
+        }
+
+        .final .pull {
+            font-size: 24px;
+            padding: 28px 30px
+        }
+
+        .final-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px 24px
+        }
+
+        .final-cta p {
+            color: var(--muted);
+            font-size: 14.5px;
+            max-width: 62ch
+        }
+
+        .final-cta b {
+            color: var(--ink)
+        }
+
+        footer {
+            margin-top: 56px;
+            border-top: 1px solid var(--line);
+            padding: 26px 0 40px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        footer b {
+            color: var(--ink)
+        }
+
+        @media(max-width:1280px) {
+            .rail {
+                display: none
+            }
+        }
+
+        @media(max-width:980px) {
+
+            .metric-grid,
+            .evidence-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .positive-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .score-panel {
+                grid-template-columns: 1fr
+            }
+
+            .kill-grid {
+                grid-template-columns: 1fr
+            }
+
+            .split,
+            .visual-grid {
+                grid-template-columns: 1fr
+            }
+
+            .meta-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:880px) {
+            .nav-links {
+                display: none
+            }
+
+            .hero,
+            .article,
+            .yesno {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                padding-top: 46px
+            }
+
+            .card,
+            .side,
+            form {
+                padding: 26px 20px
+            }
+
+            .ba-head,
+            .ba-row {
+                grid-template-columns: 1fr
+            }
+
+            .ba-head .now {
+                display: none
+            }
+
+            .action {
+                grid-template-columns: 1fr
+            }
+
+            .action .num {
+                width: 38px;
+                height: 38px
+            }
+        }
+
+        @media(max-width:600px) {
+            body {
+                font-size: 16px
+            }
+
+            .metric-grid,
+            .evidence-grid,
+            .positive-grid,
+            .meta-grid {
+                grid-template-columns: 1fr
+            }
+
+            .nav {
+                flex-wrap: wrap
+            }
+
+            .nav .btn {
+                padding: 9px 14px;
+                font-size: 13px
+            }
+
+            .report-hero h1 {
+                font-size: clamp(34px, 9vw, 44px)
+            }
+
+            .score-panel {
+                padding: 22px 18px
+            }
+
+            .cat-row {
+                grid-template-columns: 1fr 34px
+            }
+
+            .cat-row .bar {
+                grid-column: 1 / -1;
+                grid-row: 2
+            }
+
+            .cat-row b {
+                grid-row: 1;
+                grid-column: 2
+            }
+
+            .cat-card {
+                padding: 22px 20px
+            }
+
+            .cat-top {
+                gap: 12px
+            }
+
+            .cat-score {
+                width: 48px;
+                height: 48px;
+                font-size: 17px
+            }
+
+            .action {
+                padding: 20px
+            }
+
+            .table-hint {
+                display: block
+            }
+
+            .table-wrap {
+                border-radius: 12px
+            }
+
+            .consent {
+                font-size: 16px
+            }
+
+            .final .pull {
+                font-size: 20px;
+                padding: 22px
+            }
+        }
+
+        @page {
+            margin: 14mm
+        }
+
+        @media print {
+
+            .rail,
+            header,
+            .topline,
+            .ctas,
+            .btn,
+            .quick-win {
+                display: none !important
+            }
+
+            body {
+                background: #fff;
+                font-size: 11pt
+            }
+
+            .wrap {
+                max-width: 100%;
+                padding: 0
+            }
+
+            .hero {
+                display: block;
+                padding: 0 0 20px
+            }
+
+            .hero-card,
+            .card,
+            .cat-card,
+            .kill,
+            .metric,
+            .evidence,
+            .action,
+            .positive,
+            .table-wrap,
+            .ba,
+            .score-panel,
+            .visual-card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .hero-card,
+            .evidence,
+            .consent,
+            .ba-head .now,
+            .ba-head .next,
+            .cat-score,
+            .action .num {
+                background: #fff !important;
+                color: #000 !important;
+                border: 1px solid #ccc
+            }
+
+            .hero-card h3,
+            .hero-card li,
+            .hero-card li b,
+            .hero-card .foot,
+            .score-label,
+            .score-caption,
+            .score-dial span,
+            .grade,
+            .evidence .k,
+            .evidence strong,
+            .evidence p,
+            .consent cite {
+                color: #000 !important
+            }
+
+            .score-card::after {
+                display: none
+            }
+
+            .score-dial {
+                background: conic-gradient(#C2542D calc(var(--score) * 1%), #ddd 0)
+            }
+
+            .score-dial::before {
+                background: #fff
+            }
+
+            .score-dial strong {
+                color: #000
+            }
+
+            h2,
+            h3 {
+                break-after: avoid
+            }
+
+            .cat-list,
+            .plan {
+                gap: 8px
+            }
+
+            a {
+                color: #000;
+                text-decoration: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topline">Auditoría independiente · <b>Quarq Enterprise</b> · 27 de octubre de 2026 · Sin acceso al backend</div>
+
+    <header>
+        <div class="nav">
+            <a class="brand" href="#top">
+                <span class="sq">QA</span>
+                <span>QA por Sorpresa<small>Informe de auditoría</small></span>
+            </a>
+            <nav class="nav-links" aria-label="Enlaces del informe">
+                <a href="#resumen">Resumen</a>
+                <a href="#puntuacion">Puntuación</a>
+                <a href="#hallazgos">Hallazgos</a>
+                <a href="#plan">Plan</a>
+            </nav>
+            <button class="btn btn-ghost" type="button" onclick="window.print()">Imprimir</button>
+        </div>
+    </header>
+
+    <nav class="rail" aria-label="Secciones del informe">
+        <a href="#resumen" data-sec="resumen"><span class="n">01</span><span class="t">Resumen</span></a>
+        <a href="#puntuacion" data-sec="puntuacion"><span class="n">02</span><span class="t">Puntuación</span></a>
+        <a href="#hallazgos" data-sec="hallazgos"><span class="n">03</span><span class="t">Hallazgos</span></a>
+        <a href="#categorias" data-sec="categorias"><span class="n">04</span><span class="t">Categorías</span></a>
+        <a href="#evidencias" data-sec="evidencias"><span class="n">05</span><span class="t">Evidencias</span></a>
+        <a href="#plan" data-sec="plan"><span class="n">06</span><span class="t">Plan de acción</span></a>
+        <a href="#positivo" data-sec="positivo"><span class="n">07</span><span class="t">Lo que funciona</span></a>
+        <a href="#metodologia" data-sec="metodologia"><span class="n">08</span><span class="t">Metodología</span></a>
+    </nav>
+
+    <main class="wrap" id="top">
+
+        <section class="hero report-hero">
+            <div>
+                <div class="kicker">Website Roast · Design QA · Conversión · Confianza</div>
+                <h1>Una tecnología que limpia agua. <span>Una web que no sabe venderla.</span></h1>
+                <p class="hero-lede">Auditoría independiente de <strong>quarqenterprise.com</strong>: diseño, UX,
+                    copy, conversión, SEO técnico, accesibilidad y higiene de seguridad. El producto está patentado. La
+                    web, todavía no.</p>
+                <div class="ctas">
+                    <a class="btn" href="#plan">Ver el plan de acción →</a>
+                    <a class="btn btn-ghost" href="#puntuacion">Ver la puntuación</a>
+                </div>
+                <div class="note"><b>Veredicto:</b> Quarq tiene patentes, una planta experimental, casos reales y una
+                    identidad visual por encima de la media. Pero el visitante necesita 4.325 px para encontrar el
+                    contacto, los testimonios parecen de plantilla y el checkout está vacío. La confianza se gana en la
+                    primera pantalla, no en la página 12.</div>
+            </div>
+            <aside class="hero-card score-card" aria-label="Resumen de la puntuación">
+                <div class="score-card-top">
+                    <span class="score-label">Nota global</span>
+                    <span class="grade">D</span>
+                </div>
+                <div class="score-dial" style="--score:52">
+                    <div><strong>52</strong><span>/100</span></div>
+                </div>
+                <p class="score-caption">Producto de primera, web de plantilla.</p>
+                <ul>
+                    <li><span>CTA de contacto</span><b>4.325 px</b></li>
+                    <li><span>Banner de cookies</span><b>378/670 px</b></li>
+                    <li><span>H1 en el hero</span><b>3</b></li>
+                    <li><span>Testimonios creíbles</span><b>0</b></li>
+                </ul>
+                <div class="foot">Auditado el 27/10/2026 · Chromium · 912×670 / 390×844</div>
+            </aside>
+        </section>
+
+        <div class="metric-grid" aria-label="Métricas clave">
+            <div class="metric"><span class="metric-k">Puntuación</span><strong>52/100</strong><small>D · suspenso</small></div>
+            <div class="metric"><span class="metric-k">CTA de contacto</span><strong>4.325 px</strong><small>escritorio · 5.598 px móvil</small></div>
+            <div class="metric"><span class="metric-k">H1 en el hero</span><strong>3</strong><small>SEO 100 no lo detecta</small></div>
+            <div class="metric"><span class="metric-k">Accesibilidad</span><strong>94</strong><small>Lighthouse</small></div>
+        </div>
+
+        <section id="resumen">
+            <span class="snum">01 · Resumen ejecutivo</span>
+            <h2>La web no falla por diseño. <span>Falla por confianza y por flujo.</span></h2>
+            <p class="sub">Quarq no tiene un problema de producto. Tiene una web que parece una plantilla de agencia a
+                medio personalizar: la marca, las fotos y la tecnología están; lo que falta es un camino corto y
+                creíble hasta “Contactar”.</p>
+
+            <div class="meta-grid">
+                <div class="meta"><span>Sitio</span><b>quarqenterprise.com</b></div>
+                <div class="meta"><span>Sector</span><b>Depuración de aguas · tecnología ambiental</b></div>
+                <div class="meta"><span>Stack</span><b>Webflow · CDN · ecommerce de Webflow</b></div>
+                <div class="meta"><span>Auditoría</span><b>27/10/2026 · Chromium · 912×670 / 390×844</b></div>
+            </div>
+
+            <div class="card">
+                <div class="article">
+                    <div>
+                        <p class="drop">La primera impresión es buena: agua, verde, logo cuidado, fotografía de planta
+                            y un tono de empresa tecnológica. El problema llega cuando el visitante intenta responder a
+                            las tres preguntas que importan: qué hace exactamente Quarq, cuánto cuesta y cómo se
+                            contrata.</p>
+                        <p>El hero reparte su titular en tres H1 (“Mejor Sistema”, “Natural y Sostenible de”, “Depuración
+                            de aguas”) y ofrece un único CTA: “saber más”. No hay “Solicitar estudio”, no hay “Ver
+                            casos”, no hay teléfono. El contacto real aparece a 4.325 px en escritorio y 5.598 px en
+                            móvil; el banner de cookies ocupa 378 px de los 670 px de la primera pantalla.</p>
+                        <p>La página de Servicios contiene un bloque en inglés de una plantilla (“Scalable tools for
+                            rapid growth. Havana's scalable infrastructure…”) y el checkout público muestra un pedido de
+                            $0,00 sin método de envío. Los testimonios son nombres y cargos genéricos de empresas
+                            tecnológicas que no tienen relación con la depuración de aguas. Son tres señales de que la
+                            web se publicó antes de terminarla.</p>
+                        <p>La buena noticia: no hay que rehacer la empresa. Hay que rehacer el recorrido. Quarq ya tiene
+                            los activos que la mayoría de sus competidores no tiene: patentes, una planta experimental
+                            desde 2014, colaboración con Acuaes, UPC y el Ayuntamiento de Badajoz, y casos reales en
+                            cinco municipios. La web solo tiene que dejar de esconderlos.</p>
+                    </div>
+                    <div>
+                        <div class="pull">“Una empresa que depura agua no puede tener una web que ahogue al visitante en
+                            dudas.”</div>
+                        <div class="note" style="margin-top:18px"><b>La buena noticia:</b> la tecnología, los casos, los
+                            manuales técnicos y la identidad visual ya están. Lo que falta es un hero que venda, un CTA
+                            que se vea y una prueba social que no parezca comprada a granel.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="yesno">
+                <div class="yn yes">
+                    <h3>Lo que ya funciona</h3>
+                    <ul>
+                        <li>Tecnología patentada aQuarQ y planta experimental desde 2014.</li>
+                        <li>Casos reales: Puebla de Almenara, Almonacid, Hontanaya, Pozorrubio y Villafranco.</li>
+                        <li>Ocho manuales técnicos y un blog con contenido desde 2014.</li>
+                        <li>Identidad visual coherente y fotografía de proyecto.</li>
+                        <li>Contacto con foto, teléfono, email, dirección y promesa de 24 h.</li>
+                        <li>HTTPS, CDN de Webflow y Lighthouse SEO 100 / BP 100 / a11y 94.</li>
+                    </ul>
+                </div>
+                <div class="yn no">
+                    <h3>Lo que frena el contacto</h3>
+                    <ul>
+                        <li>CTA de contacto a 4.325 px; el hero solo dice “saber más”.</li>
+                        <li>Banner de cookies 378/670 px: tapa la primera pantalla.</li>
+                        <li>Testimonios de plantilla y redes que llevan a la home de LinkedIn/Facebook.</li>
+                        <li>Bloque en inglés en /servicios y checkout vacío en /checkout.</li>
+                        <li>Tres H1 y ausencia de CSP, XFO, XCTO, Referrer-Policy y Permissions-Policy.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="puntuacion">
+            <span class="snum">02 · Puntuación</span>
+            <h2>52/100. <span>Producto de primera, web de plantilla.</span></h2>
+            <p class="sub">La nota global pesa el impacto en negocio, no la media aritmética de las categorías. Lo
+                visual y lo técnico están por encima; lo que hace que alguien contacte, no.</p>
+
+            <div class="score-panel">
+                <div class="score-summary">
+                    <div class="score-dial big" style="--score:52">
+                        <div><strong>52</strong><span>/100</span></div>
+                    </div>
+                    <div class="grade-line"><b>D</b> Suspenso con activos reales</div>
+                </div>
+                <div class="cat-bars" aria-label="Puntuación por categoría">
+                    <div class="cat-row mid"><span class="cat-name">Hero &amp; primera impresión</span><div class="bar"><i style="width:60%"></i></div><b>60</b></div>
+                    <div class="cat-row mid"><span class="cat-name">Claridad del mensaje</span><div class="bar"><i style="width:50%"></i></div><b>50</b></div>
+                    <div class="cat-row low"><span class="cat-name">CTA y visibilidad</span><div class="bar"><i style="width:38%"></i></div><b>38</b></div>
+                    <div class="cat-row low"><span class="cat-name">Prueba social y confianza</span><div class="bar"><i style="width:30%"></i></div><b>30</b></div>
+                    <div class="cat-row high"><span class="cat-name">Diseño y jerarquía</span><div class="bar"><i style="width:72%"></i></div><b>72</b></div>
+                    <div class="cat-row mid"><span class="cat-name">UX y navegación</span><div class="bar"><i style="width:54%"></i></div><b>54</b></div>
+                    <div class="cat-row low"><span class="cat-name">Experiencia móvil</span><div class="bar"><i style="width:46%"></i></div><b>46</b></div>
+                    <div class="cat-row high"><span class="cat-name">Rendimiento y SEO técnico</span><div class="bar"><i style="width:70%"></i></div><b>70</b></div>
+                    <div class="cat-row mid"><span class="cat-name">Accesibilidad</span><div class="bar"><i style="width:66%"></i></div><b>66</b></div>
+                    <div class="cat-row low"><span class="cat-name">Seguridad y privacidad</span><div class="bar"><i style="width:42%"></i></div><b>42</b></div>
+                    <div class="cat-row low"><span class="cat-name">Conversión y fricción</span><div class="bar"><i style="width:36%"></i></div><b>36</b></div>
+                </div>
+            </div>
+            <p class="footnote">La nota global es una síntesis ponderada por impacto en conversión. Las notas por
+                categoría son orientativas y sirven para priorizar, no para promediar.</p>
+        </section>
+
+        <section id="hallazgos">
+            <span class="snum">03 · Hallazgos críticos</span>
+            <h2>Tres cosas que <span>te están costando contactos.</span></h2>
+            <p class="sub">No son detalles estéticos. Son obstáculos medibles entre el visitante y una conversación
+                comercial.</p>
+
+            <div class="kill-grid">
+                <article class="kill">
+                    <div class="n">01 · CONTACTO</div>
+                    <h3>El CTA de contacto vive a 4.325 px.</h3>
+                    <p>El hero solo ofrece “saber más”, un ancla al contenido. El CTA de contacto del flujo principal
+                        aparece a y≈4.325 px en escritorio y 5.598 px en móvil. En el camino, el banner de cookies ocupa
+                        378 de 670 px y tapa la primera pantalla.</p>
+                    <div class="kill-metric"><b>4.325 px</b><span>hasta el contacto real</span></div>
+                </article>
+                <article class="kill">
+                    <div class="n">02 · CONFIANZA</div>
+                    <h3>Los testimonios parecen de plantilla.</h3>
+                    <p>Emma Ramírez (BrightMetrics), Maria Rodriguez (CloudTech Innovations), Daniel Ripoll
+                        (InnovateHub)… Ninguno es un municipio, una EDAR o una ingeniería. Las citas describen a Quarq,
+                        no cuentan un resultado. Y los iconos de LinkedIn/Facebook llevan a la home de la red, no a un
+                        perfil.</p>
+                    <div class="kill-metric"><b>0</b><span>testimonios verificables</span></div>
+                </article>
+                <article class="kill">
+                    <div class="n">03 · ACABADO</div>
+                    <h3>La web se publicó antes de terminarla.</h3>
+                    <p>En /servicios hay un bloque en inglés de plantilla (“Scalable tools for rapid growth”). En
+                        /checkout se puede abrir un pedido de $0,00 sin producto ni envío. En el hero hay tres H1. Son
+                        tres restos de plantilla que gritan “esto no está revisado”.</p>
+                    <div class="kill-metric"><b>3</b><span>restos de plantilla visibles</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="categorias">
+            <span class="snum">04 · Análisis por categorías</span>
+            <h2>Once notas. <span>Un patrón claro.</span></h2>
+            <p class="sub">Cada categoría incluye la evidencia, el diagnóstico y el arreglo concreto. Sin relleno.</p>
+
+            <div class="cat-list">
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">01 · Hero &amp; primera impresión</span>
+                            <h3>El hero impresiona; la propuesta no aterriza.</h3>
+                        </div>
+                        <div class="cat-score mid">60</div>
+                    </div>
+                    <p class="cat-quote">“El hero impresiona, pero no dice a quién ayuda, con qué resultado ni qué hacer
+                        después.”</p>
+                    <ul class="clean">
+                        <li>Hero visual con agua, verde, logo y fotografía de planta. La identidad es fuerte; el
+                            titular, en cambio, se reparte en tres H1 (“Mejor Sistema”, “Natural y Sostenible de”,
+                            “Depuración de aguas”) y se lee como un eslogan, no como una promesa concreta.</li>
+                        <li>El único CTA del hero es “saber más”, un ancla a <code>#First</code>. No hay “Solicitar
+                            estudio”, “Ver casos” ni teléfono. El botón “Contactar” del menú es pequeño y compite con
+                            seis entradas y cuatro desplegables.</li>
+                        <li>El banner de cookies ocupa 378 px de un viewport de 670 px (56%). En la primera pantalla, el
+                            visitante ve antes el aviso legal que la propuesta de valor.</li>
+                        <li>Las cifras que podrían enganchar (“2.600.000.000 litros”, “+26%”) aparecen más abajo, sin
+                            fuente, periodo ni base de comparación. En el hero no hay ni un caso, ni un logo de cliente,
+                            ni una cifra con contexto.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> un solo H1 con resultado (“Depuramos aguas residuales de municipios con
+                        humedales flotantes, con hasta un 30% menos de inversión”), subtítulo con prueba, CTA
+                        “Solicitar estudio técnico” y secundario “Ver casos”. Banner de cookies compacto y fuera del
+                        hero. Un caso real o un logo con permiso en la primera pantalla.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">02 · Claridad del mensaje</span>
+                            <h3>Mucha tecnología; poca traducción a beneficio.</h3>
+                        </div>
+                        <div class="cat-score mid">50</div>
+                    </div>
+                    <p class="cat-quote">“El visitante entiende que hay plantas y patentes; no entiende cuánto cuesta,
+                        cuánto ahorra ni para quién es.”</p>
+                    <ul class="clean">
+                        <li>El copy es denso y autorreferencial: “Aplicamos Tecnologías Innovadoras y Sostenibles, para
+                            crear Procesos Eficientes…”. Son abstracciones con mayúsculas; falta el resultado concreto
+                            para un alcalde, un operador de EDAR o una ingeniería.</li>
+                        <li>Los números más potentes están dispersos y sin contexto: “30% de ahorro en inversión” y
+                            “70% de ahorro en operación y mantenimiento” en /about; “2.600.000.000 litros” y “+26%” en
+                            la home. No se explica el periodo, la base de cálculo ni si aplica a todos los proyectos.</li>
+                        <li>La oferta no está empaquetada: estaciones depuradoras, implantación de tamices, reposición,
+                            mantenimiento, estructura AQ3M y suministro de helófitas. Seis servicios sin un punto de
+                            entrada recomendado ni un “para municipios de X habitantes”.</li>
+                        <li>/servicios contiene un bloque en inglés de plantilla: “Scalable tools for rapid growth.
+                            Havana's scalable infrastructure empowers your business to expand without limits.” En una
+                            web de ingeniería española, eso destruye la credibilidad en dos segundos.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> reescribir el hero y los servicios alrededor de tres resultados
+                        (coste, cumplimiento y mantenimiento), añadir un bloque “para quién” (municipios de 200–2.000
+                        habitantes, operadores de EDAR, ingenierías), poner las cifras con fuente y periodo, eliminar el
+                        texto en inglés y añadir un “Cómo empezar” en tres pasos.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">03 · CTA y visibilidad</span>
+                            <h3>El contacto existe; el camino hasta él, no.</h3>
+                        </div>
+                        <div class="cat-score low">38</div>
+                    </div>
+                    <p class="cat-quote">“El botón de contacto existe, pero está a 4.325 px de scroll y compite con un
+                        menú de seis entradas.”</p>
+                    <ul class="clean">
+                        <li>El CTA de contacto del flujo principal está a y≈4.325 px en escritorio y 5.598 px en móvil.
+                            El CTA del hero, “saber más”, no es una conversión: es un ancla.</li>
+                        <li>El menú tiene seis entradas de primer nivel (Inicio, Empresa, Destacado, Aquarq, Centro de
+                            Ayuda, Páginas) con cuatro desplegables, más el icono de blog y el botón Contactar. La
+                            acción comercial se pierde entre navegación de catálogo.</li>
+                        <li>No hay CTA sticky ni barra de contacto persistente. En móvil, el usuario tiene que abrir el
+                            menú o recorrer casi siete pantallas para llamar o escribir.</li>
+                        <li>La página de contacto sí está bien resuelta: foto de Javier Carbonell, promesa de respuesta
+                            en 24 h, teléfono, email, dirección y formulario. El problema no es la página; es que la home
+                            no lleva a ella.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> CTA principal en el hero y en el header (“Solicitar estudio técnico”),
+                        botón sticky de contacto en móvil, CTA al final de cada caso y de cada servicio, y reducir el
+                        menú a cinco entradas. El teléfono y el email, clicables.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">04 · Prueba social y confianza</span>
+                            <h3>Los testimonios se leen como un relleno de plantilla.</h3>
+                        </div>
+                        <div class="cat-score low">30</div>
+                    </div>
+                    <p class="cat-quote">“Los nombres y cargos parecen de una plantilla de Webflow; las citas hablan de
+                        la empresa, no de un cliente.”</p>
+                    <ul class="clean">
+                        <li>/testimonial incluye a Emma Ramírez (Director at BrightMetrics), Maria Rodriguez (CTO of
+                            CloudTech Innovations), Daniel Ripoll (Director of Growth at InnovateHub), Belén Casado (COO
+                            at CloudSpan Solutions), Julia Herrera (CEO of Herrera Design Group) y José Hernández (CEO
+                            of TechWave Inc). Ninguno es un municipio, una EDAR, una ingeniería o una empresa del sector
+                            del agua.</li>
+                        <li>Las citas son descripciones de Quarq (“empresa de ingeniería que aplica la tecnología…”,
+                            “se destaca por su enfoque…”, “ha logrado desarrollar…”), no resultados en primera persona.
+                            Algunas ni siquiera son opiniones: son datos corporativos.</li>
+                        <li>No hay logos de clientes con nombre, enlaces a los proyectos, reseñas de Google, prensa o
+                            vídeo. El marquee de /servicios repite una colección de SVG genéricos sin nombres ni
+                            enlaces; no funciona como prueba social.</li>
+                        <li>Los iconos de LinkedIn y Facebook apuntan a <code>linkedin.com</code> y
+                            <code>facebook.com</code>, no a los perfiles de Quarq. Un clic lleva al visitante fuera de la
+                            web y a la portada de una red social.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> sustituir los seis testimonios por tres casos reales con nombre,
+                        cargo, municipio/empresa, foto, enlace al proyecto y resultado medible. Añadir logos con permiso,
+                        reseñas de Google o prensa, y enlazar los perfiles reales de Quarq. Si no hay testimonios
+                        verificables, es mejor no tener sección que tener una que parezca inventada.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">05 · Diseño y jerarquía</span>
+                            <h3>La identidad está; la jerarquía se pierde en el camino.</h3>
+                        </div>
+                        <div class="cat-score high">72</div>
+                    </div>
+                    <p class="cat-quote">“La identidad visual está por encima de la media; la jerarquía, no.”</p>
+                    <ul class="clean">
+                        <li>Paleta verde/agua, logo cuidado, fotografía de planta y un tono visual premium. Quarq parece
+                            una empresa más grande y más tecnológica que la media de su competencia.</li>
+                        <li>Pero la home es una secuencia larga de secciones parecidas (texto + imagen + texto + imagen)
+                            con “Saber más” repetido. No hay distinción visual clara entre “qué hacemos”, “prueba”,
+                            “tecnología” y “contacto”.</li>
+                        <li>El blog mezcla “Comunicación”, “Noticias”, “Información” y “Novedades”, y repite la misma
+                            imagen en varias tarjetas de convocatorias. Parece un volcado del CMS, no una página
+                            editorial.</li>
+                        <li>/servicios usa ilustraciones genéricas y un marquee de logos repetidos; el bloque en inglés
+                            rompe la coherencia visual y lingüística. El checkout, si se abre, es una página de Webflow
+                            en inglés con un pedido vacío.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> definir un ritmo de página claro (hero → prueba → servicios → casos →
+                        tecnología → contacto), un solo estilo de CTA principal, imágenes únicas para cada contenido y
+                        una sección de blog con portada editorial. Eliminar los bloques de plantilla y el marquee
+                        genérico.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">06 · UX y navegación</span>
+                            <h3>Seis entradas de menú para esconder una sola acción.</h3>
+                        </div>
+                        <div class="cat-score mid">54</div>
+                    </div>
+                    <p class="cat-quote">“La navegación está pensada para enseñar todo el catálogo, no para llevar al
+                        visitante a la siguiente decisión.”</p>
+                    <ul class="clean">
+                        <li>El menú superior tiene seis entradas de primer nivel y cuatro desplegables: Empresa
+                            (Nosotros, El Equipo), Destacado (Servicios, Proyectos), Aquarq (Tecnología, Material
+                            Vegetal, Tamiz, Producción) y Páginas (Blog, Testimonios, Contacto), más el icono de blog y
+                            el botón Contactar. Demasiada arquitectura para una empresa con una oferta clara.</li>
+                        <li>“Centro de Ayuda” suena a soporte para clientes existentes, pero contiene documentos
+                            técnicos descargables. El nombre no ayuda a encontrar los ocho manuales, que son un activo
+                            enorme.</li>
+                        <li>El blog tiene decenas de entradas, muchas de ellas convocatorias de junta general, y no
+                            ofrece búsqueda ni un artículo destacado. El contenido técnico valioso queda enterrado entre
+                            avisos corporativos.</li>
+                        <li>/checkout es accesible públicamente y muestra un pedido de $0,00, sin producto, sin método de
+                            envío y con formulario de pago. Aunque no esté enlazado, es un callejón sin salida que
+                            socava la confianza si alguien lo encuentra.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> reducir el menú a cinco entradas (Tecnología, Servicios, Proyectos,
+                        Conocimiento, Contacto), renombrar “Centro de Ayuda” a “Documentos técnicos”, añadir búsqueda y
+                        destacados al blog, eliminar o proteger /checkout y añadir breadcrumbs y un “siguiente paso” al
+                        final de cada página.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">07 · Experiencia móvil</span>
+                            <h3>En móvil, el hero se come la pantalla y el CTA se pierde.</h3>
+                        </div>
+                        <div class="cat-score low">46</div>
+                    </div>
+                    <p class="cat-quote">“En móvil, el banner de cookies y el hero se reparten la primera pantalla; el
+                        contacto queda a 5.598 px.”</p>
+                    <ul class="clean">
+                        <li>A 390×844, el CTA de contacto del flujo principal está a y≈5.598 px: casi siete pantallas de
+                            scroll. El visitante tiene que atravesar hero, tecnología, proyectos, FAQ y bloques
+                            repetidos.</li>
+                        <li>El banner de cookies medido en escritorio ocupa 378 de 670 px (56%). En móvil no se midió su
+                            altura exacta, pero el mismo aviso sigue siendo el primer obstáculo y tapa el hero y el
+                            CTA.</li>
+                        <li>El titular de tres líneas se convierte en un bloque alto; el menú pasa a hamburguesa y la
+                            acción “Contactar” no es sticky. Los párrafos largos y los desplegables añaden fricción.</li>
+                        <li>La página de contacto es la excepción: foto, teléfono, email, dirección y formulario. Si la
+                            home enviara ahí con un CTA claro, la experiencia móvil mejoraría de golpe.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> hero móvil con un H1, un CTA visible antes de hacer scroll y una barra
+                        sticky de “Llamar / Solicitar estudio”; banner de cookies compacto; reducir la altura del hero;
+                        probar a 390×844 y 360×640; hacer teléfono y email clicables; resumir los párrafos largos.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">08 · Rendimiento y SEO técnico</span>
+                            <h3>Lighthouse dice 100 en SEO; el HTML dice tres H1.</h3>
+                        </div>
+                        <div class="cat-score high">70</div>
+                    </div>
+                    <p class="cat-quote">“Lighthouse dice 100 en SEO, pero el hero tiene tres H1 y el rendimiento no se
+                        mide solo con una nota.”</p>
+                    <ul class="clean">
+                        <li>Lighthouse: accesibilidad 94, SEO 100 y Best Practices 100. Métricas observadas en este
+                            entorno (no benchmark): TTFB 1,23 s, carga 3,39 s y 53 peticiones.</li>
+                        <li>El hero usa tres H1. Lighthouse no lo penaliza, pero la estructura semántica sí importa:
+                            Google y los lectores de pantalla esperan un H1 que resuma la página, no tres fragmentos de
+                            eslogan.</li>
+                        <li>Positivo: Webflow, HTTPS, CDN, imágenes servidas desde el CDN y un blog con estructura
+                            estable. La base técnica no está rota; el problema es de contenido y de semántica.</li>
+                        <li>El blog mezcla decenas de “Convocatoria de la Junta General” con contenido técnico. Esa
+                            duplicidad diluye la autoridad temática y esconde los manuales y casos que sí diferencian a
+                            Quarq. /servicios, además, contiene texto en inglés de plantilla, malo para SEO y para
+                            confianza.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> un solo H1; títulos y metas únicas para cada servicio; enlazar desde el
+                        blog a los servicios y casos con anchors descriptivos; eliminar el bloque en inglés; añadir
+                        datos estructurados <code>Organization</code>, <code>Service</code> y
+                        <code>CaseStudy</code>; medir LCP/INP/CLS y comprimir imágenes.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">09 · Accesibilidad</span>
+                            <h3>Lighthouse 94; el documento sigue teniendo tres H1.</h3>
+                        </div>
+                        <div class="cat-score mid">66</div>
+                    </div>
+                    <p class="cat-quote">“Lighthouse le da 94, pero la estructura semántica y el banner de cookies siguen
+                        siendo un problema.”</p>
+                    <ul class="clean">
+                        <li>Lighthouse a11y 94. No se hizo una auditoría completa con axe ni pruebas con lector de
+                            pantalla; tómalo como una señal, no como un certificado.</li>
+                        <li>Tres H1 en el hero; enlaces “saber más” repetidos sin contexto; iconos sociales sin texto
+                            visible ni nombre accesible en el HTML renderizado.</li>
+                        <li>El banner de cookies ocupa el 56% del viewport. No se verificó si atrapa el foco o si ofrece
+                            un rechazo con la misma prominencia; conviene revisarlo con teclado.</li>
+                        <li>El formulario de contacto debe revisarse con labels asociados, mensajes de error y estados
+                            de foco. La página de contacto es clara visualmente, pero la accesibilidad del formulario no
+                            se probó a fondo.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> un H1; enlaces descriptivos (“Ver caso de Puebla de Almenara”);
+                        <code>aria-label</code> en los iconos sociales; botones de cookies con aceptar y rechazar de
+                        igual prominencia; gestión de foco; labels y errores en el formulario; prueba con teclado y
+                        lector de pantalla.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">10 · Seguridad y privacidad</span>
+                            <h3>HTTPS y Webflow, pero sin las cabeceras que frenan abusos.</h3>
+                        </div>
+                        <div class="cat-score low">42</div>
+                    </div>
+                    <p class="cat-quote">“HTTPS no es una estrategia de seguridad; faltan CSP, XFO, XCTO,
+                        Referrer-Policy y Permissions-Policy.”</p>
+                    <ul class="clean">
+                        <li>No se observaron <code>Content-Security-Policy</code>, <code>X-Frame-Options</code>,
+                            <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code> ni
+                            <code>Permissions-Policy</code>. En una web que recibe datos de contacto y tiene un checkout,
+                            son la base, no un extra.</li>
+                        <li>/checkout es público y muestra un pedido de $0,00 con formulario de pago. Aunque Webflow
+                            gestione el pago, una página de checkout vacía y accesible es una superficie de confusión y
+                            abuso. Debería estar protegida, noindex o eliminada.</li>
+                        <li>Los documentos legales existen como PDF (aviso legal, cookies y privacidad), lo cual es
+                            positivo. Falta revisar el consentimiento: el banner mide 378 px y no se auditó si permite
+                            rechazar por categorías con la misma facilidad que aceptar.</li>
+                        <li>No es un pentest: no hubo acceso al backend, no se enviaron formularios ni pagos. Los
+                            hallazgos son higiene y cumplimiento, no exploits.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> añadir CSP con los dominios de Webflow, XFO <code>SAMEORIGIN</code> o
+                        <code>DENY</code>, XCTO <code>nosniff</code>, Referrer-Policy
+                        <code>strict-origin-when-cross-origin</code> y Permissions-Policy; proteger /checkout; revisar
+                        el consentimiento granular; añadir <code>security.txt</code>; limitar el spam del formulario con
+                        captcha o honeypot.</div>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-top">
+                        <div>
+                            <span class="cat-kicker">11 · Conversión y fricción</span>
+                            <h3>Una empresa que vende proyectos complejos pide un “saber más”.</h3>
+                        </div>
+                        <div class="cat-score low">36</div>
+                    </div>
+                    <p class="cat-quote">“El visitante tiene que entender, confiar y contactar; la web solo le ofrece
+                        ‘saber más’.”</p>
+                    <ul class="clean">
+                        <li>El recorrido no está diseñado: hero con “saber más” → contenido largo → CTA de contacto a
+                            4.325 px. No hay “Solicitar estudio”, “Descargar ficha técnica” ni “Ver caso” en la primera
+                            pantalla.</li>
+                        <li>La oferta no distingue a los dos públicos principales: municipios/operadores de EDAR
+                            (necesitan cumplimiento, coste y mantenimiento) e ingenierías (necesitan especificaciones,
+                            AQ3M y helófitas). Un único formulario genérico para ambos.</li>
+                        <li>Los activos más vendibles —patentes, planta experimental, 2.600 millones de litros, casos en
+                            Puebla de Almenara, Almonacid, Hontanaya, Pozorrubio, India y Sierra Leona— no se usan como
+                            prueba en el recorrido. La ficha de Puebla de Almenara es una imagen y una línea; el resto es
+                            el mismo bloque de tecnología y FAQ del resto del sitio.</li>
+                        <li>El checkout vacío, los testimonios de plantilla, los enlaces sociales a la home y el bloque
+                            en inglés generan duda justo cuando el visitante decide si contacta.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> dos rutas (“Soy municipio/operador” y “Soy ingeniería”), formulario de
+                        tres campos “Solicitar estudio”, dossier técnico descargable, casos con métricas y testimonio,
+                        CTA después de cada sección, teléfono/calendario y página de gracias con siguientes pasos.</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="evidencias">
+            <span class="snum">05 · Evidencias</span>
+            <h2>Los números <span>que sostienen el diagnóstico.</span></h2>
+            <p class="sub">Todo lo que sigue se midió en navegador real. No son opiniones: son coordenadas, píxeles,
+                ratios y respuestas HTTP.</p>
+
+            <div class="evidence-grid">
+                <div class="evidence"><span class="k">CTA de contacto</span><strong>4.325 px</strong><p>Escritorio; 5.598 px en móvil. El hero solo ofrece “saber más”.</p></div>
+                <div class="evidence"><span class="k">Banner de cookies</span><strong>378/670 px</strong><p>56% de la primera pantalla ocupada por el aviso en escritorio.</p></div>
+                <div class="evidence"><span class="k">H1 en el hero</span><strong>3</strong><p>“Mejor Sistema” / “Natural y Sostenible de” / “Depuración de aguas”.</p></div>
+                <div class="evidence"><span class="k">Testimonios verificables</span><strong>0</strong><p>Seis nombres y cargos genéricos, sin municipio ni resultado.</p></div>
+            </div>
+
+            <div class="visual-grid">
+                <div class="visual-card">
+                    <h3>La primera pantalla, ocupada</h3>
+                    <p>El banner de cookies se come más de la mitad del viewport antes de que el visitante lea la
+                        propuesta.</p>
+                    <div class="viewport-demo" aria-label="Esquema del banner de cookies ocupando el 56% de la primera pantalla">
+                        <div class="vd-page">
+                            <span class="vd-logo">QUARQ</span>
+                            <div class="vd-h1">Mejor Sistema<br>Natural y Sostenible de<br>Depuración de aguas</div>
+                            <span class="vd-cta">saber más</span>
+                        </div>
+                        <div class="vd-banner">
+                            <b>Banner de cookies</b>
+                            <span>378 px de 670 px · 56% del viewport</span>
+                            <em>Esquema · no es una captura</em>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual-card">
+                    <h3>El scroll hasta contactar</h3>
+                    <p>El CTA de contacto no está en el hero ni en una barra fija. Está al final de un recorrido largo.</p>
+                    <div class="scrollmap">
+                        <div class="sm-head"><b>Recorrido principal</b><span>Chromium</span></div>
+                        <div class="sm-stop"><b>0 px</b><span>Hero · “saber más”</span></div>
+                        <div class="sm-line"></div>
+                        <div class="sm-stop"><b>4.325 px</b><span>Contacto · escritorio</span></div>
+                        <div class="sm-line"></div>
+                        <div class="sm-stop"><b>5.598 px</b><span>Contacto · móvil 390×844</span></div>
+                        <div class="sm-note">≈ 6,5 pantallas de escritorio · ≈ 6,6 pantallas de móvil</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="table-hint">En móvil, desliza la tabla horizontalmente para ver todas las columnas.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Comprobación</th>
+                            <th>Resultado</th>
+                            <th>Severidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>CTA de contacto</b></td>
+                            <td>4.325 px en escritorio y 5.598 px en móvil; el hero solo ofrece “saber más”.</td>
+                            <td><span class="sev crit">Crítico</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Banner de cookies</b></td>
+                            <td>378 px de 670 px (56% del viewport en escritorio); tapa hero y CTA.</td>
+                            <td><span class="sev crit">Crítico</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Testimonios</b></td>
+                            <td>Seis nombres/cargos genéricos; citas corporativas, no resultados de cliente.</td>
+                            <td><span class="sev high">Alto</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Servicios</b></td>
+                            <td>Bloque en inglés de plantilla: “Scalable tools for rapid growth…”.</td>
+                            <td><span class="sev high">Alto</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Checkout</b></td>
+                            <td>/checkout público con pedido de $0,00, sin producto ni método de envío.</td>
+                            <td><span class="sev high">Alto</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Redes sociales</b></td>
+                            <td>Los iconos apuntan a linkedin.com y facebook.com, no a perfiles de Quarq.</td>
+                            <td><span class="sev med">Medio</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>H1</b></td>
+                            <td>Tres H1 en el hero; SEO 100 no detecta el problema semántico.</td>
+                            <td><span class="sev med">Medio</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Headers de seguridad</b></td>
+                            <td>CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy ausentes.</td>
+                            <td><span class="sev high">Alto</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Lighthouse</b></td>
+                            <td>a11y 94, SEO 100, BP 100. TTFB 1,23 s, carga 3,39 s, 53 peticiones (entorno, no benchmark).</td>
+                            <td><span class="sev med">Medio</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Caso de éxito</b></td>
+                            <td>Puebla de Almenara: una imagen y una línea; sin métricas, testimonio ni CTA específico.</td>
+                            <td><span class="sev med">Medio</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Blog</b></td>
+                            <td>Decenas de entradas, muchas convocatorias corporativas; sin búsqueda ni destacados.</td>
+                            <td><span class="sev med">Medio</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Legal</b></td>
+                            <td>Aviso legal, cookies y privacidad en PDF; revisar consentimiento granular.</td>
+                            <td><span class="sev ok">OK</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="split">
+                <div class="card">
+                    <h3>Headers de seguridad</h3>
+                    <div class="tag-cloud">
+                        <span class="tag ok">HTTPS</span>
+                        <span class="tag ok">CDN Webflow</span>
+                        <span class="tag bad">CSP ausente</span>
+                        <span class="tag bad">X-Frame-Options ausente</span>
+                        <span class="tag bad">X-Content-Type-Options ausente</span>
+                        <span class="tag bad">Referrer-Policy ausente</span>
+                        <span class="tag bad">Permissions-Policy ausente</span>
+                    </div>
+                    <p>Hay una base correcta de transporte, pero falta la capa que limita inyecciones, framing y
+                        permisos del navegador. En una web con formulario y checkout, no es opcional.</p>
+                </div>
+                <div class="card">
+                    <h3>Activos que la web no aprovecha</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">Patente aQuarQ</span>
+                        <span class="tag">Planta experimental 2014</span>
+                        <span class="tag">5 casos reales</span>
+                        <span class="tag">8 manuales técnicos</span>
+                        <span class="tag">UPC / Acuaes / Ayuntamiento</span>
+                        <span class="tag">2.600 M litros</span>
+                        <span class="tag">30% ahorro inversión</span>
+                        <span class="tag">70% ahorro O&amp;M</span>
+                    </div>
+                    <p>Cada uno de estos activos es una razón para contactar. Hoy están repartidos en páginas
+                        interiores, sin enlaces desde el hero ni un relato que los conecte con el visitante.</p>
+                </div>
+            </div>
+
+            <blockquote class="consent">378 px de 670 px. El banner de cookies ocupa el 56% de la primera pantalla y se
+                convierte en la primera experiencia de la web.<cite>Medición en viewport 912×670 · Chromium · 27/10/2026</cite></blockquote>
+        </section>
+
+        <section id="plan">
+            <span class="snum">06 · Plan de acción</span>
+            <h2>Ocho arreglos. <span>Primero los que mueven la aguja.</span></h2>
+            <p class="sub">Ordenados por impacto en conversión y esfuerzo. Los quick wins se pueden ejecutar esta
+                semana; el resto, en dos o tres sprints.</p>
+
+            <div class="quick-win"><b>Quick wins:</b> un solo H1, CTA “Solicitar estudio” en el hero, banner de cookies
+                compacto, borrar el bloque en inglés, sustituir los testimonios de plantilla y arreglar los enlaces
+                sociales. Son cambios de contenido y configuración; no exigen rehacer la web.</div>
+
+            <div class="plan">
+                <article class="action">
+                    <div class="num">01</div>
+                    <div>
+                        <div class="badges"><span class="badge high">Impacto alto</span><span class="badge fast">Esfuerzo rápido</span></div>
+                        <h3>Poner el contacto en la primera pantalla</h3>
+                        <p>Sustituir “saber más” por “Solicitar estudio técnico” y añadir un botón de contacto
+                            persistente en el header y en móvil. El CTA actual no es una conversión: es un ancla.</p>
+                        <div class="expected"><b>Qué mueve:</b> menos scroll, más solicitudes y una acción clara para
+                            quien ya está convencido.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">02</div>
+                    <div>
+                        <div class="badges"><span class="badge high">Impacto alto</span><span class="badge med">Esfuerzo medio</span></div>
+                        <h3>Reemplazar la prueba social de plantilla</h3>
+                        <p>Tres testimonios de municipios, operadores o ingenierías con nombre, cargo, foto, proyecto y
+                            resultado. Logos con permiso, reseñas de Google o prensa. Enlazar los perfiles reales de
+                            Quarq, no la home de LinkedIn.</p>
+                        <div class="expected"><b>Qué mueve:</b> confianza inmediata; hoy la web pide contactar sin una
+                            sola opinión verificable de un cliente.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">03</div>
+                    <div>
+                        <div class="badges"><span class="badge high">Impacto alto</span><span class="badge fast">Esfuerzo rápido</span></div>
+                        <h3>Limpiar los restos de plantilla</h3>
+                        <p>Borrar el bloque en inglés de /servicios, el marquee de logos genéricos, los testimonios de
+                            plantilla y el checkout vacío (o protegerlo con <code>noindex</code> y acceso restringido).</p>
+                        <div class="expected"><b>Qué mueve:</b> credibilidad. Son los tres detalles que más rápido
+                            hacen pensar “esta web no está terminada”.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">04</div>
+                    <div>
+                        <div class="badges"><span class="badge high">Impacto alto</span><span class="badge med">Esfuerzo medio</span></div>
+                        <h3>Reescribir el hero y el mensaje</h3>
+                        <p>Un H1 con resultado, subtítulo con prueba y un bloque “para quién”. Traducir la tecnología a
+                            ahorro, cumplimiento y mantenimiento; poner las cifras con fuente y periodo.</p>
+                        <div class="expected"><b>Qué mueve:</b> claridad para un alcalde, un operador de EDAR o una
+                            ingeniería que no quiere descifrar un catálogo.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">05</div>
+                    <div>
+                        <div class="badges"><span class="badge high">Impacto alto</span><span class="badge med">Esfuerzo medio</span></div>
+                        <h3>Convertir los casos en páginas de venta</h3>
+                        <p>Puebla de Almenara hoy es una foto y una línea. Añadir habitantes, caudal, tecnología,
+                            resultados, foto, testimonio y CTA. Replicar en Almonacid, Hontanaya, Pozorrubio y
+                            Villafranco.</p>
+                        <div class="expected"><b>Qué mueve:</b> prueba concreta y una razón para pedir el siguiente
+                            proyecto.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">06</div>
+                    <div>
+                        <div class="badges"><span class="badge med">Impacto medio</span><span class="badge med">Esfuerzo medio</span></div>
+                        <h3>Simplificar la navegación</h3>
+                        <p>Cinco entradas, “Centro de Ayuda” renombrado a “Documentos técnicos”, búsqueda y destacados
+                            en el blog, breadcrumbs y un “siguiente paso” al final de cada página.</p>
+                        <div class="expected"><b>Qué mueve:</b> menos fricción y más probabilidad de que el visitante
+                            encuentre el manual o el caso que necesita.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">07</div>
+                    <div>
+                        <div class="badges"><span class="badge med">Impacto medio</span><span class="badge fast">Esfuerzo rápido</span></div>
+                        <h3>SEO técnico y accesibilidad</h3>
+                        <p>Un H1, títulos únicos, enlaces descriptivos, <code>aria-label</code> en iconos, foco visible,
+                            formularios con labels y errores, y datos estructurados <code>Organization</code>,
+                            <code>Service</code> y <code>CaseStudy</code>.</p>
+                        <div class="expected"><b>Qué mueve:</b> mejor lectura para Google y para lectores de pantalla;
+                            menos clics perdidos en “saber más”.</div>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">08</div>
+                    <div>
+                        <div class="badges"><span class="badge high">Impacto alto</span><span class="badge med">Esfuerzo medio</span></div>
+                        <h3>Seguridad y consentimiento</h3>
+                        <p>CSP, XFO, XCTO, Referrer-Policy y Permissions-Policy; consentimiento granular con rechazo
+                            real; proteger /checkout; revisar el spam del formulario.</p>
+                        <div class="expected"><b>Qué mueve:</b> cumplimiento, menos riesgo y una experiencia de
+                            consentimiento que no parece una emboscada.</div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="ba">
+                <div class="ba-head">
+                    <div class="now">Hoy</div>
+                    <div class="next">Objetivo</div>
+                </div>
+                <div class="ba-row"><div class="now">“Saber más” como único CTA</div><div class="next">“Solicitar estudio técnico” en el hero</div></div>
+                <div class="ba-row"><div class="now">Contacto a 4.325 px</div><div class="next">CTA visible y sticky</div></div>
+                <div class="ba-row"><div class="now">Testimonios de plantilla</div><div class="next">3 casos reales con métrica</div></div>
+                <div class="ba-row"><div class="now">Bloque en inglés en /servicios</div><div class="next">Copy en español y específico</div></div>
+                <div class="ba-row"><div class="now">Checkout vacío público</div><div class="next">Eliminado o protegido</div></div>
+                <div class="ba-row"><div class="now">Tres H1</div><div class="next">Un H1 semántico</div></div>
+                <div class="ba-row"><div class="now">Redes a la home</div><div class="next">Perfiles reales de Quarq</div></div>
+                <div class="ba-row"><div class="now">Headers ausentes</div><div class="next">CSP + XFO + XCTO + Referrer + Permissions</div></div>
+            </div>
+        </section>
+
+        <section id="positivo">
+            <span class="snum">07 · Lo que ya funciona</span>
+            <h2>No hay que inventar la tecnología. <span>Hay que dejar que se entienda.</span></h2>
+            <p class="sub">Quarq tiene activos que muchas empresas de su sector no tienen. El trabajo es de enfoque, no
+                de reinvención.</p>
+
+            <div class="positive-grid">
+                <div class="positive"><div class="i">01 · PRODUCTO</div><h3>aQuarQ, patentes y planta experimental</h3><p>Tecnología propia, planta experimental desde 2014 y colaboración con UPC, Acuaes y el Ayuntamiento de Badajoz.</p></div>
+                <div class="positive"><div class="i">02 · CASOS</div><h3>Proyectos reales en cinco municipios</h3><p>Puebla de Almenara, Almonacid, Hontanaya, Pozorrubio y Villafranco, además de experiencia internacional.</p></div>
+                <div class="positive"><div class="i">03 · CONOCIMIENTO</div><h3>Ocho manuales técnicos descargables</h3><p>Documentación de humedales, AQ3M, producción, dimensionamiento y mantenimiento. Un activo enorme para SEO y confianza.</p></div>
+                <div class="positive"><div class="i">04 · MARCA</div><h3>Identidad visual por encima de la media</h3><p>Paleta verde/agua, fotografía de planta y un tono premium que diferencia a Quarq de la competencia.</p></div>
+                <div class="positive"><div class="i">05 · CONTACTO</div><h3>Una página de contacto que sí funciona</h3><p>Foto del consejero delegado, promesa de 24 h, teléfono, email, dirección y formulario. Solo falta llevar tráfico ahí.</p></div>
+                <div class="positive"><div class="i">06 · BASE TÉCNICA</div><h3>Webflow, HTTPS y Lighthouse alto</h3><p>SEO 100, Best Practices 100 y accesibilidad 94. La base no está rota; el problema es de contenido y recorrido.</p></div>
+            </div>
+        </section>
+
+        <section id="metodologia">
+            <span class="snum">08 · Metodología</span>
+            <h2>Cómo se hizo <span>y qué no se probó.</span></h2>
+            <p class="sub">Para que nadie invente: esto es lo que se auditó, con qué herramientas y con qué límites.</p>
+
+            <div class="card">
+                <div class="article">
+                    <div>
+                        <h3>Qué se auditó</h3>
+                        <ul class="clean">
+                            <li>Home, /servicios, /proyectos, /testimonial, /contact/contacto, /about/nosotros,
+                                /blog, /help-center, el caso de Puebla de Almenara y /checkout.</li>
+                            <li>Navegador Chromium a 912×670 (escritorio) y 390×844 (móvil), con capturas, Lighthouse,
+                                red, headers, DOM y medición de scroll hasta el CTA.</li>
+                            <li>Revisión de 30 puntos: diseño, copy, CTA, confianza, UX, móvil, rendimiento, SEO,
+                                accesibilidad, seguridad y conversión.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Límites</h3>
+                        <ul class="clean">
+                            <li>No hubo acceso al backend, no se enviaron formularios ni se completó un pago. El checkout
+                                se observó, no se usó.</li>
+                            <li>No se probó en dispositivo físico; el análisis móvil es emulación a 390×844. No se hizo
+                                una auditoría completa con axe ni pruebas con lector de pantalla.</li>
+                            <li>Las métricas de tiempos son de este entorno, no un benchmark. Lighthouse no sustituye una
+                                prueba de rendimiento en campo.</li>
+                            <li>Los testimonios se evaluaron por nombres, cargos y contenido; no se verificó la identidad
+                                de cada persona. La conclusión es que parecen de plantilla, no una acusación de fraude.</li>
+                            <li>No es un pentest: los hallazgos de seguridad son higiene y cumplimiento, no exploits. No
+                                se probaron ataques ni se accedió a datos de terceros.</li>
+                            <li>Precios, contenidos y páginas pueden cambiar después de la fecha de auditoría.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="source-list">
+                    <a href="https://www.quarqenterprise.com/" target="_blank" rel="noopener">Home</a>
+                    <a href="https://www.quarqenterprise.com/servicios" target="_blank" rel="noopener">Servicios</a>
+                    <a href="https://www.quarqenterprise.com/proyectos" target="_blank" rel="noopener">Proyectos</a>
+                    <a href="https://www.quarqenterprise.com/testimonial" target="_blank" rel="noopener">Testimonios</a>
+                    <a href="https://www.quarqenterprise.com/contact/contacto" target="_blank" rel="noopener">Contacto</a>
+                    <a href="https://www.quarqenterprise.com/casos-de-exito/puebla-de-almenara" target="_blank" rel="noopener">Caso Puebla de Almenara</a>
+                    <a href="https://www.quarqenterprise.com/blog" target="_blank" rel="noopener">Blog</a>
+                    <a href="https://www.quarqenterprise.com/help-center" target="_blank" rel="noopener">Centro de Ayuda</a>
+                    <a href="https://www.quarqenterprise.com/checkout" target="_blank" rel="noopener">Checkout</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="final" id="final">
+            <div class="pull">Quarq tiene patentes, planta experimental y casos reales. La web tiene que dejar de
+                parecer una plantilla y empezar a parecer la empresa que ya es.</div>
+            <div class="final-cta">
+                <p><b>¿Quieres este nivel de detalle para tu web?</b><br>Este informe es una muestra del tipo de
+                    auditoría que entrego: 30 puntos, capturas, evidencias y un plan de acción priorizado.</p>
+                <a class="btn" href="../../index.html#contacto">Pedir mis 5 fallos gratis →</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span><b>QA por Sorpresa</b> — Reparar webs a medias, con honestidad.</span>
+            <span>Informe independiente · 27/10/2026 · No afiliado a Quarq Enterprise · © 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        const links = [...document.querySelectorAll('.rail a')];
+        const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    links.forEach(link => link.classList.toggle('active', link.dataset.sec === entry.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        secs.forEach(section => io.observe(section));
+    </script>
+
+</body>
+
+</html>

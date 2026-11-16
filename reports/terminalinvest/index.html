@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#17211E" />
+    <title>Auditoría — AITerminal · QA por Sorpresa</title>
+    <meta name="description"
+        content="Auditoría independiente de AITerminal: diseño, UX, conversión, accesibilidad y seguridad. Nota global: 54/100." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #F7F3EC;
+            --card: #FFFDF9;
+            --ink: #17211E;
+            --muted: #5E6A64;
+            --line: #E2DCD0;
+            --copper: #C2542D;
+            --copper-d: #9C3F1E;
+            --teal: #0B6E77;
+            --teal-soft: #E3F0F1;
+            --copper-soft: #F7E7DE;
+            --red: #C0351F;
+            --green: #0E7C4F;
+            --gold: #C29436;
+            --max: 1080px
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 16.5px;
+            line-height: 1.62;
+            -webkit-font-smoothing: antialiased
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        a {
+            color: var(--teal)
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 3px
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: .9em;
+            background: #F1EBDF;
+            border-radius: 4px;
+            padding: 1px 5px
+        }
+
+        .skip {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 100;
+            background: var(--ink);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 0 0 8px 0;
+            font-weight: 600
+        }
+
+        .skip:focus {
+            left: 0
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(247, 243, 236, .92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -.02em;
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand .sq {
+            width: 32px;
+            height: 32px;
+            background: var(--copper);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            flex: none
+        }
+
+        .brand small {
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-weight: 500;
+            font-size: 10.5px;
+            letter-spacing: .14em;
+            color: var(--muted);
+            text-transform: uppercase
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-left: auto
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .nav-links a:hover {
+            color: var(--copper)
+        }
+
+        .nav-score {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            color: #fff !important;
+            background: var(--ink);
+            padding: 8px 12px;
+            border-radius: 8px;
+            white-space: nowrap
+        }
+
+        .nav-score b {
+            color: #F0A589
+        }
+
+        .rail {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 8px;
+            box-shadow: 0 10px 30px rgba(23, 33, 30, .10)
+        }
+
+        .rail a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 9px;
+            white-space: nowrap;
+            transition: background .12s, color .12s
+        }
+
+        .rail a .n {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .rail a .t {
+            max-width: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-width .22s ease, opacity .18s ease
+        }
+
+        .rail:hover a .t {
+            max-width: 150px;
+            opacity: 1
+        }
+
+        .rail a:hover {
+            background: var(--copper-soft);
+            color: var(--copper-d)
+        }
+
+        .rail a.active {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .rail a.active .n {
+            background: var(--copper);
+            border-color: var(--copper);
+            color: #fff
+        }
+
+        .hero {
+            padding: 66px 0 42px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .kicker {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .kicker::before {
+            content: "";
+            width: 30px;
+            height: 2px;
+            background: var(--teal)
+        }
+
+        h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: clamp(38px, 5.4vw, 62px);
+            line-height: .98;
+            letter-spacing: -.045em;
+            margin-top: 16px;
+            max-width: 16ch
+        }
+
+        h1 span {
+            color: var(--copper)
+        }
+
+        .hero p {
+            margin-top: 20px;
+            color: #39433F;
+            font-size: 17px;
+            max-width: 58ch
+        }
+
+        .hero .ctas {
+            display: flex;
+            gap: 12px;
+            margin-top: 26px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--copper);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14.5px;
+            text-decoration: none;
+            padding: 12px 22px;
+            border: 1px solid var(--copper-d);
+            transition: background .12s, transform .12s;
+            cursor: pointer;
+            font-family: inherit
+        }
+
+        .btn:hover {
+            background: var(--copper-d)
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            border-color: var(--line)
+        }
+
+        .btn-ghost:hover {
+            background: #fff
+        }
+
+        .note {
+            margin-top: 24px;
+            background: var(--copper-soft);
+            border-left: 4px solid var(--copper);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            font-size: 15px;
+            color: #5A453A;
+            max-width: 60ch
+        }
+
+        .note b {
+            color: var(--ink)
+        }
+
+        .hero-card {
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(23, 33, 30, .22);
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -80px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(194, 84, 45, .28), transparent 70%);
+            pointer-events: none
+        }
+
+        .hero-card .card-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff;
+            position: relative
+        }
+
+        .score-top {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 18px;
+            position: relative
+        }
+
+        .score-dial {
+            --score: 54;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: conic-gradient(var(--copper) calc(var(--score) * 1%), rgba(255, 255, 255, .12) 0);
+            display: grid;
+            place-items: center;
+            position: relative;
+            flex: none
+        }
+
+        .score-dial::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            background: var(--ink)
+        }
+
+        .score-dial>div {
+            position: relative;
+            text-align: center
+        }
+
+        .score-dial strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 38px;
+            line-height: 1;
+            letter-spacing: -.04em;
+            color: #fff
+        }
+
+        .score-dial span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: #B7B1A2;
+            margin-top: 4px
+        }
+
+        .score-meta .grade {
+            display: inline-block;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            color: #fff;
+            background: var(--copper);
+            border-radius: 7px;
+            padding: 3px 9px;
+            letter-spacing: .04em
+        }
+
+        .score-meta p {
+            font-size: 13.5px;
+            color: #C7C0B2;
+            margin-top: 8px;
+            line-height: 1.45;
+            max-width: 22ch
+        }
+
+        .hero-card ul {
+            list-style: none;
+            margin-top: 18px;
+            position: relative
+        }
+
+        .hero-card li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, .14);
+            font-size: 14px;
+            color: #C7C0B2
+        }
+
+        .hero-card li b {
+            color: #F0A589;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            text-align: right
+        }
+
+        .hero-card .foot {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: #8F988F;
+            position: relative
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 8px
+        }
+
+        .metric {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px
+        }
+
+        .metric .k {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .metric strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 28px;
+            line-height: 1.1;
+            letter-spacing: -.03em;
+            margin-top: 6px
+        }
+
+        .metric small {
+            display: block;
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        section {
+            padding: 52px 0 0
+        }
+
+        .snum {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 600;
+            font-size: 12.5px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal)
+        }
+
+        .snum::before {
+            content: "";
+            width: 26px;
+            height: 2px;
+            background: var(--teal)
+        }
+
+        h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: clamp(28px, 3.8vw, 42px);
+            line-height: 1.06;
+            letter-spacing: -.03em;
+            margin-top: 12px;
+            max-width: 24ch
+        }
+
+        h2 span {
+            color: var(--copper)
+        }
+
+        .sub {
+            color: var(--muted);
+            max-width: 62ch;
+            margin-top: 12px;
+            font-size: 16.5px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 36px 34px;
+            margin-top: 22px;
+            box-shadow: 0 6px 22px rgba(23, 33, 30, .05)
+        }
+
+        .article {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 34px;
+            margin-top: 18px
+        }
+
+        .article p {
+            color: #39433F;
+            margin-bottom: 14px
+        }
+
+        .article p:last-child {
+            margin-bottom: 0
+        }
+
+        .drop::first-letter {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 56px;
+            line-height: .82;
+            float: left;
+            padding: 6px 12px 0 0;
+            color: var(--copper);
+            font-weight: 700
+        }
+
+        .pull {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border-radius: 14px;
+            padding: 22px 24px
+        }
+
+        .score-panel {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 24px;
+            box-shadow: 0 8px 26px rgba(23, 33, 30, .06)
+        }
+
+        .score-summary {
+            text-align: center;
+            border-right: 1px solid var(--line);
+            padding-right: 24px
+        }
+
+        .score-dial.big {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto
+        }
+
+        .score-dial.big strong {
+            font-size: 52px
+        }
+
+        .score-summary h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            margin-top: 14px;
+            letter-spacing: -.02em
+        }
+
+        .score-summary p {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        .cat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center
+        }
+
+        .cat-row {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 44px;
+            gap: 12px;
+            align-items: center;
+            font-size: 13.5px
+        }
+
+        .cat-name {
+            font-weight: 600;
+            color: #39433F
+        }
+
+        .bar {
+            height: 8px;
+            background: #EDE7DC;
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            border-radius: 99px;
+            background: var(--teal)
+        }
+
+        .cat-row.low .bar i {
+            background: var(--red)
+        }
+
+        .cat-row.mid .bar i {
+            background: var(--copper)
+        }
+
+        .cat-row.high .bar i {
+            background: var(--green)
+        }
+
+        .cat-row b {
+            font-family: "Space Grotesk", sans-serif;
+            text-align: right
+        }
+
+        .footnote {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 14px
+        }
+
+        .kill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .kill {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .kill::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--copper)
+        }
+
+        .kill .kn {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            color: var(--copper);
+            text-transform: uppercase
+        }
+
+        .kill h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+            line-height: 1.15;
+            letter-spacing: -.02em;
+            margin-top: 8px
+        }
+
+        .kill p {
+            font-size: 14.3px;
+            color: var(--muted);
+            margin-top: 10px
+        }
+
+        .kill .ev {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink);
+            background: var(--copper-soft);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-top: 14px
+        }
+
+        .kill .fix {
+            font-size: 13px;
+            color: #39433F;
+            border-top: 1px solid var(--line);
+            margin-top: 14px;
+            padding-top: 12px
+        }
+
+        .kill .fix b {
+            color: var(--teal)
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .cat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .cat-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px
+        }
+
+        .cat-kicker {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal)
+        }
+
+        .cat-score {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: #fff;
+            background: var(--ink);
+            border-radius: 9px;
+            padding: 6px 10px;
+            line-height: 1;
+            flex: none
+        }
+
+        .cat-score.low {
+            background: var(--red)
+        }
+
+        .cat-score.mid {
+            background: var(--copper)
+        }
+
+        .cat-score.high {
+            background: var(--green)
+        }
+
+        .cat h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            line-height: 1.2;
+            margin-top: 10px;
+            letter-spacing: -.02em
+        }
+
+        .cat-quote {
+            font-size: 14px;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 12px;
+            font-weight: 500
+        }
+
+        .cat ul {
+            list-style: none;
+            margin-top: 12px
+        }
+
+        .cat li {
+            position: relative;
+            padding: 6px 0 6px 18px;
+            font-size: 13.6px;
+            color: #39433F;
+            border-bottom: 1px solid #EFE9DE
+        }
+
+        .cat li:last-child {
+            border-bottom: 0
+        }
+
+        .cat li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--copper)
+        }
+
+        .cat .fix {
+            margin-top: 12px;
+            font-size: 13.2px;
+            color: #39433F;
+            background: #F6F1E8;
+            border-radius: 9px;
+            padding: 10px 12px
+        }
+
+        .cat .fix b {
+            color: var(--copper-d)
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .evidence {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px
+        }
+
+        .evidence .k {
+            font-size: 10.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .evidence strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 26px;
+            line-height: 1.1;
+            letter-spacing: -.03em;
+            margin-top: 6px;
+            color: var(--ink)
+        }
+
+        .evidence p {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 4px;
+            line-height: 1.45
+        }
+
+        .figs {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 18px;
+            margin-top: 22px;
+            align-items: start
+        }
+
+        .figure {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 8px 24px rgba(23, 33, 30, .06)
+        }
+
+        .figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--line)
+        }
+
+        .figure figcaption {
+            font-size: 12.5px;
+            color: var(--muted);
+            padding: 10px 4px 2px;
+            line-height: 1.45
+        }
+
+        .figure .tag {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--copper-d);
+            margin-bottom: 6px
+        }
+
+        .plan-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px
+        }
+
+        .action {
+            display: grid;
+            grid-template-columns: 54px 1fr auto;
+            gap: 16px;
+            align-items: start;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px
+        }
+
+        .action .num {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--ink);
+            color: #fff;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            font-size: 14px
+        }
+
+        .action h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            line-height: 1.2;
+            letter-spacing: -.01em
+        }
+
+        .action p {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-top: 4px;
+            max-width: 70ch
+        }
+
+        .action .chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            max-width: 220px
+        }
+
+        .chip {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            border-radius: 99px;
+            padding: 4px 9px;
+            white-space: nowrap
+        }
+
+        .chip.critical {
+            background: var(--red);
+            color: #fff
+        }
+
+        .chip.high {
+            background: var(--copper);
+            color: #fff
+        }
+
+        .chip.med {
+            background: var(--teal-soft);
+            color: var(--teal)
+        }
+
+        .chip.quick {
+            background: #E6F3EA;
+            color: var(--green)
+        }
+
+        .chip.medium {
+            background: #F6F1E8;
+            color: #6B5548
+        }
+
+        .chip.heavy {
+            background: #EDE7DC;
+            color: #5E6A64
+        }
+
+        .quick-win {
+            margin-top: 18px;
+            background: var(--copper-soft);
+            border-left: 4px solid var(--copper);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            font-size: 14.5px;
+            color: #5A453A
+        }
+
+        .quick-win b {
+            color: var(--ink)
+        }
+
+        .yesno {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 24px
+        }
+
+        .yn {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px
+        }
+
+        .yn h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--green);
+            color: var(--green)
+        }
+
+        .yn.no h3 {
+            border-bottom-color: var(--red);
+            color: var(--red)
+        }
+
+        .yn ul {
+            list-style: none;
+            margin-top: 6px
+        }
+
+        .yn li {
+            padding: 10px 0 10px 28px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+            font-size: 15px
+        }
+
+        .yn li:last-child {
+            border-bottom: 0
+        }
+
+        .yn li::before {
+            position: absolute;
+            left: 0;
+            font-weight: 700
+        }
+
+        .yn.yes li::before {
+            content: "✓";
+            color: var(--green)
+        }
+
+        .yn.no li::before {
+            content: "✕";
+            color: var(--red)
+        }
+
+        .method {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 22px
+        }
+
+        .method h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            margin-bottom: 6px
+        }
+
+        .method ul {
+            list-style: none
+        }
+
+        .method li {
+            position: relative;
+            padding: 6px 0 6px 18px;
+            font-size: 14px;
+            color: #39433F
+        }
+
+        .method li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: 700
+        }
+
+        .final {
+            margin-top: 56px;
+            background: var(--ink);
+            color: #EDE7DA;
+            border-radius: 22px;
+            padding: 44px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(23, 33, 30, .18)
+        }
+
+        .final::after {
+            content: "";
+            position: absolute;
+            right: -100px;
+            bottom: -140px;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(194, 84, 45, .3), transparent 70%);
+            pointer-events: none
+        }
+
+        .final .snum {
+            color: #F0A589
+        }
+
+        .final .snum::before {
+            background: #F0A589
+        }
+
+        .final h2 {
+            color: #fff;
+            max-width: 20ch
+        }
+
+        .final h2 span {
+            color: #F0A589
+        }
+
+        .final p {
+            color: #C7C0B2;
+            max-width: 62ch;
+            margin-top: 12px
+        }
+
+        .final-score {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-top: 22px;
+            position: relative
+        }
+
+        .final-score strong {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 64px;
+            line-height: 1;
+            color: #fff;
+            letter-spacing: -.05em
+        }
+
+        .final-score span {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #F0A589;
+            background: rgba(240, 165, 137, .12);
+            border: 1px solid rgba(240, 165, 137, .35);
+            border-radius: 7px;
+            padding: 4px 10px
+        }
+
+        .final ul {
+            list-style: none;
+            margin-top: 18px;
+            display: grid;
+            gap: 8px;
+            position: relative
+        }
+
+        .final li {
+            font-size: 14.5px;
+            color: #C7C0B2;
+            padding-left: 18px;
+            position: relative
+        }
+
+        .final li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #F0A589;
+            font-weight: 700
+        }
+
+        .final li b {
+            color: #fff
+        }
+
+        footer {
+            margin-top: 56px;
+            border-top: 1px solid var(--line);
+            padding: 26px 0 40px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        footer b {
+            color: var(--ink)
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+
+        @media(max-width:1180px) {
+            .rail {
+                display: none
+            }
+        }
+
+        @media(max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 46px
+            }
+
+            .metrics {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .kill-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cat-grid {
+                grid-template-columns: 1fr
+            }
+
+            .score-panel {
+                grid-template-columns: 1fr
+            }
+
+            .score-summary {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+                padding-right: 0;
+                padding-bottom: 24px
+            }
+
+            .figs {
+                grid-template-columns: 1fr
+            }
+
+            .figure.mobile {
+                max-width: 360px
+            }
+
+            .action {
+                grid-template-columns: 54px 1fr
+            }
+
+            .action .chips {
+                grid-column: 2;
+                justify-content: flex-start;
+                max-width: none
+            }
+
+            .method {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:880px) {
+
+            .article,
+            .yesno {
+                grid-template-columns: 1fr
+            }
+
+            .nav-links a:not(.nav-score) {
+                display: none
+            }
+
+            .card,
+            .final {
+                padding: 26px 20px
+            }
+
+            .evidence-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:640px) {
+            .wrap {
+                padding: 0 18px
+            }
+
+            .nav {
+                padding: 10px 18px
+            }
+
+            .brand {
+                font-size: 16px
+            }
+
+            .brand small {
+                font-size: 9.5px
+            }
+
+            h1 {
+                font-size: 40px
+            }
+
+            .hero {
+                padding-top: 38px
+            }
+
+            .metrics,
+            .evidence-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cat-row {
+                grid-template-columns: 1fr 44px
+            }
+
+            .cat-row .bar {
+                display: none
+            }
+
+            .hero-card {
+                padding: 22px
+            }
+
+            .score-top {
+                gap: 14px
+            }
+
+            .score-dial {
+                width: 112px;
+                height: 112px
+            }
+
+            .score-dial strong {
+                font-size: 32px
+            }
+
+            .score-dial.big {
+                width: 160px;
+                height: 160px
+            }
+
+            .score-dial.big strong {
+                font-size: 46px
+            }
+
+            .action {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            .action .num {
+                width: 36px;
+                height: 36px
+            }
+
+            .action .chips {
+                grid-column: 1;
+                justify-content: flex-start
+            }
+
+            .final-score strong {
+                font-size: 52px
+            }
+        }
+
+        @media print {
+            header,
+            .rail,
+            .ctas,
+            .skip {
+                display: none !important
+            }
+
+            body {
+                background: #fff
+            }
+
+            section {
+                padding-top: 28px
+            }
+
+            .card,
+            .kill,
+            .cat,
+            .evidence,
+            .action,
+            .figure,
+            .hero-card,
+            .final {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .final {
+                background: #fff;
+                color: var(--ink);
+                border: 1px solid var(--line)
+            }
+
+            .final h2,
+            .final .final-score strong,
+            .final li b {
+                color: var(--ink)
+            }
+
+            .final p,
+            .final li {
+                color: #39433F
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip" href="#top">Saltar al contenido</a>
+
+    <header>
+        <div class="nav">
+            <a class="brand" href="#top">
+                <span class="sq">QA</span>
+                <span>QA por Sorpresa<small>Auditoría independiente</small></span>
+            </a>
+            <div class="nav-links">
+                <a href="#resumen">Resumen</a>
+                <a href="#hallazgos">Kill shots</a>
+                <a href="#plan">Plan</a>
+                <a class="nav-score" href="#puntuacion">54/100 · <b>D</b></a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="rail" aria-label="Secciones del informe">
+        <a href="#resumen" data-sec="resumen"><span class="n">1</span><span class="t">Resumen</span></a>
+        <a href="#puntuacion" data-sec="puntuacion"><span class="n">2</span><span class="t">Puntuación</span></a>
+        <a href="#hallazgos" data-sec="hallazgos"><span class="n">3</span><span class="t">Kill shots</span></a>
+        <a href="#categorias" data-sec="categorias"><span class="n">4</span><span class="t">Categorías</span></a>
+        <a href="#evidencias" data-sec="evidencias"><span class="n">5</span><span class="t">Evidencias</span></a>
+        <a href="#plan" data-sec="plan"><span class="n">6</span><span class="t">Plan de acción</span></a>
+        <a href="#positivo" data-sec="positivo"><span class="n">7</span><span class="t">Lo que funciona</span></a>
+        <a href="#metodologia" data-sec="metodologia"><span class="n">8</span><span class="t">Método</span></a>
+    </nav>
+
+    <main class="wrap" id="top">
+
+        <div class="hero">
+            <div>
+                <div class="kicker">Website Roast · Producto privado · Acceso y confianza</div>
+                <h1>La terminal está muy por encima de la puerta. <span>El problema es todo lo que hay alrededor.</span>
+                </h1>
+                <p>Auditoría independiente de <strong>terminalinvest.netlify.app</strong>: diseño, UX, conversión,
+                    accesibilidad y seguridad. Dentro hay un producto de verdad, con datos, módulos y una identidad
+                    coherente. Fuera hay un embudo invertido, una capa legal ausente y una página de administración que
+                    no debería estar en público.</p>
+                <div class="ctas">
+                    <a class="btn" href="#hallazgos">Ver los 3 kill shots →</a>
+                    <a class="btn btn-ghost" href="#plan">Leer el plan de acción</a>
+                    <button class="btn btn-ghost" type="button" onclick="window.print()">Imprimir / PDF</button>
+                </div>
+                <div class="note"><b>Veredicto honesto:</b> esto no es una web mala. Es una buena terminal con una
+                    puerta mal resuelta. La nota global es 54/100 porque el producto pesa, pero la conversión, la
+                    confianza y el control de acceso restan muchísimo.</div>
+            </div>
+            <aside class="hero-card" aria-label="Resumen de la puntuación">
+                <p class="card-title">Así se ve la puerta de entrada</p>
+                <div class="score-top">
+                    <div class="score-dial" style="--score:54" role="img"
+                        aria-label="Nota global: 54 sobre 100, calificación D">
+                        <div><strong>54</strong><span>/ 100</span></div>
+                    </div>
+                    <div class="score-meta">
+                        <span class="grade">D</span>
+                        <p>Producto de 80. Puerta de 40. La media no perdona.</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><span>“Entrar” en móvil</span><b>922 px</b></li>
+                    <li><span>“Solicitar acceso”</span><b>CTA principal</b></li>
+                    <li><span>Aviso legal visible</span><b>0</b></li>
+                    <li><span>admin.html sin sesión</span><b>HTTP 200</b></li>
+                    <li><span>Contraste en dashboard</span><b>39 fallos</b></li>
+                </ul>
+                <div class="foot">La terminal funciona. La puerta, no. Y la puerta es lo primero que se ve.</div>
+            </aside>
+        </div>
+
+        <div class="metrics" aria-label="Métricas clave">
+            <div class="metric"><span class="k">Nota global</span><strong>54/100</strong><small>D · ponderada por impacto
+                    en negocio</small></div>
+            <div class="metric"><span class="k">Lighthouse a11y</span><strong>72 / 81</strong><small>Dashboard / login
+                    · no es un aprobado</small></div>
+            <div class="metric"><span class="k">Lighthouse SEO</span><strong>60 / 80</strong><small>Dashboard / login
+                    · sin H1 ni main en la app</small></div>
+            <div class="metric"><span class="k">Best practices</span><strong>100</strong><small>Cabeceras y HTTPS
+                    aguantan</small></div>
+        </div>
+
+        <section id="resumen">
+            <span class="snum">01 · Resumen ejecutivo</span>
+            <h2>No falla el producto. <span>Falla la primera impresión y la última línea de defensa.</span></h2>
+            <div class="card">
+                <div class="article">
+                    <div>
+                        <p class="drop">AITerminal tiene algo que muchas webs de finanzas no tienen: sustancia. El panel
+                            de mercado, las listas, las carteras, el screener, el análisis técnico, los informes y las
+                            alertas forman un producto coherente, con datos reales y una estética de terminal que no
+                            parece una plantilla comprada un domingo.</p>
+                        <p>El problema es que la primera pantalla no vende eso. Vende una solicitud de acceso. El botón
+                            más grande es “Solicitar acceso”; el botón que necesita un usuario que ya tiene cuenta,
+                            “Entrar”, queda por debajo del pliegue en móvil. La terminal se esconde detrás de un
+                            formulario que parece una lista de espera.</p>
+                        <p>Y hay un problema más grave que el diseño: <strong>admin.html responde 200 sin sesión y su
+                                HTML incluye códigos de acceso y roles válidos.</strong> No es un detalle de QA. Es una
+                            puerta abierta en un producto que se presenta como privado. No se ha reproducido ningún
+                            código en este informe, pero el hallazgo basta para poner la seguridad por delante de
+                            cualquier ajuste visual.</p>
+                    </div>
+                    <div>
+                        <div class="pull">“Dentro hay una terminal que impresiona. Fuera hay un formulario que pide
+                            esfuerzo antes de dar una sola razón para confiar.”</div>
+                        <p style="margin-top:18px">La capa legal y de confianza tampoco existe en las pantallas clave:
+                            no se ve privacidad, términos, aviso legal, responsable del servicio ni un disclaimer
+                            financiero. El contacto es un Gmail y la monetización es un PayPal de propina. Para un
+                            producto que maneja datos de inversión, eso no es “estilo indie”: es fricción y riesgo.</p>
+                        <p>La buena noticia es que casi todo lo grave se arregla sin rehacer el producto: cerrar la
+                            página de administración, invertir el login, publicar la capa legal, añadir 2FA y ordenar
+                            la navegación. La mala: ninguna de esas cosas es opcional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="puntuacion">
+            <span class="snum">02 · Puntuación</span>
+            <h2>54/100. <span>Producto notable, ejecución de acceso deficiente.</span></h2>
+            <p class="sub">La nota global está ponderada por impacto en negocio, no es la media aritmética de las once
+                categorías. Un producto profundo no compensa una puerta que espanta o un control de acceso que no
+                controla.</p>
+
+            <div class="score-panel">
+                <div class="score-summary">
+                    <div class="score-dial big" style="--score:54" role="img"
+                        aria-label="Nota global: 54 sobre 100, calificación D">
+                        <div><strong>54</strong><span>/ 100</span></div>
+                    </div>
+                    <h3>Nota global: D</h3>
+                    <p>Escala de auditoría: A 90+, B 80–89, C 70–79, D 50–69, F &lt; 50.</p>
+                </div>
+                <div class="cat-list" aria-label="Notas por categoría">
+                    <div class="cat-row mid"><span class="cat-name">Hero &amp; primera impresión</span>
+                        <div class="bar"><i style="width:56%"></i></div><b>56</b></div>
+                    <div class="cat-row mid"><span class="cat-name">Claridad del mensaje</span>
+                        <div class="bar"><i style="width:70%"></i></div><b>70</b></div>
+                    <div class="cat-row low"><span class="cat-name">CTA y jerarquía</span>
+                        <div class="bar"><i style="width:46%"></i></div><b>46</b></div>
+                    <div class="cat-row low"><span class="cat-name">Prueba social y confianza</span>
+                        <div class="bar"><i style="width:36%"></i></div><b>36</b></div>
+                    <div class="cat-row high"><span class="cat-name">Diseño y jerarquía visual</span>
+                        <div class="bar"><i style="width:86%"></i></div><b>86</b></div>
+                    <div class="cat-row mid"><span class="cat-name">UX, navegación e IA</span>
+                        <div class="bar"><i style="width:62%"></i></div><b>62</b></div>
+                    <div class="cat-row low"><span class="cat-name">Experiencia móvil</span>
+                        <div class="bar"><i style="width:52%"></i></div><b>52</b></div>
+                    <div class="cat-row mid"><span class="cat-name">Rendimiento y SEO técnico</span>
+                        <div class="bar"><i style="width:58%"></i></div><b>58</b></div>
+                    <div class="cat-row low"><span class="cat-name">Accesibilidad</span>
+                        <div class="bar"><i style="width:44%"></i></div><b>44</b></div>
+                    <div class="cat-row low"><span class="cat-name">Seguridad y higiene de confianza</span>
+                        <div class="bar"><i style="width:32%"></i></div><b>32</b></div>
+                    <div class="cat-row low"><span class="cat-name">Conversión y fricción</span>
+                        <div class="bar"><i style="width:46%"></i></div><b>46</b></div>
+                </div>
+            </div>
+            <p class="footnote">Medido el 27/10/2026 en escritorio (1440×1000) y móvil (390×844), con Chrome
+                headless/Selenium, Lighthouse, inspección de cabeceras HTTP y revisión de HTML/JS. La sesión
+                autenticada fue facilitada por el propietario. No se modificaron carteras, alertas ni datos.</p>
+        </section>
+
+        <section id="hallazgos">
+            <span class="snum">03 · Hallazgos críticos</span>
+            <h2>Tres cosas que <span>te están costando más que un rediseño.</span></h2>
+            <p class="sub">No son “detalles de pulido”. Son decisiones que afectan a quién entra, quién confía y quién
+                puede entrar sin permiso.</p>
+
+            <div class="kill-grid">
+                <article class="kill">
+                    <div class="kn">Kill shot 01 · Seguridad</div>
+                    <h3>El escaparate de códigos</h3>
+                    <p><code>admin.html</code> responde con HTTP 200 sin sesión y su HTML incluye códigos de acceso y
+                        roles válidos. La página que debería ser el cuarto de máquinas está en el escaparate.</p>
+                    <div class="ev">Evidencia: 200 sin autenticación; códigos y roles visibles en el HTML. No se
+                        reproduce ningún código.</div>
+                    <div class="fix"><b>Fix:</b> retirar la página del deploy público, mover la lógica a una función
+                        server-side con auth, rotar todos los códigos y revisar logs. Hoy, no mañana.</div>
+                </article>
+
+                <article class="kill">
+                    <div class="kn">Kill shot 02 · Conversión</div>
+                    <h3>La puerta al revés</h3>
+                    <p>El CTA principal es “Solicitar acceso”. “Entrar” es un botón fantasma que en móvil queda a 922 px
+                        de una pantalla de 844 px. El usuario que ya tiene cuenta tiene que buscar su propia puerta.</p>
+                    <div class="ev">Evidencia: “Solicitar acceso” a 708 px; “Entrar” a 922 px en viewport de 844 px.
+                        Botón dorado a ancho completo vs. botón secundario.</div>
+                    <div class="fix"><b>Fix:</b> invertir la jerarquía: “Entrar” primero, “Solicitar acceso” como enlace
+                        secundario; explicar código vs. contraseña; sticky en móvil.</div>
+                </article>
+
+                <article class="kill">
+                    <div class="kn">Kill shot 03 · Confianza</div>
+                    <h3>La terminal sin papeles</h3>
+                    <p>No hay privacidad, términos, aviso legal, responsable del servicio ni disclaimer financiero en
+                        las pantallas clave. El contacto es un Gmail y la propina va por PayPal. Para una terminal de
+                        inversión, eso pesa más que el color del botón.</p>
+                    <div class="ev">Evidencia: 0 páginas legales visibles en login, dashboard y configuración; sin 2FA;
+                        código de acceso mostrado en claro.</div>
+                    <div class="fix"><b>Fix:</b> pack legal + página de seguridad + 2FA + política de datos y acceso.
+                        Antes de pedir un email más.</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="categorias">
+            <span class="snum">04 · Análisis por categorías</span>
+            <h2>Once notas. <span>Un patrón claro: producto fuerte, confianza frágil.</span></h2>
+            <p class="sub">Cada categoría incluye el veredicto, la evidencia y el arreglo concreto. Sin relleno y sin
+                “depende”.</p>
+
+            <div class="cat-grid">
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">01 · Hero &amp; primera impresión</span><span
+                            class="cat-score mid">56</span></div>
+                    <h3>El producto impresiona. La puerta, no.</h3>
+                    <p class="cat-quote">“La primera pantalla vende una solicitud de acceso, no una terminal.”</p>
+                    <ul>
+                        <li>El hero del login comunica bien “terminal profesional” y “acceso privado”; la captura y las
+                            bullets venden profundidad.</li>
+                        <li>Pero la primera acción es “Solicitar acceso”. Un usuario recurrente no ve “Entrar” hasta
+                            hacer scroll en móvil.</li>
+                        <li>“Acceso solo por invitación”, “código de acceso” y “contraseña” conviven sin explicar qué
+                            necesita cada tipo de usuario.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> “Entrar” como CTA principal; “Solicitar acceso” como enlace secundario;
+                        un texto de una línea que separe cuenta existente, invitación y código.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">02 · Claridad del mensaje</span><span
+                            class="cat-score mid">70</span></div>
+                    <h3>Dentro se entiende. Fuera se mezcla.</h3>
+                    <p class="cat-quote">“El producto habla el idioma del inversor; el login habla el idioma del
+                        administrador.”</p>
+                    <ul>
+                        <li>Los módulos y las etiquetas de datos son claros para un usuario de finanzas.</li>
+                        <li>El login mezcla invitación, código, contraseña y solicitud manual sin una jerarquía
+                            explicativa.</li>
+                        <li>No se explica el precio, el tiempo de aprobación ni qué pasa después de enviar el email.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> una frase clara: “Si ya tienes cuenta, entra. Si no, solicita acceso;
+                        te respondemos en X.” Y separar código de invitación de contraseña.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">03 · CTA y jerarquía</span><span
+                            class="cat-score low">46</span></div>
+                    <h3>El botón más grande lleva a la cola.</h3>
+                    <p class="cat-quote">“Solicitar acceso” grita; “Entrar” susurra. El usuario con cuenta pierde.</p>
+                    <ul>
+                        <li>“Solicitar acceso” es un botón dorado a ancho completo; “Entrar” es un ghost button
+                            secundario.</li>
+                        <li>No hay “Ver demo” ni “Conocer la terminal” para quien no está listo para pedir acceso.</li>
+                        <li>Dentro, las acciones compiten: 14 botones en dashboard y 20 en configuración, sin un next
+                            step único.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> CTA primario “Entrar”; secundario “Solicitar acceso”; añadir demo o
+                        recorrido visual; en la app, una acción principal por pantalla.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">04 · Prueba social y confianza</span><span
+                            class="cat-score low">36</span></div>
+                    <h3>Hay producto, pero no hay quién lo firma.</h3>
+                    <p class="cat-quote">“Para confiar en una terminal de inversión necesito algo más que un logo
+                        bonito.”</p>
+                    <ul>
+                        <li>No se ve privacidad, términos, aviso legal, identidad de empresa ni disclaimer financiero
+                            en las pantallas clave.</li>
+                        <li>El contacto es un Gmail; la monetización es un PayPal de propina; no hay about, equipo ni
+                            SLA de soporte.</li>
+                        <li>La única prueba es el propio producto: no hay testimonios, número de usuarios, changelog ni
+                            status page.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> páginas legales y de contacto, about, seguridad, estado y changelog;
+                        política de acceso y precios transparente.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">05 · Diseño y jerarquía visual</span><span
+                            class="cat-score high">86</span></div>
+                    <h3>La mejor parte: parece una terminal de verdad.</h3>
+                    <p class="cat-quote">“No es una plantilla con datos dentro. Es una identidad.”</p>
+                    <ul>
+                        <li>Identidad oscura, acento dorado, tablas densas e iconografía coherente; el dashboard se
+                            siente creíble.</li>
+                        <li>Login y app comparten el mismo lenguaje visual; no hay salto de calidad entre fuera y
+                            dentro.</li>
+                        <li>La densidad se vuelve ruido: 40+ enlaces en el sidebar y varios paneles compitiendo por la
+                            atención.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> conservar la estética; añadir jerarquía con 6 grupos de navegación, un
+                        panel protagonista por pantalla y más aire alrededor de las cifras clave.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">06 · UX, navegación e IA</span><span
+                            class="cat-score mid">62</span></div>
+                    <h3>Todo está a un clic. Ese es el problema.</h3>
+                    <p class="cat-quote">“La terminal tiene más puertas que un laberinto y ninguna dice ‘salida’.”</p>
+                    <ul>
+                        <li>El sidebar supera los 40 enlaces y mide 1.711 px de alto en móvil; la guía y la
+                            configuración quedan enterradas.</li>
+                        <li>El dashboard tiene 114 enlaces; los mismos destinos aparecen en sidebar, topbar y tarjetas.</li>
+                        <li>No hay buscador de módulos ni command palette; el screener tiene 33 campos sin un flujo
+                            guiado.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> 6 grupos + buscador/command palette; fijar “Guía” y “Configuración”;
+                        eliminar duplicados; convertir el screener en un flujo de 3 pasos.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">07 · Experiencia móvil</span><span
+                            class="cat-score low">52</span></div>
+                    <h3>En móvil, la terminal se convierte en una tabla de Excel.</h3>
+                    <p class="cat-quote">“Una tabla de 1.147 px dentro de una pantalla de 389 px no es responsive: es
+                        horizontal.”</p>
+                    <ul>
+                        <li>La tabla de listas mide 1.147 px dentro de un viewport de 389 px; hay que arrastrar para
+                            leer una fila.</li>
+                        <li>“Entrar” queda a 922 px en una pantalla de 844 px; el login principal no cabe en el primer
+                            pantallazo.</li>
+                        <li>El sidebar mide 1.711 px y la barra superior roba altura útil.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> tablas en cards responsive, columnas prioritarias, login sticky,
+                        navegación colapsable y una barra superior más fina.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">08 · Rendimiento y SEO técnico</span><span
+                            class="cat-score mid">58</span></div>
+                    <h3>La primera pantalla es rápida; los datos piden favores.</h3>
+                    <p class="cat-quote">“51 llamadas para 50 filas no es un detalle: es una factura.”</p>
+                    <ul>
+                        <li>Ideas hace 51 llamadas API para 50 filas; Técnico hace 96 llamadas para 10 valores.</li>
+                        <li>Lighthouse SEO: 60 en dashboard y 80 en login; las páginas de la app no tienen H1 ni main
+                            landmark.</li>
+                        <li>Los estados iniciales muestran “Cargando...” y “Calculando indicadores... 0” sin skeletons
+                            ni carga progresiva.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> endpoints batch, caché, paginación, debounce y skeletons; un H1 y un
+                        main por página; metadatos y títulos específicos.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">09 · Accesibilidad</span><span
+                            class="cat-score low">44</span></div>
+                    <h3>Lighthouse 72 no es un aprobado. Es un aviso.</h3>
+                    <p class="cat-quote">“Una terminal de datos que no se puede leer con lector de pantalla es una
+                        terminal a medias.”</p>
+                    <ul>
+                        <li>39 fallos de contraste en dashboard; 10 imágenes de noticias sin alt; 41 celdas
+                            <code>&lt;th&gt;</code> sin <code>scope</code>.</li>
+                        <li>Sin H1 ni main landmark en las páginas de la app; foco de teclado inconsistente.</li>
+                        <li>Tablas densas y botones solo-icono sin nombre accesible.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> pasada de contraste, alt, scope, landmarks, focus visible, labels y
+                        skip link; probar con lector de pantalla, no solo con Lighthouse.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">10 · Seguridad y confianza</span><span
+                            class="cat-score low">32</span></div>
+                    <h3>La puerta tiene buena cerradura; la ventana está abierta.</h3>
+                    <p class="cat-quote">“Las cabeceras están muy bien. El control de acceso, no.”</p>
+                    <ul>
+                        <li><code>admin.html</code> responde 200 sin auth y su HTML lista códigos y roles válidos. No se
+                            reproduce ninguno.</li>
+                        <li>Sin 2FA; cambiar contraseña no pide la actual; tokens de sesión en <code>localStorage</code>
+                            (<code>T_TOKEN</code>, <code>T_REFRESH</code>).</li>
+                        <li>El código de acceso se muestra en claro en Configuración; en marcadores se pintan URLs como
+                            <code>href</code> sin bloquear <code>javascript:</code> (vector de XSS almacenado, no
+                            explotado).</li>
+                        <li>Positivo: CSP, HSTS, XFO, XCTO, Referrer-Policy y Permissions-Policy; <code>/api/fmp</code>,
+                            <code>/api/datos</code> y <code>/api/admin</code> devuelven 401 sin auth; la clave FMP vive
+                            en el servidor.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> sacar admin.html del deploy, rotar códigos, gate server-side, 2FA,
+                        re-auth para contraseña, cookies httpOnly y tokens cortos, validar esquemas de URL, logs de
+                        auditoría.</div>
+                </article>
+
+                <article class="cat">
+                    <div class="cat-head"><span class="cat-kicker">11 · Conversión y fricción</span><span
+                            class="cat-score low">46</span></div>
+                    <h3>Pides esfuerzo antes de dar una razón.</h3>
+                    <p class="cat-quote">“El usuario tiene que pedir permiso para descubrir si el producto le sirve.”</p>
+                    <ul>
+                        <li>El formulario pide email, código y nombre antes de mostrar una demo, un precio o un
+                            beneficio concreto.</li>
+                        <li>No se explica el tiempo de aprobación, qué pasa después ni de qué depende la “invitación al
+                            instante”.</li>
+                        <li>No hay trial, dashboard de muestra ni recorrido de 60 segundos; la profundidad del producto
+                            queda escondida.</li>
+                    </ul>
+                    <div class="fix"><b>Fix:</b> modo demo con datos de ejemplo, onboarding de 3 pasos, política de
+                        acceso clara, promesa de respuesta y FAQ de precios.</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="evidencias">
+            <span class="snum">05 · Evidencias</span>
+            <h2>Los números <span>que sostienen el diagnóstico.</span></h2>
+            <p class="sub">Todo lo que sigue se midió o se inspeccionó. Nada de “me parece que va lento”.</p>
+
+            <div class="evidence-grid">
+                <div class="evidence"><span class="k">Nota global</span><strong>54/100</strong>
+                    <p>D. Producto fuerte, confianza y acceso débiles.</p>
+                </div>
+                <div class="evidence"><span class="k">“Entrar” en móvil</span><strong>922 px</strong>
+                    <p>En un viewport de 844 px. El login queda debajo del pliegue.</p>
+                </div>
+                <div class="evidence"><span class="k">admin.html</span><strong>HTTP 200</strong>
+                    <p>Sin sesión. Códigos y roles visibles en el HTML; no se reproducen.</p>
+                </div>
+                <div class="evidence"><span class="k">Sidebar</span><strong>40+</strong>
+                    <p>Enlaces; 1.711 px de alto en móvil. La guía queda enterrada.</p>
+                </div>
+                <div class="evidence"><span class="k">Tabla de listas</span><strong>1.147 px</strong>
+                    <p>Dentro de un viewport de 389 px. Scroll horizontal obligatorio.</p>
+                </div>
+                <div class="evidence"><span class="k">Llamadas API</span><strong>51 / 96</strong>
+                    <p>Ideas para 50 filas; Técnico para 10 valores.</p>
+                </div>
+                <div class="evidence"><span class="k">Contraste</span><strong>39 fallos</strong>
+                    <p>Dashboard. A11y Lighthouse: 72; login: 81.</p>
+                </div>
+                <div class="evidence"><span class="k">SEO técnico</span><strong>60 / 80</strong>
+                    <p>Dashboard / login. Sin H1 ni main en páginas de la app.</p>
+                </div>
+            </div>
+
+            <div class="figs">
+                <figure class="figure mobile">
+                    <span class="tag">Evidencia · móvil 390×844</span>
+                    <img src="assets/login-mobile.png" width="780" height="1688"
+                        alt="Pantalla de acceso móvil de AITerminal: el formulario de solicitud de acceso aparece antes que el botón Entrar.">
+                    <figcaption>La captura termina antes de “Entrar”: el botón está por debajo del pliegue. El CTA
+                        dorado es solicitar acceso, no iniciar sesión.</figcaption>
+                </figure>
+                <figure class="figure">
+                    <span class="tag">Evidencia · escritorio 1440×1000</span>
+                    <img src="assets/dashboard-desktop-redacted.png" width="1422" height="848"
+                        alt="Panel de mercado de AITerminal en escritorio, con resumen de índices, lista de seguimiento y sectores. El correo del usuario está redactado.">
+                    <figcaption>Dentro, la terminal tiene profundidad, identidad y datos. El email del usuario está
+                        redactado. El problema no es lo que se ve aquí: es lo que hay que atravesar para llegar.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="plan">
+            <span class="snum">06 · Plan de acción</span>
+            <h2>Ocho arreglos. <span>Primero los que mueven la aguja.</span></h2>
+            <p class="sub">Ordenados por impacto y esfuerzo. El primero no es diseño: es cerrar una puerta.</p>
+
+            <div class="quick-win"><b>Quick wins:</b> si solo tienes una tarde, cierra <code>admin.html</code>, invierte
+                el login y publica un enlace de privacidad. Eso ya cambia la conversación.</div>
+
+            <div class="plan-list">
+                <article class="action">
+                    <div class="num">01</div>
+                    <div>
+                        <h3>Cerrar admin.html y rotar los códigos</h3>
+                        <p>Retirar la página del deploy público, mover la lógica a una función server-side con auth,
+                            rotar todos los códigos y revisar logs. Es el único arreglo que no puede esperar.</p>
+                    </div>
+                    <div class="chips"><span class="chip critical">Crítico</span><span class="chip quick">Rápido</span>
+                    </div>
+                </article>
+
+                <article class="action">
+                    <div class="num">02</div>
+                    <div>
+                        <h3>Invertir el login</h3>
+                        <p>“Entrar” como CTA principal; “Solicitar acceso” como enlace secundario. Explicar código vs.
+                            contraseña, poner el login sticky en móvil y mover la solicitud a una pantalla propia.</p>
+                    </div>
+                    <div class="chips"><span class="chip high">Alto</span><span class="chip quick">Rápido</span></div>
+                </article>
+
+                <article class="action">
+                    <div class="num">03</div>
+                    <div>
+                        <h3>Publicar la capa legal y de confianza</h3>
+                        <p>Privacidad, términos, aviso legal, responsable del servicio, contacto, disclaimer
+                            financiero, política de datos y acceso. Añadir about, estado y changelog.</p>
+                    </div>
+                    <div class="chips"><span class="chip high">Alto</span><span class="chip medium">Medio</span></div>
+                </article>
+
+                <article class="action">
+                    <div class="num">04</div>
+                    <div>
+                        <h3>2FA y gestión de sesión</h3>
+                        <p>2FA, re-autenticación para cambiar contraseña, tokens httpOnly y de vida corta, revocación
+                            de sesiones y código de acceso oculto por defecto.</p>
+                    </div>
+                    <div class="chips"><span class="chip high">Alto</span><span class="chip medium">Medio</span></div>
+                </article>
+
+                <article class="action">
+                    <div class="num">05</div>
+                    <div>
+                        <h3>Simplificar la arquitectura de navegación</h3>
+                        <p>Seis grupos, buscador/command palette, guía fija, configuración visible y eliminación de
+                            enlaces duplicados. El screener debería ser un flujo, no un muro de 33 campos.</p>
+                    </div>
+                    <div class="chips"><span class="chip high">Alto</span><span class="chip medium">Medio</span></div>
+                </article>
+
+                <article class="action">
+                    <div class="num">06</div>
+                    <div>
+                        <h3>Tablas mobile-first</h3>
+                        <p>Cards responsive, columnas prioritarias, scroll solo cuando sea imprescindible, login sticky
+                            y barra superior más fina. La tabla de 1.147 px no cabe en 389 px.</p>
+                    </div>
+                    <div class="chips"><span class="chip high">Alto</span><span class="chip medium">Medio</span></div>
+                </article>
+
+                <article class="action">
+                    <div class="num">07</div>
+                    <div>
+                        <h3>Reducir el coste de datos</h3>
+                        <p>Endpoints batch, caché, paginación, debounce, cancelación de fetch y skeletons. 51 llamadas
+                            para 50 filas y 96 para 10 valores no escalan.</p>
+                    </div>
+                    <div class="chips"><span class="chip med">Medio</span><span class="chip medium">Medio</span></div>
+                </article>
+
+                <article class="action">
+                    <div class="num">08</div>
+                    <div>
+                        <h3>Pasada de accesibilidad</h3>
+                        <p>H1 y main, contraste, alt, scope en tablas, focus visible, labels, nombres accesibles y skip
+                            link. Probar con teclado y lector de pantalla, no solo con Lighthouse.</p>
+                    </div>
+                    <div class="chips"><span class="chip med">Medio</span><span class="chip medium">Medio</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="positivo">
+            <span class="snum">07 · Lo que ya funciona</span>
+            <h2>No hay que inventar la terminal. <span>Hay que dejar que se pueda entrar y confiar.</span></h2>
+            <div class="yesno">
+                <div class="yn yes">
+                    <h3>Lo que sí funciona</h3>
+                    <ul>
+                        <li>Identidad visual fuerte y coherente: oscuro, oro y datos densos.</li>
+                        <li>Producto profundo: panel, listas, carteras, screener, técnico, informes, alertas.</li>
+                        <li>Cabeceras de seguridad por encima de la media: CSP, HSTS, XFO, XCTO, Referrer-Policy,
+                            Permissions-Policy.</li>
+                        <li>API protegida sin auth y clave FMP en el servidor.</li>
+                        <li>Carga inicial ligera; el HTML/CSS no es el cuello de botella.</li>
+                        <li>Temas y modo claro/oscuro; la app se siente personal, no genérica.</li>
+                    </ul>
+                </div>
+                <div class="yn no">
+                    <h3>Lo que no funciona</h3>
+                    <ul>
+                        <li>No hay 2FA ni re-auth para cambiar contraseña.</li>
+                        <li>No hay capa legal visible ni disclaimer financiero.</li>
+                        <li>No hay demo, trial ni recorrido para descubrir el producto.</li>
+                        <li>No hay tablas responsive: 1.147 px en 389 px.</li>
+                        <li>No hay H1 ni main en las páginas de la app.</li>
+                        <li>No hay control de acceso en <code>admin.html</code>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="metodologia">
+            <span class="snum">08 · Metodología</span>
+            <h2>Cómo se hizo <span>y qué no se probó.</span></h2>
+            <div class="card">
+                <div class="method">
+                    <div>
+                        <h3>Qué se revisó</h3>
+                        <ul>
+                            <li>Login, dashboard, insight, screener, ideas, técnico, carteras, evaluador, alertas,
+                                configuración, listas, marcadores, informe y guía.</li>
+                            <li>Escritorio 1440×1000 y móvil 390×844 con Chrome headless/Selenium.</li>
+                            <li>Lighthouse en dashboard y login; cabeceras HTTP; revisión de HTML y JS público.</li>
+                            <li>Shell pública de administración, sin usar ningún código ni modificar datos.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Qué no se hizo</h3>
+                        <ul>
+                            <li>No se explotó el vector de XSS en marcadores.</li>
+                            <li>No se enviaron solicitudes de acceso ni se modificaron carteras, alertas o datos.</li>
+                            <li>No se hizo pentest completo, test de carga ni auditoría de código servidor.</li>
+                            <li>No se probó con lector de pantalla real; la accesibilidad se midió con Lighthouse y
+                                revisión manual.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="footnote">Los hallazgos son una foto del 27/10/2026. La sesión autenticada fue facilitada por
+                    el propietario. Este documento no reproduce credenciales, correos de usuario ni códigos de acceso.
+                </p>
+            </div>
+        </section>
+
+        <section class="final" id="veredicto">
+            <span class="snum">Veredicto final</span>
+            <h2>No necesita otra capa de pintura. <span>Necesita una puerta que no se abra sola.</span></h2>
+            <p>AITerminal ya tiene lo más difícil: un producto con profundidad y una identidad que no se olvida. Lo que
+                falta es lo más básico: que la gente correcta pueda entrar, que sepa por qué confiar y que nadie pueda
+                entrar por la ventana.</p>
+            <div class="final-score"><strong>54</strong><span>D · 54/100</span></div>
+            <ul>
+                <li><b>Cierra admin.html hoy.</b> Rota códigos y revisa logs antes de tocar una sola sombra.</li>
+                <li><b>Invierte el login esta semana.</b> “Entrar” primero; la solicitud, después.</li>
+                <li><b>Publica la capa legal antes del próximo email.</b> Privacidad, términos, disclaimer y 2FA no son
+                    “nice to have”.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span><b>QA por Sorpresa</b> — Auditoría independiente de producto, diseño y seguridad.</span>
+            <span style="font-size:12px">AITerminal · 27/10/2026 · DOCUMENTO CONFIDENCIAL · NO INDEXADO</span>
+        </div>
+    </footer>
+
+    <script>
+        const links = [...document.querySelectorAll('.rail a')];
+        const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+        if ('IntersectionObserver' in window && secs.length) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        links.forEach(link => link.classList.toggle('active', link.dataset.sec === entry.target.id));
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            secs.forEach(section => io.observe(section));
+        }
+    </script>
+</body>
+
+</html>
