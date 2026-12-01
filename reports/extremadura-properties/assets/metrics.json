@@ -1,0 +1,1136 @@
+[
+  {
+    "viewport": {
+      "name": "pc",
+      "width": 1920,
+      "height": 1080,
+      "mobile": false,
+      "label": "PC · 1920×1080"
+    },
+    "metrics": {
+      "url": "https://www.extremaduraproperties.com/",
+      "title": "Extremadura Properties | Inversión en Extremadura",
+      "innerW": 1920,
+      "innerH": 1080,
+      "docW": 1905,
+      "docH": 5551,
+      "hScroll": false,
+      "hScrollAmount": 0,
+      "bodyFont": "Barlow, ui-sans-serif, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLH": "24px",
+      "bodyColor": "rgb(0, 0, 0)",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "h1Size": "96px",
+      "h1LH": "96px",
+      "h1Family": "\"Barlow Condensed\", Barlow, ui-sans-serif, system-ui, sans-serif",
+      "h1Text": "DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+      "h1Height": 288,
+      "overflowers": [],
+      "smallTargetsCount": 11,
+      "smallTargets": [
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "INICIO",
+          "w": 46,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "OPORTUNIDADES",
+          "w": 123,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "EXTREMADURA",
+          "w": 109,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "EXPERTOS",
+          "w": 76,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "CONTACTO",
+          "w": 77,
+          "h": 20
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Inicio",
+          "w": 33,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Oportunidades",
+          "w": 90,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Extremadura",
+          "w": 79,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Expertos",
+          "w": 55,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Contacto",
+          "w": 56,
+          "h": 17
+        },
+        {
+          "el": "a.mt-4.inline-flex",
+          "label": "CUÉNTANOS QUÉ BUSCAS",
+          "w": 223,
+          "h": 20
+        }
+      ],
+      "smallTextCount": 9,
+      "smallText": [
+        {
+          "fs": 11,
+          "lh": 16.5,
+          "color": "rgba(255, 255, 255, 0.6)",
+          "el": "p.rotate-90.text-[11px]",
+          "txt": "INVESTMENT SOURCING · EXTREMADURA, ESPAÑA"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Cada comarca, cada municipio y cada particularidad"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Sabemos cómo trabajan y a qué interlocutor dirigir"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Identificamos activos y proyectos antes de que lle"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Contacto directo con los actores locales relevante"
+        },
+        {
+          "fs": 13,
+          "lh": 19.5,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-3.text-[13px]",
+          "txt": "HOTELES · CASAS RURALES · PROYECTOS TURÍSTICOS"
+        },
+        {
+          "fs": 14,
+          "lh": 22.75,
+          "color": "rgba(255, 255, 255, 0.6)",
+          "el": "p.mt-5.max-w-xs",
+          "txt": "Di qué quieres en Extremadura y te lo localizamos."
+        },
+        {
+          "fs": 14,
+          "lh": 20,
+          "color": "rgba(255, 255, 255, 0.7)",
+          "el": "p.mt-5.text-sm",
+          "txt": "Mérida, Extremadura, España · Teléfono 686.96.12.9"
+        },
+        {
+          "fs": 12,
+          "lh": 16,
+          "color": "rgba(255, 255, 255, 0.45)",
+          "el": "p",
+          "txt": "© 2026 Extremadura Properties. Todos los derechos "
+        }
+      ],
+      "lowLH": 3,
+      "sections": [
+        {
+          "tag": "header",
+          "h": 113,
+          "y": 0
+        },
+        {
+          "tag": "main",
+          "h": 5041,
+          "y": 113
+        },
+        {
+          "tag": "section",
+          "h": 1080,
+          "y": 113
+        },
+        {
+          "tag": "section",
+          "h": 591,
+          "y": 1193
+        },
+        {
+          "tag": "section",
+          "h": 2670,
+          "y": 1784
+        },
+        {
+          "tag": "section",
+          "h": 701,
+          "y": 4453
+        },
+        {
+          "tag": "footer",
+          "h": 397,
+          "y": 5154
+        }
+      ],
+      "imgs": [
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "192x96",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "imagen-portada-LLRmq.png",
+          "nat": "1600x900",
+          "disp": "1905x1020",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "eb14b537-6fcc-4000-9c4b-304647f6c194.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "1a201a50-3106-405d-8e57-d25c3ec8bd04.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "5289be65-e559-4fc5-81c6-6ba8bc63e120.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "474d8dae-bc44-42d7-aaac-ac340ca475a1.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "45922436-0ceb-40c0-aa21-34779878ba7e.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "224x112",
+          "alt": "yes",
+          "lazy": "auto"
+        }
+      ],
+      "navLinks": [
+        "OFRECEMOS / BUSCAMOS",
+        "INICIO",
+        "OPORTUNIDADES",
+        "EXTREMADURA",
+        "EXPERTOS",
+        "CONTACTO",
+        "CUÉNTANOS QUÉ BUSCAS"
+      ],
+      "burger": [],
+      "headings": [
+        "H1|DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+        "H2|EXPERTOS EN EXTREMADURA",
+        "H3|CONOCEMOS EL TERRITORIO.",
+        "H3|CONOCEMOS LAS ADMINISTRACIONES.",
+        "H3|CONOCEMOS LAS MEJORES OPORTUNIDADES.",
+        "H3|CONOCEMOS EL ENTORNO EMPRESARIAL.",
+        "H2|CINCO CAMINOS PARA INVERTIR EN EXTREMADURA",
+        "H3|INDUSTRIA",
+        "H3|SUELO RÚSTICO",
+        "H3|ADQUISICIÓN DE EMPRESAS",
+        "H3|TURISMO",
+        "H3|INMOBILIARIO",
+        "H2|SABEMOS DÓNDE BUSCAR Y CON QUIÉN HABLAR."
+      ],
+      "focusOutline": "none/3px",
+      "altMissing": 0,
+      "buttons": 25
+    },
+    "fullHeight": 5551,
+    "files": [
+      "shot-pc-fold.png",
+      "shot-pc-full.png",
+      "shot-pc-mid.png"
+    ],
+    "requestCount": 34,
+    "failedCount": 0,
+    "failures": [],
+    "thirdParty": [
+      "horizons-cdn.hostinger.com",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com",
+      "images.hostinger.com"
+    ],
+    "totalKB": 180
+  },
+  {
+    "viewport": {
+      "name": "laptop",
+      "width": 1366,
+      "height": 768,
+      "mobile": false,
+      "label": "Portátil · 1366×768"
+    },
+    "metrics": {
+      "url": "https://www.extremaduraproperties.com/",
+      "title": "Extremadura Properties | Inversión en Extremadura",
+      "innerW": 1366,
+      "innerH": 768,
+      "docW": 1351,
+      "docH": 5429,
+      "hScroll": false,
+      "hScrollAmount": 0,
+      "bodyFont": "Barlow, ui-sans-serif, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLH": "24px",
+      "bodyColor": "rgb(0, 0, 0)",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "h1Size": "96px",
+      "h1LH": "96px",
+      "h1Family": "\"Barlow Condensed\", Barlow, ui-sans-serif, system-ui, sans-serif",
+      "h1Text": "DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+      "h1Height": 288,
+      "overflowers": [],
+      "smallTargetsCount": 11,
+      "smallTargets": [
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "INICIO",
+          "w": 46,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "OPORTUNIDADES",
+          "w": 123,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "EXTREMADURA",
+          "w": 109,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "EXPERTOS",
+          "w": 76,
+          "h": 20
+        },
+        {
+          "el": "a.text-[13px].font-medium",
+          "label": "CONTACTO",
+          "w": 77,
+          "h": 20
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Inicio",
+          "w": 33,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Oportunidades",
+          "w": 90,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Extremadura",
+          "w": 79,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Expertos",
+          "w": 55,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Contacto",
+          "w": 56,
+          "h": 17
+        },
+        {
+          "el": "a.mt-4.inline-flex",
+          "label": "CUÉNTANOS QUÉ BUSCAS",
+          "w": 223,
+          "h": 20
+        }
+      ],
+      "smallTextCount": 9,
+      "smallText": [
+        {
+          "fs": 11,
+          "lh": 16.5,
+          "color": "rgba(255, 255, 255, 0.6)",
+          "el": "p.rotate-90.text-[11px]",
+          "txt": "INVESTMENT SOURCING · EXTREMADURA, ESPAÑA"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Cada comarca, cada municipio y cada particularidad"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Sabemos cómo trabajan y a qué interlocutor dirigir"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Identificamos activos y proyectos antes de que lle"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Contacto directo con los actores locales relevante"
+        },
+        {
+          "fs": 13,
+          "lh": 19.5,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-3.text-[13px]",
+          "txt": "HOTELES · CASAS RURALES · PROYECTOS TURÍSTICOS"
+        },
+        {
+          "fs": 14,
+          "lh": 22.75,
+          "color": "rgba(255, 255, 255, 0.6)",
+          "el": "p.mt-5.max-w-xs",
+          "txt": "Di qué quieres en Extremadura y te lo localizamos."
+        },
+        {
+          "fs": 14,
+          "lh": 20,
+          "color": "rgba(255, 255, 255, 0.7)",
+          "el": "p.mt-5.text-sm",
+          "txt": "Mérida, Extremadura, España · Teléfono 686.96.12.9"
+        },
+        {
+          "fs": 12,
+          "lh": 16,
+          "color": "rgba(255, 255, 255, 0.45)",
+          "el": "p",
+          "txt": "© 2026 Extremadura Properties. Todos los derechos "
+        }
+      ],
+      "lowLH": 3,
+      "sections": [
+        {
+          "tag": "header",
+          "h": 113,
+          "y": 0
+        },
+        {
+          "tag": "main",
+          "h": 4919,
+          "y": 113
+        },
+        {
+          "tag": "section",
+          "h": 958,
+          "y": 113
+        },
+        {
+          "tag": "section",
+          "h": 591,
+          "y": 1071
+        },
+        {
+          "tag": "section",
+          "h": 2670,
+          "y": 1662
+        },
+        {
+          "tag": "section",
+          "h": 701,
+          "y": 4331
+        },
+        {
+          "tag": "footer",
+          "h": 397,
+          "y": 5032
+        }
+      ],
+      "imgs": [
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "192x96",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "imagen-portada-LLRmq.png",
+          "nat": "1600x900",
+          "disp": "1351x898",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "eb14b537-6fcc-4000-9c4b-304647f6c194.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "1a201a50-3106-405d-8e57-d25c3ec8bd04.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "5289be65-e559-4fc5-81c6-6ba8bc63e120.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "474d8dae-bc44-42d7-aaac-ac340ca475a1.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "45922436-0ceb-40c0-aa21-34779878ba7e.png",
+          "nat": "1280x832",
+          "disp": "488x325",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "224x112",
+          "alt": "yes",
+          "lazy": "auto"
+        }
+      ],
+      "navLinks": [
+        "OFRECEMOS / BUSCAMOS",
+        "INICIO",
+        "OPORTUNIDADES",
+        "EXTREMADURA",
+        "EXPERTOS",
+        "CONTACTO",
+        "CUÉNTANOS QUÉ BUSCAS"
+      ],
+      "burger": [],
+      "headings": [
+        "H1|DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+        "H2|EXPERTOS EN EXTREMADURA",
+        "H3|CONOCEMOS EL TERRITORIO.",
+        "H3|CONOCEMOS LAS ADMINISTRACIONES.",
+        "H3|CONOCEMOS LAS MEJORES OPORTUNIDADES.",
+        "H3|CONOCEMOS EL ENTORNO EMPRESARIAL.",
+        "H2|CINCO CAMINOS PARA INVERTIR EN EXTREMADURA",
+        "H3|INDUSTRIA",
+        "H3|SUELO RÚSTICO",
+        "H3|ADQUISICIÓN DE EMPRESAS",
+        "H3|TURISMO",
+        "H3|INMOBILIARIO",
+        "H2|SABEMOS DÓNDE BUSCAR Y CON QUIÉN HABLAR."
+      ],
+      "focusOutline": "none/3px",
+      "altMissing": 0,
+      "buttons": 25
+    },
+    "fullHeight": 5429,
+    "files": [
+      "shot-laptop-fold.png",
+      "shot-laptop-full.png",
+      "shot-laptop-mid.png"
+    ],
+    "requestCount": 33,
+    "failedCount": 0,
+    "failures": [],
+    "thirdParty": [
+      "horizons-cdn.hostinger.com",
+      "fonts.googleapis.com",
+      "images.hostinger.com",
+      "fonts.gstatic.com"
+    ],
+    "totalKB": 1579
+  },
+  {
+    "viewport": {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "mobile": true,
+      "label": "Tablet · 768×1024"
+    },
+    "metrics": {
+      "url": "https://www.extremaduraproperties.com/",
+      "title": "Extremadura Properties | Inversión en Extremadura",
+      "innerW": 768,
+      "innerH": 1024,
+      "docW": 768,
+      "docH": 5081,
+      "hScroll": false,
+      "hScrollAmount": 0,
+      "bodyFont": "Barlow, ui-sans-serif, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLH": "24px",
+      "bodyColor": "rgb(0, 0, 0)",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "h1Size": "72px",
+      "h1LH": "72px",
+      "h1Family": "\"Barlow Condensed\", Barlow, ui-sans-serif, system-ui, sans-serif",
+      "h1Text": "DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+      "h1Height": 216,
+      "overflowers": [],
+      "smallTargetsCount": 6,
+      "smallTargets": [
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Inicio",
+          "w": 33,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Oportunidades",
+          "w": 90,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Extremadura",
+          "w": 79,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Expertos",
+          "w": 55,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Contacto",
+          "w": 56,
+          "h": 17
+        },
+        {
+          "el": "a.mt-4.inline-flex",
+          "label": "CUÉNTANOS QUÉ BUSCAS",
+          "w": 203,
+          "h": 40
+        }
+      ],
+      "smallTextCount": 8,
+      "smallText": [
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Cada comarca, cada municipio y cada particularidad"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Sabemos cómo trabajan y a qué interlocutor dirigir"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Identificamos activos y proyectos antes de que lle"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Contacto directo con los actores locales relevante"
+        },
+        {
+          "fs": 13,
+          "lh": 19.5,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-3.text-[13px]",
+          "txt": "HOTELES · CASAS RURALES · PROYECTOS TURÍSTICOS"
+        },
+        {
+          "fs": 14,
+          "lh": 22.75,
+          "color": "rgba(255, 255, 255, 0.6)",
+          "el": "p.mt-5.max-w-xs",
+          "txt": "Di qué quieres en Extremadura y te lo localizamos."
+        },
+        {
+          "fs": 14,
+          "lh": 20,
+          "color": "rgba(255, 255, 255, 0.7)",
+          "el": "p.mt-5.text-sm",
+          "txt": "Mérida, Extremadura, España · Teléfono 686.96.12.9"
+        },
+        {
+          "fs": 12,
+          "lh": 16,
+          "color": "rgba(255, 255, 255, 0.45)",
+          "el": "p",
+          "txt": "© 2026 Extremadura Properties. Todos los derechos "
+        }
+      ],
+      "lowLH": 3,
+      "sections": [
+        {
+          "tag": "header",
+          "h": 113,
+          "y": 0
+        },
+        {
+          "tag": "main",
+          "h": 4571,
+          "y": 113
+        },
+        {
+          "tag": "section",
+          "h": 1024,
+          "y": 113
+        },
+        {
+          "tag": "section",
+          "h": 704,
+          "y": 1137
+        },
+        {
+          "tag": "section",
+          "h": 2094,
+          "y": 1841
+        },
+        {
+          "tag": "section",
+          "h": 749,
+          "y": 3935
+        },
+        {
+          "tag": "footer",
+          "h": 397,
+          "y": 4684
+        }
+      ],
+      "imgs": [
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "192x96",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "imagen-portada-LLRmq.png",
+          "nat": "1600x900",
+          "disp": "768x964",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "eb14b537-6fcc-4000-9c4b-304647f6c194.png",
+          "nat": "1280x832",
+          "disp": "275x183",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "1a201a50-3106-405d-8e57-d25c3ec8bd04.png",
+          "nat": "1280x832",
+          "disp": "275x183",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "5289be65-e559-4fc5-81c6-6ba8bc63e120.png",
+          "nat": "1280x832",
+          "disp": "275x183",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "474d8dae-bc44-42d7-aaac-ac340ca475a1.png",
+          "nat": "1280x832",
+          "disp": "275x183",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "45922436-0ceb-40c0-aa21-34779878ba7e.png",
+          "nat": "1280x832",
+          "disp": "275x183",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "195x97",
+          "alt": "yes",
+          "lazy": "auto"
+        }
+      ],
+      "navLinks": [
+        "OFRECEMOS / BUSCAMOS"
+      ],
+      "burger": [],
+      "headings": [
+        "H1|DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+        "H2|EXPERTOS EN EXTREMADURA",
+        "H3|CONOCEMOS EL TERRITORIO.",
+        "H3|CONOCEMOS LAS ADMINISTRACIONES.",
+        "H3|CONOCEMOS LAS MEJORES OPORTUNIDADES.",
+        "H3|CONOCEMOS EL ENTORNO EMPRESARIAL.",
+        "H2|CINCO CAMINOS PARA INVERTIR EN EXTREMADURA",
+        "H3|INDUSTRIA",
+        "H3|SUELO RÚSTICO",
+        "H3|ADQUISICIÓN DE EMPRESAS",
+        "H3|TURISMO",
+        "H3|INMOBILIARIO",
+        "H2|SABEMOS DÓNDE BUSCAR Y CON QUIÉN HABLAR."
+      ],
+      "focusOutline": "none/3px",
+      "altMissing": 0,
+      "buttons": 17
+    },
+    "fullHeight": 5081,
+    "files": [
+      "shot-tablet-fold.png",
+      "shot-tablet-full.png",
+      "shot-tablet-mid.png"
+    ],
+    "requestCount": 33,
+    "failedCount": 0,
+    "failures": [],
+    "thirdParty": [
+      "horizons-cdn.hostinger.com",
+      "fonts.googleapis.com",
+      "images.hostinger.com",
+      "fonts.gstatic.com"
+    ],
+    "totalKB": 1579
+  },
+  {
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "label": "Móvil · 390×844"
+    },
+    "metrics": {
+      "url": "https://www.extremaduraproperties.com/",
+      "title": "Extremadura Properties | Inversión en Extremadura",
+      "innerW": 390,
+      "innerH": 844,
+      "docW": 390,
+      "docH": 6484,
+      "hScroll": false,
+      "hScrollAmount": 0,
+      "bodyFont": "Barlow, ui-sans-serif, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLH": "24px",
+      "bodyColor": "rgb(0, 0, 0)",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "h1Size": "48px",
+      "h1LH": "45.6px",
+      "h1Family": "\"Barlow Condensed\", Barlow, ui-sans-serif, system-ui, sans-serif",
+      "h1Text": "DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+      "h1Height": 137,
+      "overflowers": [],
+      "smallTargetsCount": 6,
+      "smallTargets": [
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Inicio",
+          "w": 33,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Oportunidades",
+          "w": 90,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Extremadura",
+          "w": 79,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Expertos",
+          "w": 55,
+          "h": 17
+        },
+        {
+          "el": "a.text-sm.text-white/70",
+          "label": "Contacto",
+          "w": 56,
+          "h": 17
+        },
+        {
+          "el": "a.mt-4.inline-flex",
+          "label": "CUÉNTANOS QUÉ BUSCAS",
+          "w": 223,
+          "h": 20
+        }
+      ],
+      "smallTextCount": 8,
+      "smallText": [
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Cada comarca, cada municipio y cada particularidad"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Sabemos cómo trabajan y a qué interlocutor dirigir"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Identificamos activos y proyectos antes de que lle"
+        },
+        {
+          "fs": 15,
+          "lh": 24.375,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-2.text-[15px]",
+          "txt": "Contacto directo con los actores locales relevante"
+        },
+        {
+          "fs": 13,
+          "lh": 19.5,
+          "color": "rgb(89, 105, 97)",
+          "el": "p.mt-3.text-[13px]",
+          "txt": "HOTELES · CASAS RURALES · PROYECTOS TURÍSTICOS"
+        },
+        {
+          "fs": 14,
+          "lh": 22.75,
+          "color": "rgba(255, 255, 255, 0.6)",
+          "el": "p.mt-5.max-w-xs",
+          "txt": "Di qué quieres en Extremadura y te lo localizamos."
+        },
+        {
+          "fs": 14,
+          "lh": 20,
+          "color": "rgba(255, 255, 255, 0.7)",
+          "el": "p.mt-5.text-sm",
+          "txt": "Mérida, Extremadura, España · Teléfono 686.96.12.9"
+        },
+        {
+          "fs": 12,
+          "lh": 16,
+          "color": "rgba(255, 255, 255, 0.45)",
+          "el": "p",
+          "txt": "© 2026 Extremadura Properties. Todos los derechos "
+        }
+      ],
+      "lowLH": 3,
+      "sections": [
+        {
+          "tag": "header",
+          "h": 97,
+          "y": 0
+        },
+        {
+          "tag": "main",
+          "h": 5574,
+          "y": 97
+        },
+        {
+          "tag": "section",
+          "h": 918,
+          "y": 97
+        },
+        {
+          "tag": "section",
+          "h": 955,
+          "y": 1015
+        },
+        {
+          "tag": "section",
+          "h": 3037,
+          "y": 1970
+        },
+        {
+          "tag": "section",
+          "h": 664,
+          "y": 5006
+        },
+        {
+          "tag": "footer",
+          "h": 813,
+          "y": 5671
+        }
+      ],
+      "imgs": [
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "144x72",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "imagen-portada-LLRmq.png",
+          "nat": "1600x900",
+          "disp": "390x858",
+          "alt": "yes",
+          "lazy": "auto"
+        },
+        {
+          "src": "eb14b537-6fcc-4000-9c4b-304647f6c194.png",
+          "nat": "1280x832",
+          "disp": "350x233",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "1a201a50-3106-405d-8e57-d25c3ec8bd04.png",
+          "nat": "1280x832",
+          "disp": "350x233",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "5289be65-e559-4fc5-81c6-6ba8bc63e120.png",
+          "nat": "1280x832",
+          "disp": "350x233",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "474d8dae-bc44-42d7-aaac-ac340ca475a1.png",
+          "nat": "1280x832",
+          "disp": "350x233",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "45922436-0ceb-40c0-aa21-34779878ba7e.png",
+          "nat": "1280x832",
+          "disp": "350x233",
+          "alt": "yes",
+          "lazy": "lazy"
+        },
+        {
+          "src": "46895521b8003063840e5f2bc3f58ee7.png",
+          "nat": "1600x800",
+          "disp": "224x112",
+          "alt": "yes",
+          "lazy": "auto"
+        }
+      ],
+      "navLinks": [
+        "OFRECEMOS / BUSCAMOS"
+      ],
+      "burger": [],
+      "headings": [
+        "H1|DINOS QUÉ BUSCAS EN EXTREMADURA Y TE LO LOCALIZAMOS.",
+        "H2|EXPERTOS EN EXTREMADURA",
+        "H3|CONOCEMOS EL TERRITORIO.",
+        "H3|CONOCEMOS LAS ADMINISTRACIONES.",
+        "H3|CONOCEMOS LAS MEJORES OPORTUNIDADES.",
+        "H3|CONOCEMOS EL ENTORNO EMPRESARIAL.",
+        "H2|CINCO CAMINOS PARA INVERTIR EN EXTREMADURA",
+        "H3|INDUSTRIA",
+        "H3|SUELO RÚSTICO",
+        "H3|ADQUISICIÓN DE EMPRESAS",
+        "H3|TURISMO",
+        "H3|INMOBILIARIO",
+        "H2|SABEMOS DÓNDE BUSCAR Y CON QUIÉN HABLAR."
+      ],
+      "focusOutline": "none/3px",
+      "altMissing": 0,
+      "buttons": 17
+    },
+    "fullHeight": 6484,
+    "files": [
+      "shot-mobile-fold.png",
+      "shot-mobile-full.png",
+      "shot-mobile-mid.png"
+    ],
+    "requestCount": 33,
+    "failedCount": 0,
+    "failures": [],
+    "thirdParty": [
+      "horizons-cdn.hostinger.com",
+      "fonts.googleapis.com",
+      "images.hostinger.com",
+      "fonts.gstatic.com"
+    ],
+    "totalKB": 1579
+  }
+]

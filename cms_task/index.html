@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitácora — CMS Minimalista de Trabajo y Verificación</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Newsreader (Serif editorial sutil) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        paper: '#ffffff',
+                        canvas: '#fafafa',
+                        subtle: '#f4f4f5',
+                        border: '#e5e7eb',
+                        ink: '#111827',
+                        muted: '#6b7280',
+                        slateaccent: '#334155',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ajustes sutiles de barra de desplazamiento y microinteracciones */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+
+        /* Animación suave de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+        /* Checkbox personalizado minimalista */
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 5px;
+            background-color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+        .custom-checkbox:hover {
+            border-color: #334155;
+        }
+        .custom-checkbox:checked {
+            background-color: #111827;
+            border-color: #111827;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            width: 5px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg);
+            margin-bottom: 1px;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-slate-200 selection:text-ink min-h-screen flex flex-col">
+
+    <!-- Notificación Toast (Sin alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Barra Superior / Header Editorial -->
+    <header class="bg-paper border-b border-border sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Marca / Título -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg border border-border bg-canvas flex items-center justify-center text-ink">
+                    <i data-lucide="check-square" class="w-4 h-4 stroke-[1.75]"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-xl tracking-tight text-ink leading-none">CMS-TASKER</h1>
+                    <p class="text-[11px] text-muted tracking-wide uppercase mt-0.5 hidden sm:block">Control y Verificación de Trabajo</p>
+                </div>
+            </div>
+
+            <!-- Selector de Vista (Móvil y Desktop) -->
+            <nav class="flex items-center bg-subtle p-1 rounded-lg border border-border/60" aria-label="Vistas principales">
+                <button onclick="setViewMode('split')" id="btn-view-split" class="view-tab hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all bg-paper text-ink shadow-xs">
+                    <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
+                    <span>Dividida</span>
+                </button>
+                <button onclick="setViewMode('tasks')" id="btn-view-tasks" class="view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all text-muted hover:text-ink">
+                    <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+                    <span>Tareas</span>
+                </button>
+                <button onclick="setViewMode('calendar')" id="btn-view-calendar" class="view-tab flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all text-muted hover:text-ink">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                    <span>Calendario</span>
+                </button>
+            </nav>
+
+            <!-- Acciones de Respaldo y Nueva Tarea -->
+            <div class="flex items-center gap-2">
+                <!-- Botones discretos Exportar / Importar JSON -->
+                <div class="hidden sm:flex items-center border border-border rounded-lg bg-paper divide-x divide-border">
+                    <button onclick="exportData()" title="Exportar respaldo JSON" class="p-2 text-muted hover:text-ink hover:bg-subtle/50 transition-colors rounded-l-lg">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <label title="Importar respaldo JSON" class="p-2 text-muted hover:text-ink hover:bg-subtle/50 transition-colors rounded-r-lg cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <input type="file" id="import-input" accept=".json" class="hidden" onchange="importData(event)">
+                    </label>
+                </div>
+
+                <button onclick="openTaskModal()" class="flex items-center gap-1.5 bg-ink hover:bg-slateaccent text-white text-xs font-medium px-3.5 py-2 rounded-lg transition-colors shadow-xs cursor-pointer">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Nueva tarea</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Resumen y Progreso Global -->
+    <section class="bg-paper border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="text-muted">Total:</span>
+                    <span id="stat-total" class="font-semibold text-ink">0</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span class="text-muted">Pendientes:</span>
+                    <span id="stat-pending" class="font-semibold text-ink">0</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>
+                    <span class="text-muted">Verificando:</span>
+                    <span id="stat-review" class="font-semibold text-ink">0</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    <span class="text-muted">Completadas:</span>
+                    <span id="stat-completed" class="font-semibold text-ink">0</span>
+                </div>
+            </div>
+
+            <!-- Barra de progreso minimalista -->
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span class="text-muted whitespace-nowrap">Progreso global</span>
+                <div class="w-full sm:w-36 h-1.5 bg-subtle rounded-full overflow-hidden border border-border/50">
+                    <div id="global-progress-bar" class="h-full bg-ink transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="global-progress-text" class="font-medium text-ink w-8 text-right">0%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- COLUMNA IZQUIERDA: CALENDARIO MENSUAL INTERACTIVO -->
+            <section id="calendar-section" class="lg:col-span-5 bg-paper border border-border rounded-xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                <!-- Cabecera del Calendario -->
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <h2 id="calendar-month-year" class="font-serif text-lg text-ink capitalize">Noviembre 2026</h2>
+                        <p id="calendar-subtitle" class="text-xs text-muted mt-0.5">Selecciona un día para filtrar o agendar</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="goToToday()" class="px-2.5 py-1 text-xs font-medium text-muted hover:text-ink border border-border rounded-md hover:bg-subtle/60 transition-colors">
+                            Hoy
+                        </button>
+                        <div class="flex items-center border border-border rounded-md divide-x divide-border">
+                            <button onclick="changeMonth(-1)" aria-label="Mes anterior" class="p-1.5 text-muted hover:text-ink hover:bg-subtle/60 transition-colors rounded-l-md">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="changeMonth(1)" aria-label="Mes siguiente" class="p-1.5 text-muted hover:text-ink hover:bg-subtle/60 transition-colors rounded-r-md">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Días de la semana -->
+                <div class="grid grid-cols-7 text-center text-[11px] font-medium text-muted uppercase tracking-wider mb-2">
+                    <div>Lun</div>
+                    <div>Mar</div>
+                    <div>Mié</div>
+                    <div>Jue</div>
+                    <div>Vie</div>
+                    <div>Sáb</div>
+                    <div>Dom</div>
+                </div>
+
+                <!-- Cuadrícula de Días -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1">
+                    <!-- Generado dinámicamente por JS -->
+                </div>
+
+                <!-- Leyenda y Acción rápida del día seleccionado -->
+                <div class="mt-5 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-3 text-muted">
+                        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Pendiente</span>
+                        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>Revisión</span>
+                        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Lista</span>
+                    </div>
+
+                    <div id="selected-date-actions" class="hidden items-center gap-2">
+                        <button onclick="clearDateFilter()" class="text-muted hover:text-ink underline underline-offset-2">
+                            Ver todas
+                        </button>
+                        <button onclick="openTaskModalWithSelectedDate()" class="inline-flex items-center gap-1 px-2.5 py-1 bg-subtle hover:bg-slate-200/70 text-ink font-medium rounded-md border border-border transition-colors">
+                            <i data-lucide="plus" class="w-3 h-3"></i>
+                            <span>Añadir en fecha</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: GESTIÓN Y VERIFICACIÓN DE TAREAS -->
+            <section id="tasks-section" class="lg:col-span-7 flex flex-col gap-4">
+                
+                <!-- Barra de Filtros y Búsqueda -->
+                <div class="bg-paper border border-border rounded-xl p-4 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <!-- Filtros rápidos de estado -->
+                        <div class="flex items-center gap-1 bg-subtle p-1 rounded-lg border border-border/60 overflow-x-auto max-w-full">
+                            <button onclick="setStatusFilter('all')" data-filter="all" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium bg-paper text-ink shadow-xs transition-all whitespace-nowrap">
+                                Todas
+                            </button>
+                            <button onclick="setStatusFilter('today')" data-filter="today" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium text-muted hover:text-ink transition-all whitespace-nowrap">
+                                Hoy
+                            </button>
+                            <button onclick="setStatusFilter('pending')" data-filter="pending" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium text-muted hover:text-ink transition-all whitespace-nowrap">
+                                Pendientes
+                            </button>
+                            <button onclick="setStatusFilter('review')" data-filter="review" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium text-muted hover:text-ink transition-all whitespace-nowrap">
+                                En revisión
+                            </button>
+                            <button onclick="setStatusFilter('completed')" data-filter="completed" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium text-muted hover:text-ink transition-all whitespace-nowrap">
+                                Completadas
+                            </button>
+                        </div>
+
+                        <!-- Selector de Categoría -->
+                        <div class="flex items-center gap-2">
+                            <select id="category-filter" onchange="setCategoryFilter(this.value)" class="text-xs bg-paper border border-border rounded-lg px-2.5 py-1.5 text-ink focus:outline-none focus:border-slateaccent">
+                                <option value="all">Todas las categorías</option>
+                                <option value="Desarrollo">Desarrollo</option>
+                                <option value="QA / Testing">QA / Testing</option>
+                                <option value="Auditoría">Auditoría</option>
+                                <option value="Diseño / Contenido">Diseño / Contenido</option>
+                                <option value="Personal">Personal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Buscador y Etiqueta de Fecha Filtrada -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div class="relative flex-1 min-w-[200px]">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar por título, nota o criterio de verificación..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-canvas border border-border rounded-lg text-ink placeholder:text-muted focus:outline-none focus:bg-paper focus:border-slateaccent transition-colors">
+                        </div>
+
+                        <div id="active-date-badge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slateaccent font-medium">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                            <span id="active-date-label">Fecha</span>
+                            <button onclick="clearDateFilter()" class="ml-1 hover:text-ink" title="Quitar filtro de fecha">
+                                <i data-lucide="x" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Tareas -->
+                <div id="tasks-list" class="flex flex-col gap-3">
+                    <!-- Renderizado dinámico por JS -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Pie discreto en móvil para respaldos -->
+    <footer class="sm:hidden bg-paper border-t border-border py-3 px-4 flex items-center justify-between text-xs text-muted">
+        <span>Guardado local automático</span>
+        <div class="flex items-center gap-3">
+            <button onclick="exportData()" class="underline">Exportar JSON</button>
+            <label class="underline cursor-pointer">
+                Importar
+                <input type="file" accept=".json" class="hidden" onchange="importData(event)">
+            </label>
+        </div>
+    </footer>
+
+    <!-- MODAL PARA CREAR / EDITAR TAREA Y CHECKLIST DE VERIFICACIÓN -->
+    <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/25 backdrop-blur-[1px] p-4 overflow-y-auto">
+        <div class="bg-paper border border-border rounded-xl w-full max-w-lg shadow-xl animate-fade-in my-auto">
+            <!-- Cabecera Modal -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+                <h3 id="modal-title" class="font-serif text-lg text-ink">Nueva tarea de trabajo</h3>
+                <button onclick="closeTaskModal()" class="text-muted hover:text-ink p-1 rounded-md hover:bg-subtle transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Formulario -->
+            <form id="task-form" onsubmit="saveTask(event)" class="p-5 flex flex-col gap-4">
+                <input type="hidden" id="task-id">
+
+                <!-- Título -->
+                <div>
+                    <label for="task-title" class="block text-xs font-medium text-ink mb-1">Título de la tarea *</label>
+                    <input type="text" id="task-title" required placeholder="Ej. Verificar flujo de pago y webhooks" class="w-full px-3 py-2 text-sm bg-paper border border-border rounded-lg text-ink placeholder:text-muted focus:outline-none focus:border-slateaccent">
+                </div>
+
+                <!-- Fila: Fecha, Categoría, Prioridad -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="task-date" class="block text-xs font-medium text-ink mb-1">Fecha límite *</label>
+                        <input type="date" id="task-date" required class="w-full px-2.5 py-2 text-xs bg-paper border border-border rounded-lg text-ink focus:outline-none focus:border-slateaccent">
+                    </div>
+                    <div>
+                        <label for="task-category" class="block text-xs font-medium text-ink mb-1">Categoría</label>
+                        <select id="task-category" class="w-full px-2.5 py-2 text-xs bg-paper border border-border rounded-lg text-ink focus:outline-none focus:border-slateaccent">
+                            <option value="Desarrollo">Desarrollo</option>
+                            <option value="QA / Testing">QA / Testing</option>
+                            <option value="Auditoría">Auditoría</option>
+                            <option value="Diseño / Contenido">Diseño / Contenido</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="task-priority" class="block text-xs font-medium text-ink mb-1">Prioridad</label>
+                        <select id="task-priority" class="w-full px-2.5 py-2 text-xs bg-paper border border-border rounded-lg text-ink focus:outline-none focus:border-slateaccent">
+                            <option value="low">Baja</option>
+                            <option value="medium" selected>Media</option>
+                            <option value="high">Alta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Estado -->
+                <div>
+                    <label class="block text-xs font-medium text-ink mb-1.5">Estado actual</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="task-status" value="pending" class="peer hidden" checked>
+                            <div class="text-center py-1.5 px-2 text-xs border border-border rounded-lg text-muted peer-checked:border-ink peer-checked:bg-subtle peer-checked:text-ink font-medium transition-all">
+                                Pendiente
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="task-status" value="review" class="peer hidden">
+                            <div class="text-center py-1.5 px-2 text-xs border border-border rounded-lg text-muted peer-checked:border-sky-600 peer-checked:bg-sky-50/70 peer-checked:text-sky-900 font-medium transition-all">
+                                En revisión
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="task-status" value="completed" class="peer hidden">
+                            <div class="text-center py-1.5 px-2 text-xs border border-border rounded-lg text-muted peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 peer-checked:text-emerald-900 font-medium transition-all">
+                                Completada
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Descripción / Notas -->
+                <div>
+                    <label for="task-notes" class="block text-xs font-medium text-ink mb-1">Notas de contexto o verificación</label>
+                    <textarea id="task-notes" rows="2" placeholder="Detalles técnicos, enlaces o criterios generales..." class="w-full px-3 py-2 text-xs bg-paper border border-border rounded-lg text-ink placeholder:text-muted focus:outline-none focus:border-slateaccent resize-none"></textarea>
+                </div>
+
+                <!-- Checklist de Verificación (Subtareas / Criterios de aceptación) -->
+                <div class="bg-canvas border border-border rounded-lg p-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-medium text-ink flex items-center gap-1.5">
+                            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-slateaccent"></i>
+                            <span>Criterios de verificación (Checklist)</span>
+                        </label>
+                        <span class="text-[11px] text-muted">Puntos a comprobar</span>
+                    </div>
+
+                    <!-- Input para añadir criterio -->
+                    <div class="flex gap-2 mb-2.5">
+                        <input type="text" id="new-check-item" placeholder="Ej. Probar en resolución móvil..." onkeydown="handleCheckInputKey(event)" class="flex-1 px-2.5 py-1.5 text-xs bg-paper border border-border rounded-md text-ink placeholder:text-muted focus:outline-none focus:border-slateaccent">
+                        <button type="button" onclick="addModalCheckItem()" class="px-3 py-1.5 text-xs font-medium bg-paper hover:bg-subtle text-ink border border-border rounded-md transition-colors">
+                            Añadir
+                        </button>
+                    </div>
+
+                    <!-- Lista temporal en el modal -->
+                    <ul id="modal-checklist" class="flex flex-col gap-1.5 max-h-36 overflow-y-auto">
+                        <!-- Renderizado dinámico -->
+                    </ul>
+                </div>
+
+                <!-- Botones del Formulario -->
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-border">
+                    <button type="button" onclick="closeTaskModal()" class="px-3.5 py-2 text-xs font-medium text-muted hover:text-ink rounded-lg transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 text-xs font-medium bg-ink hover:bg-slateaccent text-white rounded-lg transition-colors shadow-xs">
+                        Guardar tarea
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN DE ELIMINACIÓN (Reemplaza confirm()) -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/25 backdrop-blur-[1px] p-4">
+        <div class="bg-paper border border-border rounded-xl w-full max-w-sm p-5 shadow-xl animate-fade-in">
+            <h4 class="font-serif text-base text-ink mb-1">¿Eliminar esta tarea?</h4>
+            <p class="text-xs text-muted mb-4">Esta acción eliminará la tarea y su lista de verificación de forma permanente.</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeDeleteModal()" class="px-3 py-1.5 text-xs font-medium text-muted hover:text-ink rounded-lg">Cancelar</button>
+                <button id="confirm-delete-btn" class="px-3.5 py-1.5 text-xs font-medium bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ESTADO Y PERSISTENCIA DEL CMS
+         */
+        const STORAGE_KEY = 'bitacora_cms_tasks_v1';
+
+        // Utilidad para obtener fecha local en formato YYYY-MM-DD
+        function getTodayStr() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function addDaysStr(days) {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        // Datos iniciales de ejemplo para primera visita
+        const DEFAULT_TASKS = [
+            {
+                id: 't-101',
+                title: 'Auditoría de rendimiento y accesibilidad en producción',
+                notes: 'Revisar métricas Core Web Vitals y contraste tipográfico antes del despliegue semanal.',
+                date: getTodayStr(),
+                category: 'Auditoría',
+                priority: 'high',
+                status: 'review',
+                checklist: [
+                    { id: 'c-1', text: 'Puntuación Lighthouse > 95 en móvil', done: true },
+                    { id: 'c-2', text: 'Verificar etiquetas ARIA en navegación principal', done: true },
+                    { id: 'c-3', text: 'Comprobar tiempos de respuesta de API < 200ms', done: false }
+                ]
+            },
+            {
+                id: 't-102',
+                title: 'Implementar exportación de reportes mensuales',
+                notes: 'Asegurar compatibilidad con formato JSON y validación de esquema.',
+                date: getTodayStr(),
+                category: 'Desarrollo',
+                priority: 'medium',
+                status: 'pending',
+                checklist: [
+                    { id: 'c-4', text: 'Generar estructura de datos limpia', done: true },
+                    { id: 'c-5', text: 'Añadir notificación de confirmación al descargar', done: false }
+                ]
+            },
+            {
+                id: 't-103',
+                title: 'Validación QA de formularios y estados vacíos',
+                notes: 'Comprobar que ningún campo permita envíos vacíos ni rompa el diseño.',
+                date: addDaysStr(2),
+                category: 'QA / Testing',
+                priority: 'medium',
+                status: 'pending',
+                checklist: [
+                    { id: 'c-6', text: 'Probar textos largos en tarjetas de tareas', done: false },
+                    { id: 'c-7', text: 'Verificar persistencia tras recargar navegador', done: false }
+                ]
+            },
+            {
+                id: 't-104',
+                title: 'Revisión de arquitectura de información',
+                notes: 'Definición de categorías base y flujo de estados.',
+                date: addDaysStr(-1),
+                category: 'Diseño / Contenido',
+                priority: 'low',
+                status: 'completed',
+                checklist: [
+                    { id: 'c-8', text: 'Definir paleta neutra en tema claro', done: true },
+                    { id: 'c-9', text: 'Validar jerarquía tipográfica', done: true }
+                ]
+            }
+        ];
+
+        // Estado global de la aplicación
+        let state = {
+            tasks: [],
+            currentMonth: new Date().getMonth(),
+            currentYear: new Date().getFullYear(),
+            selectedDate: null, // YYYY-MM-DD o null
+            statusFilter: 'all', // all, today, pending, review, completed
+            categoryFilter: 'all',
+            searchQuery: '',
+            viewMode: window.innerWidth >= 768 ? 'split' : 'tasks',
+            modalChecklist: [],
+            taskToDelete: null
+        };
+
+        // Cargar datos desde localStorage
+        function loadTasks() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    state.tasks = JSON.parse(raw);
+                } else {
+                    state.tasks = DEFAULT_TASKS;
+                    saveTasksToStorage();
+                }
+            } catch (e) {
+                console.error('Error al leer localStorage:', e);
+                state.tasks = DEFAULT_TASKS;
+            }
+        }
+
+        // Guardar datos en localStorage
+        function saveTasksToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks));
+            } catch (e) {
+                showToast('Error al guardar en el navegador', 'error');
+            }
+        }
+
+        /**
+         * RENDERIZADO GENERAL Y ESTADÍSTICAS
+         */
+        function renderAll() {
+            updateStats();
+            renderCalendar();
+            renderTasks();
+            updateViewLayout();
+            lucide.createIcons();
+        }
+
+        function updateStats() {
+            const total = state.tasks.length;
+            const pending = state.tasks.filter(t => t.status === 'pending').length;
+            const review = state.tasks.filter(t => t.status === 'review').length;
+            const completed = state.tasks.filter(t => t.status === 'completed').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-review').textContent = review;
+            document.getElementById('stat-completed').textContent = completed;
+
+            const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+            document.getElementById('global-progress-bar').style.width = `${pct}%`;
+            document.getElementById('global-progress-text').textContent = `${pct}%`;
+        }
+
+        /**
+         * NAVEGACIÓN DE VISTAS (Dividida / Tareas / Calendario)
+         */
+        function setViewMode(mode) {
+            state.viewMode = mode;
+            updateViewLayout();
+        }
+
+        function updateViewLayout() {
+            const calSec = document.getElementById('calendar-section');
+            const taskSec = document.getElementById('tasks-section');
+            const tabs = {
+                split: document.getElementById('btn-view-split'),
+                tasks: document.getElementById('btn-view-tasks'),
+                calendar: document.getElementById('btn-view-calendar')
+            };
+
+            // Resetear estilos de pestañas
+            Object.entries(tabs).forEach(([key, el]) => {
+                if (!el) return;
+                if (key === state.viewMode) {
+                    el.classList.add('bg-paper', 'text-ink', 'shadow-xs');
+                    el.classList.remove('text-muted');
+                } else {
+                    el.classList.remove('bg-paper', 'text-ink', 'shadow-xs');
+                    el.classList.add('text-muted');
+                }
+            });
+
+            if (state.viewMode === 'split') {
+                calSec.classList.remove('hidden', 'lg:col-span-12');
+                calSec.classList.add('lg:col-span-5');
+                taskSec.classList.remove('hidden', 'lg:col-span-12');
+                taskSec.classList.add('lg:col-span-7');
+            } else if (state.viewMode === 'tasks') {
+                calSec.classList.add('hidden');
+                taskSec.classList.remove('hidden', 'lg:col-span-7');
+                taskSec.classList.add('lg:col-span-12');
+            } else if (state.viewMode === 'calendar') {
+                taskSec.classList.add('hidden');
+                calSec.classList.remove('hidden', 'lg:col-span-5');
+                calSec.classList.add('lg:col-span-12');
+            }
+        }
+
+        /**
+         * CALENDARIO MENSUAL INTERACTIVO
+         */
+        const MONTH_NAMES = [
+            'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+        ];
+
+        function changeMonth(delta) {
+            state.currentMonth += delta;
+            if (state.currentMonth > 11) {
+                state.currentMonth = 0;
+                state.currentYear++;
+            } else if (state.currentMonth < 0) {
+                state.currentMonth = 11;
+                state.currentYear--;
+            }
+            renderCalendar();
+        }
+
+        function goToToday() {
+            const now = new Date();
+            state.currentMonth = now.getMonth();
+            state.currentYear = now.getFullYear();
+            selectCalendarDate(getTodayStr());
+        }
+
+        function selectCalendarDate(dateStr) {
+            if (state.selectedDate === dateStr) {
+                state.selectedDate = null;
+            } else {
+                state.selectedDate = dateStr;
+                // Si está en vista solo calendario, cambiar a vista dividida o tareas para ver el filtro
+                if (state.viewMode === 'calendar') {
+                    state.viewMode = window.innerWidth >= 768 ? 'split' : 'tasks';
+                    updateViewLayout();
+                }
+            }
+            renderCalendar();
+            renderTasks();
+            lucide.createIcons();
+        }
+
+        function clearDateFilter() {
+            state.selectedDate = null;
+            renderCalendar();
+            renderTasks();
+            lucide.createIcons();
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const titleEl = document.getElementById('calendar-month-year');
+            const subtitleEl = document.getElementById('calendar-subtitle');
+            const actionsEl = document.getElementById('selected-date-actions');
+
+            titleEl.textContent = `${MONTH_NAMES[state.currentMonth]} ${state.currentYear}`;
+
+            if (state.selectedDate) {
+                subtitleEl.textContent = `Filtrando por: ${formatHumanDate(state.selectedDate)}`;
+                actionsEl.classList.remove('hidden');
+                actionsEl.classList.add('flex');
+            } else {
+                subtitleEl.textContent = 'Selecciona un día para filtrar o agendar';
+                actionsEl.classList.add('hidden');
+                actionsEl.classList.remove('flex');
+            }
+
+            grid.innerHTML = '';
+
+            const firstDayOfMonth = new Date(state.currentYear, state.currentMonth, 1);
+            // Ajustar para que Lunes = 0 ... Domingo = 6
+            let startDay = firstDayOfMonth.getDay() - 1;
+            if (startDay < 0) startDay = 6;
+
+            const daysInMonth = new Date(state.currentYear, state.currentMonth + 1, 0).getDate();
+            const todayStr = getTodayStr();
+
+            // Celdas vacías previas
+            for (let i = 0; i < startDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'h-12 sm:h-14 rounded-lg bg-canvas/40';
+                grid.appendChild(emptyCell);
+            }
+
+            // Días del mes
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${state.currentYear}-${String(state.currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayTasks = state.tasks.filter(t => t.date === dateStr);
+                const isToday = dateStr === todayStr;
+                const isSelected = dateStr === state.selectedDate;
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.onclick = () => selectCalendarDate(dateStr);
+
+                let baseClasses = 'h-12 sm:h-14 rounded-lg border p-1.5 flex flex-col justify-between items-start transition-all text-left relative cursor-pointer ';
+                if (isSelected) {
+                    baseClasses += 'border-ink bg-slate-100/80 ring-1 ring-ink/10';
+                } else if (isToday) {
+                    baseClasses += 'border-slate-400 bg-paper font-semibold';
+                } else {
+                    baseClasses += 'border-transparent hover:border-border hover:bg-canvas bg-paper';
+                }
+
+                cell.className = baseClasses;
+
+                // Número del día
+                const numSpan = document.createElement('span');
+                numSpan.className = `text-xs leading-none ${isToday ? 'bg-ink text-white px-1.5 py-0.5 rounded-sm' : 'text-ink'}`;
+                numSpan.textContent = day;
+                cell.appendChild(numSpan);
+
+                // Indicadores de tareas (puntos por estado)
+                if (dayTasks.length > 0) {
+                    const dotsWrap = document.createElement('div');
+                    dotsWrap.className = 'flex items-center gap-1 flex-wrap max-w-full';
+                    
+                    dayTasks.slice(0, 4).forEach(t => {
+                        const dot = document.createElement('span');
+                        let colorClass = 'bg-amber-500';
+                        if (t.status === 'review') colorClass = 'bg-sky-600';
+                        if (t.status === 'completed') colorClass = 'bg-emerald-600';
+                        dot.className = `w-1.5 h-1.5 rounded-full ${colorClass}`;
+                        dotsWrap.appendChild(dot);
+                    });
+
+                    if (dayTasks.length > 4) {
+                        const extra = document.createElement('span');
+                        extra.className = 'text-[9px] text-muted leading-none';
+                        extra.textContent = `+${dayTasks.length - 4}`;
+                        dotsWrap.appendChild(extra);
+                    }
+
+                    cell.appendChild(dotsWrap);
+                }
+
+                grid.appendChild(cell);
+            }
+        }
+
+        /**
+         * FILTRADO Y RENDERIZADO DE TAREAS
+         */
+        function setStatusFilter(filter) {
+            state.statusFilter = filter;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('bg-paper', 'text-ink', 'shadow-xs');
+                    btn.classList.remove('text-muted');
+                } else {
+                    btn.classList.remove('bg-paper', 'text-ink', 'shadow-xs');
+                    btn.classList.add('text-muted');
+                }
+            });
+            renderTasks();
+            lucide.createIcons();
+        }
+
+        function setCategoryFilter(cat) {
+            state.categoryFilter = cat;
+            renderTasks();
+            lucide.createIcons();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val.toLowerCase().trim();
+            renderTasks();
+            lucide.createIcons();
+        }
+
+        function getFilteredTasks() {
+            const todayStr = getTodayStr();
+            return state.tasks.filter(task => {
+                // Filtro de fecha específica del calendario
+                if (state.selectedDate && task.date !== state.selectedDate) {
+                    return false;
+                }
+
+                // Filtro rápido de estado
+                if (state.statusFilter === 'today' && task.date !== todayStr) return false;
+                if (state.statusFilter === 'pending' && task.status !== 'pending') return false;
+                if (state.statusFilter === 'review' && task.status !== 'review') return false;
+                if (state.statusFilter === 'completed' && task.status !== 'completed') return false;
+
+                // Filtro de categoría
+                if (state.categoryFilter !== 'all' && task.category !== state.categoryFilter) {
+                    return false;
+                }
+
+                // Búsqueda textual
+                if (state.searchQuery) {
+                    const inTitle = task.title.toLowerCase().includes(state.searchQuery);
+                    const inNotes = (task.notes || '').toLowerCase().includes(state.searchQuery);
+                    const inChecks = (task.checklist || []).some(c => c.text.toLowerCase().includes(state.searchQuery));
+                    if (!inTitle && !inNotes && !inChecks) return false;
+                }
+
+                return true;
+            }).sort((a, b) => {
+                // Ordenar: primero no completadas, luego por fecha
+                if (a.status === 'completed' && b.status !== 'completed') return 1;
+                if (a.status !== 'completed' && b.status === 'completed') return -1;
+                return a.date.localeCompare(b.date);
+            });
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-list');
+            const activeDateBadge = document.getElementById('active-date-badge');
+            const activeDateLabel = document.getElementById('active-date-label');
+
+            if (state.selectedDate) {
+                activeDateBadge.classList.remove('hidden');
+                activeDateBadge.classList.add('inline-flex');
+                activeDateLabel.textContent = formatHumanDate(state.selectedDate);
+            } else {
+                activeDateBadge.classList.add('hidden');
+                activeDateBadge.classList.remove('inline-flex');
+            }
+
+            const filtered = getFilteredTasks();
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-paper border border-border border-dashed rounded-xl p-10 text-center flex flex-col items-center justify-center">
+                        <div class="w-10 h-10 rounded-full bg-subtle flex items-center justify-center text-muted mb-3">
+                            <i data-lucide="inbox" class="w-5 h-5"></i>
+                        </div>
+                        <p class="font-serif text-base text-ink mb-1">No hay tareas en esta vista</p>
+                        <p class="text-xs text-muted max-w-xs mb-4">Cambia los filtros activos o registra una nueva tarea para organizar y verificar tu trabajo.</p>
+                        <button onclick="openTaskModalWithSelectedDate()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-ink text-white rounded-lg hover:bg-slateaccent transition-colors">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>Crear nueva tarea</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(task => renderTaskCard(task)).join('');
+        }
+
+        function renderTaskCard(task) {
+            const isCompleted = task.status === 'completed';
+            const totalChecks = task.checklist ? task.checklist.length : 0;
+            const doneChecks = task.checklist ? task.checklist.filter(c => c.done).length : 0;
+            const checkPct = totalChecks === 0 ? 0 : Math.round((doneChecks / totalChecks) * 100);
+
+            // Etiquetas de estado
+            const statusConfig = {
+                pending: { label: 'Pendiente', cls: 'bg-amber-50 text-amber-800 border-amber-200/80' },
+                review: { label: 'En revisión', cls: 'bg-sky-50 text-sky-800 border-sky-200/80' },
+                completed: { label: 'Completada', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200/80' }
+            };
+
+            // Etiquetas de prioridad
+            const priorityConfig = {
+                low: { label: 'Baja', dot: 'bg-slate-400' },
+                medium: { label: 'Media', dot: 'bg-amber-500' },
+                high: { label: 'Alta', dot: 'bg-rose-500' }
+            };
+
+            const st = statusConfig[task.status] || statusConfig.pending;
+            const pr = priorityConfig[task.priority] || priorityConfig.medium;
+            const isOverdue = !isCompleted && task.date < getTodayStr();
+
+            // Checklist HTML
+            let checklistHTML = '';
+            if (totalChecks > 0) {
+                checklistHTML = `
+                    <div class="mt-3 pt-3 border-t border-border/70">
+                        <div class="flex items-center justify-between text-[11px] text-muted mb-2">
+                            <span class="font-medium text-slateaccent flex items-center gap-1">
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                                Verificación (${doneChecks}/${totalChecks})
+                            </span>
+                            <span>${checkPct}%</span>
+                        </div>
+                        <div class="w-full h-1 bg-subtle rounded-full overflow-hidden mb-2.5">
+                            <div class="h-full ${checkPct === 100 ? 'bg-emerald-600' : 'bg-slateaccent'} transition-all duration-300" style="width: ${checkPct}%"></div>
+                        </div>
+                        <ul class="flex flex-col gap-1.5">
+                            ${task.checklist.map(item => `
+                                <li class="flex items-start gap-2 text-xs group">
+                                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${task.id}', '${item.id}')" class="custom-checkbox mt-0.5">
+                                    <span onclick="toggleChecklistItem('${task.id}', '${item.id}')" class="cursor-pointer leading-snug select-none ${item.done ? 'line-through text-muted' : 'text-ink'}">
+                                        ${escapeHTML(item.text)}
+                                    </span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            return `
+                <article class="bg-paper border border-border rounded-xl p-4 transition-all hover:border-slate-300 ${isCompleted ? 'opacity-75 bg-canvas/50' : ''}">
+                    <div class="flex items-start gap-3">
+                        <!-- Checkbox principal para completar -->
+                        <input type="checkbox" ${isCompleted ? 'checked' : ''} onchange="toggleTaskComplete('${task.id}')" title="Marcar tarea como completada" class="custom-checkbox mt-1">
+
+                        <div class="flex-1 min-w-0">
+                            <!-- Metadatos superiores -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2 py-0.5 text-[11px] font-medium rounded-md border border-border bg-canvas text-slateaccent">
+                                        ${escapeHTML(task.category)}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-md border ${st.cls}">
+                                        ${st.label}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 text-[11px] text-muted px-1.5" title="Prioridad ${pr.label}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${pr.dot}"></span>
+                                        ${pr.label}
+                                    </span>
+                                </div>
+
+                                <!-- Fecha y acciones -->
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-flex items-center gap-1 text-[11px] ${isOverdue ? 'text-rose-600 font-medium' : 'text-muted'}">
+                                        <i data-lucide="calendar" class="w-3 h-3"></i>
+                                        ${formatHumanDate(task.date)}
+                                    </span>
+
+                                    <div class="flex items-center gap-0.5 ml-1">
+                                        <!-- Selector rápido de estado -->
+                                        <select onchange="changeTaskStatus('${task.id}', this.value)" aria-label="Cambiar estado" class="text-[11px] bg-transparent text-muted hover:text-ink border border-transparent hover:border-border rounded px-1 py-0.5 cursor-pointer focus:outline-none">
+                                            <option value="pending" ${task.status === 'pending' ? 'selected' : ''}>Pendiente</option>
+                                            <option value="review" ${task.status === 'review' ? 'selected' : ''}>Revisión</option>
+                                            <option value="completed" ${task.status === 'completed' ? 'selected' : ''}>Lista</option>
+                                        </select>
+                                        <button onclick="openEditTaskModal('${task.id}')" title="Editar tarea" class="p-1 text-muted hover:text-ink rounded hover:bg-subtle transition-colors">
+                                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                        <button onclick="requestDeleteTask('${task.id}')" title="Eliminar tarea" class="p-1 text-muted hover:text-rose-600 rounded hover:bg-subtle transition-colors">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Título y Notas -->
+                            <h3 class="text-sm font-medium leading-snug ${isCompleted ? 'line-through text-muted' : 'text-ink'}">
+                                ${escapeHTML(task.title)}
+                            </h3>
+                            ${task.notes ? `<p class="text-xs text-muted mt-1 leading-relaxed">${escapeHTML(task.notes)}</p>` : ''}
+
+                            <!-- Checklist de verificación -->
+                            ${checklistHTML}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * INTERACCIONES SOBRE TAREAS Y CHECKLISTS
+         */
+        function toggleTaskComplete(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            if (task.status === 'completed') {
+                task.status = 'pending';
+            } else {
+                task.status = 'completed';
+            }
+            saveTasksToStorage();
+            renderAll();
+            showToast(task.status === 'completed' ? 'Tarea verificada y completada' : 'Tarea reabierta');
+        }
+
+        function changeTaskStatus(taskId, newStatus) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.status = newStatus;
+            saveTasksToStorage();
+            renderAll();
+        }
+
+        function toggleChecklistItem(taskId, checkId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task || !task.checklist) return;
+
+            const item = task.checklist.find(c => c.id === checkId);
+            if (item) {
+                item.done = !item.done;
+                // Si se marcan todos los puntos y estaba pendiente, pasar automáticamente a "En revisión"
+                const allDone = task.checklist.length > 0 && task.checklist.every(c => c.done);
+                if (allDone && task.status === 'pending') {
+                    task.status = 'review';
+                    showToast('Todos los criterios verificados — movida a "En revisión"');
+                }
+                saveTasksToStorage();
+                renderAll();
+            }
+        }
+
+        /**
+         * GESTIÓN DEL MODAL (CREAR / EDITAR)
+         */
+        function openTaskModal(defaultDate = null) {
+            document.getElementById('modal-title').textContent = 'Nueva tarea de trabajo';
+            document.getElementById('task-id').value = '';
+            document.getElementById('task-title').value = '';
+            document.getElementById('task-date').value = defaultDate || state.selectedDate || getTodayStr();
+            document.getElementById('task-category').value = 'Desarrollo';
+            document.getElementById('task-priority').value = 'medium';
+            document.getElementById('task-notes').value = '';
+            document.querySelector('input[name="task-status"][value="pending"]').checked = true;
+
+            state.modalChecklist = [];
+            renderModalChecklist();
+
+            const modal = document.getElementById('task-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('task-title').focus();
+            lucide.createIcons();
+        }
+
+        function openTaskModalWithSelectedDate() {
+            openTaskModal(state.selectedDate || getTodayStr());
+        }
+
+        function openEditTaskModal(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            document.getElementById('modal-title').textContent = 'Editar tarea y verificación';
+            document.getElementById('task-id').value = task.id;
+            document.getElementById('task-title').value = task.title;
+            document.getElementById('task-date').value = task.date;
+            document.getElementById('task-category').value = task.category;
+            document.getElementById('task-priority').value = task.priority;
+            document.getElementById('task-notes').value = task.notes || '';
+            
+            const statusRadio = document.querySelector(`input[name="task-status"][value="${task.status}"]`);
+            if (statusRadio) statusRadio.checked = true;
+
+            state.modalChecklist = task.checklist ? JSON.parse(JSON.stringify(task.checklist)) : [];
+            renderModalChecklist();
+
+            const modal = document.getElementById('task-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeTaskModal() {
+            const modal = document.getElementById('task-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleCheckInputKey(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addModalCheckItem();
+            }
+        }
+
+        function addModalCheckItem() {
+            const input = document.getElementById('new-check-item');
+            const text = input.value.trim();
+            if (!text) return;
+
+            state.modalChecklist.push({
+                id: 'c-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                text: text,
+                done: false
+            });
+            input.value = '';
+            renderModalChecklist();
+            lucide.createIcons();
+        }
+
+        function removeModalCheckItem(index) {
+            state.modalChecklist.splice(index, 1);
+            renderModalChecklist();
+            lucide.createIcons();
+        }
+
+        function toggleModalCheckItem(index) {
+            state.modalChecklist[index].done = !state.modalChecklist[index].done;
+            renderModalChecklist();
+        }
+
+        function renderModalChecklist() {
+            const list = document.getElementById('modal-checklist');
+            if (state.modalChecklist.length === 0) {
+                list.innerHTML = `<li class="text-[11px] text-muted italic py-1">Sin puntos de verificación añadidos aún.</li>`;
+                return;
+            }
+
+            list.innerHTML = state.modalChecklist.map((item, idx) => `
+                <li class="flex items-center justify-between gap-2 bg-paper border border-border rounded-md px-2.5 py-1.5 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleModalCheckItem(${idx})" class="custom-checkbox">
+                        <span class="truncate ${item.done ? 'line-through text-muted' : 'text-ink'}">${escapeHTML(item.text)}</span>
+                    </div>
+                    <button type="button" onclick="removeModalCheckItem(${idx})" class="text-muted hover:text-rose-600 p-0.5">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function saveTask(e) {
+            e.preventDefault();
+
+            // Si quedó texto pendiente en el input del checklist, añadirlo automáticamente
+            const pendingCheckInput = document.getElementById('new-check-item');
+            if (pendingCheckInput.value.trim()) {
+                addModalCheckItem();
+            }
+
+            const id = document.getElementById('task-id').value;
+            const title = document.getElementById('task-title').value.trim();
+            const date = document.getElementById('task-date').value;
+            const category = document.getElementById('task-category').value;
+            const priority = document.getElementById('task-priority').value;
+            const notes = document.getElementById('task-notes').value.trim();
+            const status = document.querySelector('input[name="task-status"]:checked').value;
+
+            if (!title || !date) return;
+
+            if (id) {
+                const idx = state.tasks.findIndex(t => t.id === id);
+                if (idx !== -1) {
+                    state.tasks[idx] = {
+                        ...state.tasks[idx],
+                        title,
+                        date,
+                        category,
+                        priority,
+                        notes,
+                        status,
+                        checklist: state.modalChecklist
+                    };
+                }
+                showToast('Tarea actualizada correctamente');
+            } else {
+                const newTask = {
+                    id: 't-' + Date.now(),
+                    title,
+                    date,
+                    category,
+                    priority,
+                    notes,
+                    status,
+                    checklist: state.modalChecklist
+                };
+                state.tasks.unshift(newTask);
+                showToast('Tarea añadida a la bitácora');
+            }
+
+            saveTasksToStorage();
+            closeTaskModal();
+            renderAll();
+        }
+
+        /**
+         * ELIMINACIÓN DE TAREAS
+         */
+        function requestDeleteTask(taskId) {
+            state.taskToDelete = taskId;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            state.taskToDelete = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+            if (state.taskToDelete) {
+                state.tasks = state.tasks.filter(t => t.id !== state.taskToDelete);
+                saveTasksToStorage();
+                closeDeleteModal();
+                renderAll();
+                showToast('Tarea eliminada');
+            }
+        });
+
+        /**
+         * EXPORTAR / IMPORTAR JSON (COPIA DE SEGURIDAD)
+         */
+        function exportData() {
+            try {
+                const dataStr = JSON.stringify(state.tasks, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `bitacora-respaldo-${getTodayStr()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Respaldo JSON descargado');
+            } catch (e) {
+                showToast('No se pudo exportar el archivo', 'error');
+            }
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported)) {
+                        throw new Error('Formato inválido');
+                    }
+                    // Validación básica de estructura
+                    const validTasks = imported.filter(item => item && typeof item.title === 'string' && typeof item.date === 'string');
+                    state.tasks = validTasks;
+                    saveTasksToStorage();
+                    renderAll();
+                    showToast(`Se importaron ${validTasks.length} tareas correctamente`);
+                } catch (err) {
+                    showToast('Archivo JSON inválido o dañado', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        /**
+         * UTILIDADES VISUALES Y FORMATO
+         */
+        function formatHumanDate(dateStr) {
+            if (!dateStr) return '';
+            const today = getTodayStr();
+            if (dateStr === today) return 'Hoy';
+            if (dateStr === addDaysStr(1)) return 'Mañana';
+            if (dateStr === addDaysStr(-1)) return 'Ayer';
+
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const shortMonths = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+            return `${d} ${shortMonths[m - 1]} ${y}`;
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderCol = type === 'error' ? 'border-rose-300 text-rose-800' : 'border-border text-ink';
+            toast.className = `bg-paper border ${borderCol} px-3.5 py-2.5 rounded-lg shadow-md text-xs font-medium flex items-center gap-2 animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `
+                <span class="w-1.5 h-1.5 rounded-full ${type === 'error' ? 'bg-rose-600' : 'bg-ink'}"></span>
+                <span>${escapeHTML(message)}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.2s ease';
+                setTimeout(() => toast.remove(), 200);
+            }, 2600);
+        }
+
+        // Cerrar modales con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeTaskModal();
+                closeDeleteModal();
+            }
+        });
+
+        // Inicialización al cargar ventana
+        window.onload = function() {
+            loadTasks();
+            renderAll();
+        };
+    </script>
+</body>
+</html>

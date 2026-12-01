@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditoría de diseño — Extremadura Properties · 4 resoluciones</title>
+    <meta name="description"
+        content="Auditoría visual de extremaduraproperties.com en PC, portátil, tablet y móvil: 24 capturas, métricas medidas en navegador y 12 hallazgos priorizados." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================================
+       TOKENS
+       ============================================================ */
+        :root {
+            --paper: #F4F1E8;
+            --paper-2: #EDE9DD;
+            --card: #FFFDF7;
+            --ink: #14150F;
+            --ink-2: #2A2E24;
+            --muted: #5C6659;
+            --line: #DCD5C3;
+            --line-2: #C9C0A8;
+            --green: #173026;
+            --green-2: #0E1F18;
+            --green-3: #22453A;
+            --gold: #C69739;
+            --gold-2: #A97C25;
+            --gold-soft: #F0E2C2;
+            --red: #A83A22;
+            --red-soft: #F6E1D9;
+            --amber: #9A6A10;
+            --amber-soft: #F7EBCF;
+            --ok: #3E6B4F;
+            --ok-soft: #E2EDE4;
+            --max: 1240px;
+            --rail: 190px;
+            --r: 3px;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+            --display: "Barlow Condensed", "Barlow", ui-sans-serif, system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16.5px;
+            line-height: 1.62;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden
+        }
+
+        /* paper grain */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: .5;
+            background-image: radial-gradient(rgba(20, 21, 15, .045) 1px, transparent 1px);
+            background-size: 4px 4px;
+            mix-blend-mode: multiply
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a {
+            color: inherit
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--green-2)
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--gold-2);
+            outline-offset: 3px;
+            border-radius: 2px
+        }
+
+        .skip {
+            position: absolute;
+            left: 16px;
+            top: -80px;
+            z-index: 200;
+            background: var(--green);
+            color: var(--paper);
+            padding: 12px 20px;
+            font: 600 13px/1 var(--mono);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: top .18s
+        }
+
+        .skip:focus {
+            top: 12px
+        }
+
+        /* ============================================================
+       TOP BAR + PROGRESS
+       ============================================================ */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--gold-2), var(--gold));
+            z-index: 120
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(244, 241, 232, .88);
+            backdrop-filter: blur(14px) saturate(1.2);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .topbar__in {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 11px 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px
+        }
+
+        .mark {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex: none
+        }
+
+        .mark__sq {
+            width: 30px;
+            height: 30px;
+            background: var(--green);
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font: 700 12px/1 var(--mono)
+        }
+
+        .mark__txt {
+            font: 700 12px/1.25 var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--ink)
+        }
+
+        .mark__txt span {
+            display: block;
+            color: var(--muted);
+            font-weight: 400;
+            font-size: 10px;
+            letter-spacing: .16em
+        }
+
+        .topnav {
+            margin-left: auto;
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+        .topnav a {
+            font: 500 11px/1 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--muted);
+            padding: 9px 10px;
+            border-radius: 2px;
+            transition: color .15s, background .15s
+        }
+
+        .topnav a:hover {
+            color: var(--ink);
+            background: var(--paper-2)
+        }
+
+        .score-pill {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line-2);
+            background: var(--card);
+            padding: 6px 12px 6px 8px;
+            font: 500 11px/1 var(--mono);
+            letter-spacing: .06em
+        }
+
+        .score-pill b {
+            font: 700 16px/1 var(--display);
+            color: var(--red)
+        }
+
+        .score-pill small {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        /* ============================================================
+       LAYOUT
+       ============================================================ */
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1
+        }
+
+        .section {
+            padding: 74px 0 20px;
+            position: relative
+        }
+
+        .section+.section {
+            border-top: 1px solid var(--line)
+        }
+
+        .sec-head {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: end;
+            margin-bottom: 34px
+        }
+
+        .kicker {
+            font: 500 11px/1 var(--mono);
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold-2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px
+        }
+
+        .kicker::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--gold-2)
+        }
+
+        h2 {
+            font: 600 clamp(34px, 5vw, 58px)/.95 var(--display);
+            text-transform: uppercase;
+            letter-spacing: -.005em;
+            text-wrap: balance
+        }
+
+        h2 em {
+            font-style: normal;
+            color: var(--gold-2)
+        }
+
+        .sec-note {
+            font: 400 12px/1.5 var(--mono);
+            letter-spacing: .04em;
+            color: var(--muted);
+            max-width: 280px;
+            text-align: right
+        }
+
+        .lede {
+            font-size: 19px;
+            line-height: 1.55;
+            color: var(--ink-2);
+            max-width: 62ch
+        }
+
+        .lede strong {
+            background: linear-gradient(transparent 62%, var(--gold-soft) 62%);
+            font-weight: 600
+        }
+
+        /* ============================================================
+       HERO
+       ============================================================ */
+        .hero {
+            padding: 56px 0 0;
+            position: relative;
+            z-index: 1
+        }
+
+        .hero__grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+            gap: 54px;
+            align-items: start
+        }
+
+        .hero h1 {
+            font: 700 clamp(46px, 6.6vw, 92px)/.88 var(--display);
+            text-transform: uppercase;
+            letter-spacing: -.015em;
+            margin: 12px 0 0;
+            text-wrap: balance
+        }
+
+        .hero h1 .thin {
+            display: block;
+            font: 500 .26em/1.2 var(--mono);
+            text-transform: none;
+            letter-spacing: .04em;
+            color: var(--gold-2);
+            margin-bottom: 14px
+        }
+
+        .hero__sub {
+            margin-top: 22px;
+            font-size: 18px;
+            line-height: 1.55;
+            max-width: 46ch;
+            color: var(--ink-2)
+        }
+
+        .meta {
+            margin-top: 34px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            border-top: 1px solid var(--line-2);
+            max-width: 560px
+        }
+
+        .meta div {
+            padding: 13px 0 12px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            align-items: baseline
+        }
+
+        .meta div:nth-child(odd) {
+            padding-right: 22px;
+            border-right: 1px solid var(--line)
+        }
+
+        .meta div:nth-child(even) {
+            padding-left: 22px
+        }
+
+        .meta dt {
+            font: 500 10px/1.3 var(--mono);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .meta dd {
+            font: 600 14px/1.3 var(--sans);
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .hero__aside {
+            position: sticky;
+            top: 88px
+        }
+
+        .scorecard {
+            background: var(--green);
+            color: var(--paper);
+            padding: 26px 26px 22px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .scorecard::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            top: -70px;
+            width: 210px;
+            height: 210px;
+            border: 1px solid rgba(198, 151, 57, .28);
+            border-radius: 50%;
+            pointer-events: none
+        }
+
+        .scorecard__top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 6px
+        }
+
+        .scorecard__label {
+            font: 500 10px/1.4 var(--mono);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: rgba(244, 241, 232, .62)
+        }
+
+        .donut {
+            position: relative;
+            width: 116px;
+            height: 116px;
+            flex: none
+        }
+
+        .donut svg {
+            transform: rotate(-90deg);
+            width: 116px;
+            height: 116px
+        }
+
+        .donut__val {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            line-height: 1
+        }
+
+        .donut__val b {
+            font: 700 40px/.9 var(--display);
+            color: var(--paper)
+        }
+
+        .donut__val span {
+            font: 500 9px/1 var(--mono);
+            letter-spacing: .18em;
+            color: rgba(244, 241, 232, .55);
+            margin-top: 4px
+        }
+
+        .verdict {
+            font: 600 21px/1.28 var(--display);
+            text-transform: uppercase;
+            letter-spacing: .005em;
+            margin: 2px 0 18px
+        }
+
+        .bars {
+            display: grid;
+            gap: 10px;
+            margin-top: 4px
+        }
+
+        .bar {
+            display: grid;
+            grid-template-columns: 1fr 62px;
+            gap: 4px 12px;
+            align-items: center
+        }
+
+        .bar__name {
+            font: 500 10px/1.3 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(244, 241, 232, .74)
+        }
+
+        .bar__val {
+            font: 500 10px/1.3 var(--mono);
+            text-align: right;
+            color: rgba(244, 241, 232, .55);
+            font-variant-numeric: tabular-nums
+        }
+
+        .bar__track {
+            grid-column: 1 / -1;
+            height: 3px;
+            background: rgba(244, 241, 232, .16);
+            position: relative;
+            overflow: hidden
+        }
+
+        .bar__fill {
+            position: absolute;
+            inset: 0 auto 0 0;
+            background: var(--gold)
+        }
+
+        .scorecard__foot {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(244, 241, 232, .18);
+            font: 400 11.5px/1.5 var(--mono);
+            letter-spacing: .02em;
+            color: rgba(244, 241, 232, .6)
+        }
+
+        /* ticker band */
+        .band {
+            margin-top: 52px;
+            background: var(--gold);
+            color: var(--green-2);
+            border-top: 1px solid var(--gold-2);
+            border-bottom: 1px solid var(--gold-2)
+        }
+
+        .band__in {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 11px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 26px;
+            justify-content: center;
+            font: 500 10.5px/1.7 var(--mono);
+            letter-spacing: .16em;
+            text-transform: uppercase
+        }
+
+        .band__in span {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap
+        }
+
+        .band__in span::before {
+            content: "";
+            width: 3px;
+            height: 3px;
+            background: currentColor;
+            opacity: .55;
+            transform: rotate(45deg)
+        }
+
+        /* ============================================================
+       KPI
+       ============================================================ */
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            margin-bottom: 40px
+        }
+
+        .kpi {
+            background: var(--card);
+            padding: 20px 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 138px
+        }
+
+        .kpi__n {
+            font: 700 42px/.95 var(--display);
+            letter-spacing: -.01em;
+            font-variant-numeric: tabular-nums
+        }
+
+        .kpi__n small {
+            font-size: .45em;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0
+        }
+
+        .kpi__l {
+            font: 500 10px/1.4 var(--mono);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: auto
+        }
+
+        .kpi--bad .kpi__n {
+            color: var(--red)
+        }
+
+        .kpi--warn .kpi__n {
+            color: var(--amber)
+        }
+
+        .kpi--good .kpi__n {
+            color: var(--ok)
+        }
+
+        .twocol {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px
+        }
+
+        .quickfix {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 22px 24px
+        }
+
+        .quickfix h3 {
+            font: 600 12px/1 var(--mono);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold-2);
+            margin-bottom: 14px
+        }
+
+        .quickfix ol {
+            list-style: none;
+            counter-reset: q
+        }
+
+        .quickfix li {
+            counter-increment: q;
+            display: grid;
+            grid-template-columns: 22px 1fr;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+            line-height: 1.45
+        }
+
+        .quickfix li:last-child {
+            border-bottom: 0
+        }
+
+        .quickfix li::before {
+            content: counter(q, decimal-leading-zero);
+            font: 500 10px/1.9 var(--mono);
+            color: var(--gold-2);
+            letter-spacing: .06em
+        }
+
+        /* ============================================================
+       METH
+       ============================================================ */
+        .meth {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line)
+        }
+
+        .meth>div {
+            background: var(--card);
+            padding: 22px
+        }
+
+        .meth h3 {
+            font: 600 11px/1 var(--mono);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 12px
+        }
+
+        .meth p {
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--ink-2)
+        }
+
+        .meth code {
+            font: 500 12.5px/1.4 var(--mono);
+            background: var(--paper-2);
+            padding: 1px 5px;
+            border: 1px solid var(--line)
+        }
+
+        .vptable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+            margin-top: 26px
+        }
+
+        .vptable caption {
+            text-align: left;
+            font: 500 10px/1.4 var(--mono);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding-bottom: 10px
+        }
+
+        .vptable th,
+        .vptable td {
+            text-align: left;
+            padding: 11px 14px 11px 0;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top
+        }
+
+        .vptable thead th {
+            font: 500 10px/1.3 var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line-2)
+        }
+
+        .vptable td.num,
+        .vptable th.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-family: var(--mono);
+            font-size: 12.5px
+        }
+
+        .vptable tbody tr:hover {
+            background: rgba(198, 151, 57, .07)
+        }
+
+        /* ============================================================
+       GALLERY
+       ============================================================ */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border: 1px solid var(--line-2);
+            border-bottom: 0;
+            background: var(--paper-2);
+            flex-wrap: wrap
+        }
+
+        .tab {
+            appearance: none;
+            background: transparent;
+            border: 0;
+            border-right: 1px solid var(--line);
+            padding: 15px 22px;
+            cursor: pointer;
+            font: 500 11px/1.2 var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background .15s, color .15s
+        }
+
+        .tab:hover {
+            background: rgba(255, 253, 247, .7);
+            color: var(--ink)
+        }
+
+        .tab[aria-selected="true"] {
+            background: var(--green);
+            color: var(--paper)
+        }
+
+        .tab__w {
+            font-size: 10px;
+            opacity: .65;
+            letter-spacing: .04em
+        }
+
+        .panel {
+            border: 1px solid var(--line-2);
+            background: var(--card);
+            padding: 26px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            gap: 32px;
+            align-items: start
+        }
+
+        .panel[hidden] {
+            display: none
+        }
+
+        .shot {
+            margin: 0
+        }
+
+        .frame {
+            background: #2A2E24;
+            padding: 10px 10px 0;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 18px 40px -22px rgba(20, 21, 15, .55)
+        }
+
+        .frame__bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 4px 9px
+        }
+
+        .frame__bar i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #55594B;
+            display: block
+        }
+
+        .frame__url {
+            margin-left: 8px;
+            flex: 1;
+            background: #3A3F32;
+            color: #B9BDAA;
+            font: 400 9.5px/1 var(--mono);
+            padding: 6px 10px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .frame__view {
+            background: #fff;
+            overflow: hidden;
+            border-radius: 2px 2px 0 0;
+            position: relative
+        }
+
+        .frame__view img {
+            width: 100%;
+            height: auto;
+            cursor: zoom-in
+        }
+
+        .frame--phone {
+            border-radius: 26px;
+            padding: 12px 10px 16px;
+            background: #23261E;
+            max-width: 300px;
+            margin: 0 auto;
+            position: relative
+        }
+
+        .frame--phone::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 54px;
+            height: 4px;
+            border-radius: 3px;
+            background: #4A4F40
+        }
+
+        .frame--phone .frame__view {
+            border-radius: 16px;
+            margin-top: 8px
+        }
+
+        .shot figcaption {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font: 400 10.5px/1.5 var(--mono);
+            letter-spacing: .05em;
+            color: var(--muted);
+            padding-top: 9px;
+            text-transform: uppercase
+        }
+
+        .diag h3 {
+            font: 600 11px/1 var(--mono);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+        .diag ul {
+            list-style: none;
+            display: grid;
+            gap: 0
+        }
+
+        .diag li {
+            padding: 11px 0 11px 20px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14.5px;
+            line-height: 1.45;
+            position: relative
+        }
+
+        .diag li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 19px;
+            width: 7px;
+            height: 1px;
+            background: var(--gold-2)
+        }
+
+        .diag li b {
+            font-weight: 600
+        }
+
+        .diag li:last-child {
+            border-bottom: 0
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            margin-top: 18px
+        }
+
+        .metrics div {
+            background: var(--paper);
+            padding: 10px 12px
+        }
+
+        .metrics b {
+            display: block;
+            font: 600 17px/1.2 var(--display);
+            font-variant-numeric: tabular-nums
+        }
+
+        .metrics span {
+            font: 400 9.5px/1.3 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .fullshot {
+            margin-top: 26px;
+            border-top: 1px solid var(--line);
+            padding-top: 22px
+        }
+
+        .fullshot__head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 12px
+        }
+
+        .fullshot__head h3 {
+            font: 600 11px/1 var(--mono);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .hint {
+            font: 400 10px/1.4 var(--mono);
+            letter-spacing: .06em;
+            color: var(--gold-2);
+            text-transform: uppercase
+        }
+
+        .scrollframe {
+            max-height: 460px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 1px solid var(--line-2);
+            background: var(--paper-2);
+            padding: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--line-2) transparent;
+            overscroll-behavior: contain
+        }
+
+        .scrollframe img {
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line);
+            cursor: zoom-in
+        }
+
+        .scrollframe::-webkit-scrollbar {
+            width: 10px
+        }
+
+        .scrollframe::-webkit-scrollbar-thumb {
+            background: var(--line-2);
+            border: 3px solid var(--paper-2);
+            border-radius: 8px
+        }
+
+        /* ============================================================
+       FINDINGS
+       ============================================================ */
+        .findings {
+            display: grid;
+            gap: 18px
+        }
+
+        .finding {
+            background: var(--card);
+            border: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+            gap: 0;
+            overflow: hidden;
+            position: relative
+        }
+
+        .finding::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--line-2)
+        }
+
+        .finding[data-sev="p1"]::before {
+            background: var(--red)
+        }
+
+        .finding[data-sev="p2"]::before {
+            background: var(--gold)
+        }
+
+        .finding[data-sev="p3"]::before {
+            background: var(--ok)
+        }
+
+        .finding__body {
+            padding: 24px 26px 24px 30px
+        }
+
+        .finding__head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px
+        }
+
+        .chip {
+            font: 600 9.5px/1 var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 5px 8px;
+            border: 1px solid currentColor;
+            border-radius: 2px;
+            white-space: nowrap
+        }
+
+        .chip--p1 {
+            color: var(--red);
+            background: var(--red-soft)
+        }
+
+        .chip--p2 {
+            color: var(--amber);
+            background: var(--amber-soft)
+        }
+
+        .chip--p3 {
+            color: var(--ok);
+            background: var(--ok-soft)
+        }
+
+        .chip--cat {
+            color: var(--muted);
+            border-color: var(--line-2);
+            background: transparent;
+            font-weight: 500
+        }
+
+        .finding h3 {
+            font: 600 clamp(21px, 2.3vw, 27px)/1.1 var(--display);
+            text-transform: uppercase;
+            letter-spacing: .002em;
+            margin-bottom: 10px;
+            text-wrap: balance
+        }
+
+        .finding p {
+            font-size: 15.5px;
+            line-height: 1.58;
+            color: var(--ink-2);
+            max-width: 62ch
+        }
+
+        .finding p+p {
+            margin-top: 10px
+        }
+
+        .finding p code,
+        .finding li code {
+            font: 500 12.5px/1.4 var(--mono);
+            background: var(--paper-2);
+            padding: 1px 5px;
+            border: 1px solid var(--line);
+            white-space: nowrap
+        }
+
+        .fix {
+            margin-top: 16px;
+            border-top: 1px dashed var(--line-2);
+            padding-top: 14px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 6px 12px;
+            font-size: 14.5px;
+            line-height: 1.5
+        }
+
+        .fix dt {
+            font: 600 9.5px/1.9 var(--mono);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold-2);
+            white-space: nowrap
+        }
+
+        .fix dd {
+            color: var(--ink-2)
+        }
+
+        .finding__ev {
+            border-left: 1px solid var(--line);
+            background: var(--paper-2);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center
+        }
+
+        .finding__ev img {
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line-2);
+            cursor: zoom-in;
+            background: #fff
+        }
+
+        .finding__ev .ev-cap {
+            font: 400 10px/1.5 var(--mono);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .finding__ev .ev-cap b {
+            color: var(--red);
+            font-weight: 600
+        }
+
+        .finding__ev--tall img {
+            max-height: 520px;
+            object-fit: cover;
+            object-position: top
+        }
+
+        /* ============================================================
+       DATA TABLES
+       ============================================================ */
+        .datagrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px
+        }
+
+        .datacard {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 22px 24px
+        }
+
+        .datacard h3 {
+            font: 600 11px/1 var(--mono);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .datacard h3 span {
+            color: var(--gold-2)
+        }
+
+        table.dt {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+
+        table.dt th {
+            text-align: left;
+            font: 500 9.5px/1.3 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 0 8px 8px 0;
+            border-bottom: 1px solid var(--line-2)
+        }
+
+        table.dt td {
+            padding: 9px 8px 9px 0;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle
+        }
+
+        table.dt tr:last-child td {
+            border-bottom: 0
+        }
+
+        table.dt .mono {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums
+        }
+
+        .ratio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font: 600 12px/1 var(--mono);
+            font-variant-numeric: tabular-nums
+        }
+
+        .ratio i {
+            width: 34px;
+            height: 4px;
+            background: var(--line);
+            position: relative;
+            display: block
+        }
+
+        .ratio i::after {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: var(--w);
+            background: var(--c)
+        }
+
+        .pass {
+            color: var(--ok);
+            font-weight: 600
+        }
+
+        .fail {
+            color: var(--red);
+            font-weight: 600
+        }
+
+        .swatch {
+            width: 22px;
+            height: 22px;
+            border: 1px solid rgba(0, 0, 0, .12);
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px
+        }
+
+        /* ============================================================
+       GOOD
+       ============================================================ */
+        .good {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line)
+        }
+
+        .good>div {
+            background: var(--card);
+            padding: 22px 24px;
+            display: grid;
+            grid-template-columns: 26px 1fr;
+            gap: 14px
+        }
+
+        .good .tick {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--ok-soft);
+            color: var(--ok);
+            display: grid;
+            place-items: center;
+            font: 700 11px/1 var(--mono);
+            margin-top: 2px
+        }
+
+        .good h3 {
+            font: 600 15px/1.35 var(--sans);
+            margin-bottom: 4px
+        }
+
+        .good p {
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--muted)
+        }
+
+        /* ============================================================
+       PLAN
+       ============================================================ */
+        .plan {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px
+        }
+
+        .phase {
+            border: 1px solid var(--line-2);
+            background: var(--card);
+            display: flex;
+            flex-direction: column
+        }
+
+        .phase__head {
+            background: var(--green);
+            color: var(--paper);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px
+        }
+
+        .phase:nth-child(2) .phase__head {
+            background: var(--green-3)
+        }
+
+        .phase:nth-child(3) .phase__head {
+            background: #4A5A4C
+        }
+
+        .phase__head b {
+            font: 600 16px/1.2 var(--display);
+            text-transform: uppercase;
+            letter-spacing: .01em
+        }
+
+        .phase__head span {
+            font: 500 9.5px/1 var(--mono);
+            letter-spacing: .1em;
+            color: rgba(244, 241, 232, .62);
+            white-space: nowrap
+        }
+
+        .phase ol {
+            list-style: none;
+            padding: 6px 20px 14px
+        }
+
+        .phase li {
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 14.5px;
+            line-height: 1.45
+        }
+
+        .phase li:last-child {
+            border-bottom: 0
+        }
+
+        .phase li b {
+            display: block;
+            font-weight: 600
+        }
+
+        .phase li span {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .effort {
+            margin-left: auto;
+            font: 500 9px/1 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--gold-2);
+            border: 1px solid var(--gold-soft);
+            background: rgba(198, 151, 57, .1);
+            padding: 3px 6px;
+            vertical-align: 2px
+        }
+
+        /* ============================================================
+       ANNEX / FOOTER
+       ============================================================ */
+        .annex {
+            background: var(--green);
+            color: var(--paper);
+            margin-top: 60px;
+            padding: 56px 0 40px;
+            position: relative;
+            z-index: 1
+        }
+
+        .annex .wrap {
+            max-width: var(--max)
+        }
+
+        .annex h2 {
+            color: var(--paper);
+            margin-bottom: 8px
+        }
+
+        .annex .kicker {
+            color: var(--gold)
+        }
+
+        .annex .kicker::before {
+            background: var(--gold)
+        }
+
+        .annex p {
+            color: rgba(244, 241, 232, .7);
+            font-size: 15px;
+            max-width: 70ch
+        }
+
+        .annex table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 26px;
+            font-size: 14px
+        }
+
+        .annex th {
+            font: 500 9.5px/1.3 var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: rgba(244, 241, 232, .5);
+            text-align: left;
+            padding: 0 10px 10px 0;
+            border-bottom: 1px solid rgba(244, 241, 232, .22)
+        }
+
+        .annex td {
+            padding: 11px 10px 11px 0;
+            border-bottom: 1px solid rgba(244, 241, 232, .12);
+            color: rgba(244, 241, 232, .88)
+        }
+
+        .annex td.mono {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            color: rgba(244, 241, 232, .75)
+        }
+
+        .annex .foot {
+            margin-top: 44px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(244, 241, 232, .18);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            font: 400 11px/1.6 var(--mono);
+            letter-spacing: .04em;
+            color: rgba(244, 241, 232, .5)
+        }
+
+        .annex .foot a {
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(198, 151, 57, .4)
+        }
+
+        /* ============================================================
+       LIGHTBOX
+       ============================================================ */
+        .lb {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(10, 14, 11, .93);
+            display: none;
+            padding: 28px;
+            overflow: auto
+        }
+
+        .lb[open],
+        .lb.on {
+            display: grid;
+            place-items: center
+        }
+
+        .lb img {
+            max-width: 100%;
+            max-height: none;
+            margin: 0 auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .6)
+        }
+
+        .lb__bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 20px;
+            background: rgba(10, 14, 11, .9);
+            border-bottom: 1px solid rgba(244, 241, 232, .14)
+        }
+
+        .lb__cap {
+            font: 400 11px/1.4 var(--mono);
+            letter-spacing: .06em;
+            color: rgba(244, 241, 232, .7);
+            text-transform: uppercase;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .lb__x {
+            appearance: none;
+            background: transparent;
+            border: 1px solid rgba(244, 241, 232, .35);
+            color: var(--paper);
+            font: 500 11px/1 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 9px 13px;
+            cursor: pointer;
+            flex: none
+        }
+
+        .lb__x:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--green-2)
+        }
+
+        .lb__wrap {
+            padding-top: 52px
+        }
+
+        /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+        @media (max-width: 1080px) {
+            .hero__grid {
+                grid-template-columns: 1fr;
+                gap: 36px
+            }
+
+            .hero__aside {
+                position: static;
+                max-width: 520px
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .panel {
+                grid-template-columns: 1fr
+            }
+
+            .finding {
+                grid-template-columns: 1fr
+            }
+
+            .finding__ev {
+                border-left: 0;
+                border-top: 1px solid var(--line)
+            }
+
+            .datagrid,
+            .twocol,
+            .meth,
+            .good,
+            .plan {
+                grid-template-columns: 1fr
+            }
+
+            .sec-head {
+                grid-template-columns: 1fr
+            }
+
+            .sec-note {
+                text-align: left
+            }
+        }
+
+        @media (max-width: 720px) {
+            body {
+                font-size: 16px
+            }
+
+            .wrap {
+                padding: 0 18px
+            }
+
+            .topnav {
+                display: none
+            }
+
+            .section {
+                padding: 52px 0 16px
+            }
+
+            .hero {
+                padding-top: 34px
+            }
+
+            .meta {
+                grid-template-columns: 1fr
+            }
+
+            .meta div:nth-child(odd) {
+                border-right: 0;
+                padding-right: 0
+            }
+
+            .meta div:nth-child(even) {
+                padding-left: 0
+            }
+
+            .kpis {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .kpi {
+                min-height: 118px;
+                padding: 16px
+            }
+
+            .kpi__n {
+                font-size: 34px
+            }
+
+            .kpi__l {
+                font-size: 9px;
+                letter-spacing: .08em;
+                line-height: 1.45
+            }
+
+            .metrics span {
+                font-size: 8.5px;
+                letter-spacing: .06em
+            }
+
+            .panel {
+                padding: 16px
+            }
+
+            .tab {
+                padding: 13px 14px;
+                font-size: 10px
+            }
+
+            .tab__w {
+                display: none
+            }
+
+            .finding__body {
+                padding: 20px 18px 20px 22px
+            }
+
+            .finding__ev {
+                padding: 14px
+            }
+
+            .metrics {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .band__in {
+                justify-content: flex-start;
+                gap: 0 16px
+            }
+
+            .annex {
+                padding: 44px 0 32px
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition-duration: .001ms !important;
+                animation-duration: .001ms !important
+            }
+        }
+
+        @media print {
+
+            .topbar,
+            .progress,
+            .tabs,
+            .lb,
+            .skip,
+            .hero__aside {
+                display: none !important
+            }
+
+            body {
+                background: #fff;
+                color: #000;
+                font-size: 11pt
+            }
+
+            body::before {
+                display: none
+            }
+
+            .panel[hidden] {
+                display: grid !important
+            }
+
+            .section {
+                break-inside: avoid;
+                padding: 24px 0
+            }
+
+            .finding {
+                break-inside: avoid
+            }
+
+            .scrollframe {
+                max-height: none;
+                overflow: visible
+            }
+
+            a {
+                text-decoration: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <div class="topbar__in">
+            <a class="mark" href="#top">
+                <span class="mark__sq" aria-hidden="true">QA</span>
+                <span class="mark__txt">Informe de diseño<span>Extremadura Properties</span></span>
+            </a>
+            <nav class="topnav" aria-label="Secciones del informe">
+                <a href="#resumen">Resumen</a>
+                <a href="#metodo">Método</a>
+                <a href="#galeria">Resoluciones</a>
+                <a href="#hallazgos">Hallazgos</a>
+                <a href="#datos">Datos</a>
+                <a href="#plan">Plan</a>
+            </nav>
+            <div class="score-pill" title="Puntuación global de diseño">
+                <b>62</b><small>/100</small>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ================= HERO ================= -->
+        <section class="hero" id="top">
+            <div class="wrap">
+                <div class="hero__grid">
+                    <div>
+                        <p class="kicker">Auditoría visual · 22 nov 2026</p>
+                        <h1>
+                            <span class="thin">extremaduraproperties.com</span>
+                            Cuatro pantallas,<br>una sola verdad
+                        </h1>
+                        <p class="hero__sub">
+                            Cómo se comporta el sitio en <strong>1920, 1366, 768 y 390 px</strong>: 24 capturas
+                            reales, 38 métricas medidas en el DOM y 12 hallazgos ordenados por lo que cuestan.
+                        </p>
+
+                        <dl class="meta">
+                            <div>
+                                <dt>Sitio</dt>
+                                <dd>extremaduraproperties.com</dd>
+                            </div>
+                            <div>
+                                <dt>Stack</dt>
+                                <dd>Tailwind · React</dd>
+                            </div>
+                            <div>
+                                <dt>Resoluciones</dt>
+                                <dd>4 · 1920 → 390</dd>
+                            </div>
+                            <div>
+                                <dt>Capturas</dt>
+                                <dd>24 (fold · mid · full)</dd>
+                            </div>
+                            <div>
+                                <dt>Peso medido</dt>
+                                <dd>1,58 MB · 33 req.</dd>
+                            </div>
+                            <div>
+                                <dt>Cambios aplicados</dt>
+                                <dd>Ninguno (solo lectura)</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <aside class="hero__aside">
+                        <div class="scorecard">
+                            <div class="scorecard__top">
+                                <div>
+                                    <p class="scorecard__label">Puntuación global</p>
+                                    <p class="verdict">Buena base visual,<br>ejecución frágil</p>
+                                </div>
+                                <div class="donut" role="img"
+                                    aria-label="Puntuación global: 62 sobre 100">
+                                    <svg width="116" height="116" viewBox="0 0 116 116" aria-hidden="true">
+                                        <circle cx="58" cy="58" r="48" fill="none" stroke="rgba(244,241,232,.14)"
+                                            stroke-width="6" />
+                                        <circle cx="58" cy="58" r="48" fill="none" stroke="#C69739" stroke-width="6"
+                                            stroke-linecap="butt" stroke-dasharray="187 301.6" />
+                                    </svg>
+                                    <div class="donut__val"><b>62</b><span>/ 100</span></div>
+                                </div>
+                            </div>
+
+                            <div class="bars">
+                                <div class="bar">
+                                    <span class="bar__name">Tipografía y jerarquía</span><span
+                                        class="bar__val">12 / 20</span>
+                                    <span class="bar__track"><span class="bar__fill" style="width:60%"></span></span>
+                                </div>
+                                <div class="bar">
+                                    <span class="bar__name">Responsive y layout</span><span class="bar__val">11 /
+                                        20</span>
+                                    <span class="bar__track"><span class="bar__fill" style="width:55%"></span></span>
+                                </div>
+                                <div class="bar">
+                                    <span class="bar__name">Contraste y a11y</span><span class="bar__val">10 / 20</span>
+                                    <span class="bar__track"><span class="bar__fill" style="width:50%"></span></span>
+                                </div>
+                                <div class="bar">
+                                    <span class="bar__name">Consistencia visual</span><span class="bar__val">13 /
+                                        20</span>
+                                    <span class="bar__track"><span class="bar__fill" style="width:65%"></span></span>
+                                </div>
+                                <div class="bar">
+                                    <span class="bar__name">Rendimiento técnico</span><span class="bar__val">8 / 10</span>
+                                    <span class="bar__track"><span class="bar__fill" style="width:80%"></span></span>
+                                </div>
+                                <div class="bar">
+                                    <span class="bar__name">Conversión y CTA</span><span class="bar__val">8 / 10</span>
+                                    <span class="bar__track"><span class="bar__fill" style="width:80%"></span></span>
+                                </div>
+                            </div>
+
+                            <p class="scorecard__foot">
+                                El sitio no está roto: está <em>a medio rematar</em>. Los tres fallos que más pesan
+                                son de una tarde de trabajo.
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="band" aria-hidden="true">
+                <div class="band__in">
+                    <span>1920 · 1366 · 768 · 390 px</span>
+                    <span>24 capturas</span>
+                    <span>0 scroll horizontal</span>
+                    <span>0 imágenes sin alt</span>
+                    <span>1,58 MB</span>
+                    <span>4 fallos P1</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RESUMEN ================= -->
+        <section class="section" id="resumen">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="kicker">01 — Resumen ejecutivo</p>
+                        <h2>La foto general</h2>
+                    </div>
+                    <p class="sec-note">Medido en navegador real, no estimado a ojo.</p>
+                </div>
+
+                <div class="kpis">
+                    <div class="kpi kpi--bad">
+                        <div class="kpi__n">2<small>/4</small></div>
+                        <div class="kpi__l">Resoluciones con el CTA principal fuera de la primera pantalla</div>
+                    </div>
+                    <div class="kpi kpi--bad">
+                        <div class="kpi__n">2</div>
+                        <div class="kpi__l">CTAs idénticos en el hero, mismo destino, distinto estilo</div>
+                    </div>
+                    <div class="kpi kpi--warn">
+                        <div class="kpi__n">0<small>px</small></div>
+                        <div class="kpi__l">De degradado oscuro renderizado bajo el titular (scrim roto)</div>
+                    </div>
+                    <div class="kpi kpi--good">
+                        <div class="kpi__n">0</div>
+                        <div class="kpi__l">Scroll horizontal, peticiones fallidas o imágenes sin alt</div>
+                    </div>
+                </div>
+
+                <div class="twocol">
+                    <div>
+                        <p class="lede">
+                            La dirección de arte funciona: fotografía editorial del territorio, una paleta
+                            crema–verde–dorado aplicada con disciplina y una tipografía condensada con carácter.
+                            <strong>El problema no es el gusto, es la ejecución en los bordes</strong>: el hero se
+                            desborda, el degradado que debía proteger el titular no se pinta y la marca se rompe
+                            en dos estados superpuestos.
+                        </p>
+                        <p class="lede" style="margin-top:18px">
+                            En un negocio de captación de inversores, eso no es estética: es fricción justo en el
+                            momento en que alguien decide si confiar.
+                        </p>
+                    </div>
+
+                    <div class="quickfix">
+                        <h3>Arreglos de mayor impacto por hora invertida</h3>
+                        <ol>
+                            <li>Reparar los dos degradados del hero (la sintaxis de opacidad no compila).</li>
+                            <li>Quedarse con un solo CTA y subirlo dentro del primer viewport.</li>
+                            <li>Logo sin fondo blanco: PNG/SVG transparente en header y footer.</li>
+                            <li>Evitar que el CTA del header se parta en dos líneas a 1366 px.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MÉTODO ================= -->
+        <section class="section" id="metodo">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="kicker">02 — Método</p>
+                        <h2>Cómo se ha medido</h2>
+                    </div>
+                    <p class="sec-note">Reproducible: mismos anchos, mismo navegador, mismos datos.</p>
+                </div>
+
+                <div class="meth">
+                    <div>
+                        <h3>Captura</h3>
+                        <p>Microsoft Edge en modo headless con emulación de dispositivo vía CDP
+                            (<code>Emulation.setDeviceMetricsOverride</code>). DPR 1, sin cookies, sin sesión.
+                            Para cada ancho: <em>fold</em> (primera pantalla), <em>mid</em> (contenido) y
+                            <em>full page</em>.</p>
+                    </div>
+                    <div>
+                        <h3>Medición</h3>
+                        <p>38 valores leídos del DOM en vivo: alturas de sección, tamaño y caja del H1,
+                            posición del CTA, desbordamientos, contrastes calculados con la fórmula WCAG,
+                            objetivos táctiles y estados de foco con teclado real.</p>
+                    </div>
+                    <div>
+                        <h3>Límites</h3>
+                        <p>No se ha modificado el sitio ni se han probado flujos internos
+                            (<code>/contacto</code>, formularios, CMS). Los tiempos de carga son orientativos:
+                            red local, sin caché previa entre viewports.</p>
+                    </div>
+                </div>
+
+                <table class="vptable">
+                    <caption>Resoluciones probadas</caption>
+                    <thead>
+                        <tr>
+                            <th>Perfil</th>
+                            <th class="num">Ancho × alto</th>
+                            <th class="num">Alto de página</th>
+                            <th class="num">H1</th>
+                            <th class="num">Hero</th>
+                            <th class="num">Scroll X</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>PC</b> · escritorio grande</td>
+                            <td class="num">1920 × 1080</td>
+                            <td class="num">5.551 px</td>
+                            <td class="num">96 / 96</td>
+                            <td class="num">1.080 px</td>
+                            <td class="num">0</td>
+                        </tr>
+                        <tr>
+                            <td><b>Portátil</b> · 13"</td>
+                            <td class="num">1366 × 768</td>
+                            <td class="num">5.429 px</td>
+                            <td class="num">96 / 96</td>
+                            <td class="num">958 px</td>
+                            <td class="num">0</td>
+                        </tr>
+                        <tr>
+                            <td><b>Tablet</b> · vertical</td>
+                            <td class="num">768 × 1024</td>
+                            <td class="num">5.081 px</td>
+                            <td class="num">72 / 72</td>
+                            <td class="num">1.024 px</td>
+                            <td class="num">0</td>
+                        </tr>
+                        <tr>
+                            <td><b>Móvil</b> · 390 px</td>
+                            <td class="num">390 × 844</td>
+                            <td class="num">6.484 px</td>
+                            <td class="num">48 / 45,6</td>
+                            <td class="num">918 px</td>
+                            <td class="num">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= GALERÍA ================= -->
+        <section class="section" id="galeria">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="kicker">03 — Resoluciones</p>
+                        <h2>La misma web, cuatro cuerpos</h2>
+                    </div>
+                    <p class="sec-note">Pulsa cualquier captura para verla a tamaño completo.</p>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="Resoluciones analizadas">
+                    <button class="tab" role="tab" id="tab-pc" aria-controls="panel-pc" aria-selected="true">
+                        PC <span class="tab__w">1920</span>
+                    </button>
+                    <button class="tab" role="tab" id="tab-laptop" aria-controls="panel-laptop"
+                        aria-selected="false">
+                        Portátil <span class="tab__w">1366</span>
+                    </button>
+                    <button class="tab" role="tab" id="tab-tablet" aria-controls="panel-tablet"
+                        aria-selected="false">
+                        Tablet <span class="tab__w">768</span>
+                    </button>
+                    <button class="tab" role="tab" id="tab-mobile" aria-controls="panel-mobile"
+                        aria-selected="false">
+                        Móvil <span class="tab__w">390</span>
+                    </button>
+                </div>
+
+                <!-- PC -->
+                <div class="panel" role="tabpanel" id="panel-pc" aria-labelledby="tab-pc" tabindex="0">
+                    <div>
+                        <figure class="shot">
+                            <div class="frame">
+                                <div class="frame__bar" aria-hidden="true">
+                                    <i></i><i></i><i></i>
+                                    <span class="frame__url">extremaduraproperties.com</span>
+                                </div>
+                                <div class="frame__view">
+                                    <img src="assets/shot-pc-fold.png"
+                                        alt="Primera pantalla del sitio a 1920 por 1080 píxeles: cabecera clara, banda dorada y collage fotográfico con el titular superpuesto."
+                                        data-zoom="assets/shot-pc-fold.png" data-cap="PC · 1920×1080 · primera pantalla"
+                                        loading="lazy">
+                                </div>
+                            </div>
+                            <figcaption><span>PC · 1920×1080</span><span>Primera pantalla</span></figcaption>
+                        </figure>
+
+                        <div class="fullshot">
+                            <div class="fullshot__head">
+                                <h3>Página completa</h3>
+                                <span class="hint">↕ desplaza dentro del marco</span>
+                            </div>
+                            <div class="scrollframe">
+                                <img src="assets/shot-pc-full.png"
+                                    alt="Captura de la página completa a 1920 píxeles de ancho, con todas las secciones desde el hero hasta el pie."
+                                    data-zoom="assets/shot-pc-full.png"
+                                    data-cap="PC · 1920×1080 · página completa (5.551 px)" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diag">
+                        <h3>Diagnóstico</h3>
+                        <ul>
+                            <li><b>El hero ocupa exactamente 100vh</b> (1.080 px): los dos CTAs quedan pegados al
+                                borde inferior, medio cortados por el pliegue.</li>
+                            <li><b>El titular de 96 px</b> se apoya en un collage muy luminoso. El degradado que
+                                debía oscurecerlo no se renderiza, así que el contraste depende de la foto que toque
+                                detrás.</li>
+                            <li><b>El contenedor se queda en 1.280 px</b>: a partir de 1.440 el sitio no crece, solo
+                                añade aire a los lados.</li>
+                            <li>La imagen del hero (1.600 px) se muestra a <b>1.905 px</b>: se amplía un 119 % y pierde
+                                nitidez en pantallas grandes.</li>
+                        </ul>
+
+                        <div class="metrics">
+                            <div><b>96 / 96</b><span>H1</span></div>
+                            <div><b>1.080</b><span>alto hero</span></div>
+                            <div><b>0</b><span>scroll X</span></div>
+                            <div><b>8</b><span>imágenes</span></div>
+                            <div><b>33</b><span>peticiones</span></div>
+                            <div><b>1,58 MB</b><span>peso</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PORTÁTIL -->
+                <div class="panel" role="tabpanel" id="panel-laptop" aria-labelledby="tab-laptop" tabindex="0"
+                    hidden>
+                    <div>
+                        <figure class="shot">
+                            <div class="frame">
+                                <div class="frame__bar" aria-hidden="true">
+                                    <i></i><i></i><i></i>
+                                    <span class="frame__url">extremaduraproperties.com</span>
+                                </div>
+                                <div class="frame__view">
+                                    <img src="assets/shot-laptop-fold.png"
+                                        alt="Primera pantalla a 1366 por 768: el titular ocupa casi todo el alto y el botón de contacto no llega a verse."
+                                        data-zoom="assets/shot-laptop-fold.png"
+                                        data-cap="Portátil · 1366×768 · primera pantalla" loading="lazy">
+                                </div>
+                            </div>
+                            <figcaption><span>Portátil · 1366×768</span><span>Primera pantalla</span></figcaption>
+                        </figure>
+
+                        <div class="fullshot">
+                            <div class="fullshot__head">
+                                <h3>Página completa</h3>
+                                <span class="hint">↕ desplaza dentro del marco</span>
+                            </div>
+                            <div class="scrollframe">
+                                <img src="assets/shot-laptop-full.png"
+                                    alt="Página completa a 1366 píxeles de ancho."
+                                    data-zoom="assets/shot-laptop-full.png"
+                                    data-cap="Portátil · 1366×768 · página completa (5.429 px)" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diag">
+                        <h3>Diagnóstico</h3>
+                        <ul>
+                            <li><b>Es el peor caso del sitio.</b> El hero mide 958 px en una ventana de 768: el CTA,
+                                el párrafo y la etiqueta «Expertos en Extremadura» quedan fuera de la primera
+                                pantalla.</li>
+                            <li><b>El CTA del header se parte en dos líneas</b> (235 × 38 px, 12 px de cuerpo): parece
+                                un error de maquetación, no una decisión.</li>
+                            <li><b>La marca se duplica:</b> en posiciones intermedias de scroll el logo y el bloque
+                                «OFRECEMOS / BUSCAMOS» se ven a la vez, superpuestos en la misma caja.</li>
+                            <li>El titular blanco cruza el cielo y el río: <b>hay tramos casi ilegibles</b> sin el
+                                degradado de protección.</li>
+                        </ul>
+
+                        <div class="metrics">
+                            <div><b>958 px</b><span>hero en 768</span></div>
+                            <div><b>2 líneas</b><span>CTA header</span></div>
+                            <div><b>235 px</b><span>ancho CTA</span></div>
+                            <div><b>84 %</b><span>escala img</span></div>
+                            <div><b>13 px</b><span>nav</span></div>
+                            <div><b>20 px</b><span>alto enlace</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLET -->
+                <div class="panel" role="tabpanel" id="panel-tablet" aria-labelledby="tab-tablet" tabindex="0"
+                    hidden>
+                    <div>
+                        <figure class="shot">
+                            <div class="frame">
+                                <div class="frame__bar" aria-hidden="true">
+                                    <i></i><i></i><i></i>
+                                    <span class="frame__url">extremaduraproperties.com</span>
+                                </div>
+                                <div class="frame__view">
+                                    <img src="assets/shot-tablet-fold.png"
+                                        alt="Primera pantalla a 768 por 1024: collage recortado a los lados y dos botones idénticos sobre la foto del anfiteatro."
+                                        data-zoom="assets/shot-tablet-fold.png"
+                                        data-cap="Tablet · 768×1024 · primera pantalla" loading="lazy">
+                                </div>
+                            </div>
+                            <figcaption><span>Tablet · 768×1024</span><span>Primera pantalla</span></figcaption>
+                        </figure>
+
+                        <div class="fullshot">
+                            <div class="fullshot__head">
+                                <h3>Página completa</h3>
+                                <span class="hint">↕ desplaza dentro del marco</span>
+                            </div>
+                            <div class="scrollframe">
+                                <img src="assets/shot-tablet-full.png"
+                                    alt="Página completa a 768 píxeles de ancho."
+                                    data-zoom="assets/shot-tablet-full.png"
+                                    data-cap="Tablet · 768×1024 · página completa (5.081 px)" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diag">
+                        <h3>Diagnóstico</h3>
+                        <ul>
+                            <li>El hero mide <b>exactamente 1.024 px</b>: encaja con la ventana, pero los dos CTAs
+                                quedan en el borde inferior.</li>
+                            <li><b>El collage se corta a media foto</b> por ambos lados, sin máscara ni degradado:
+                                se lee como un error de recorte, no como una intención.</li>
+                            <li>El botón fantasma («CUÉNTANOS QUÉ BUSCAS» con borde blanco) <b>desaparece</b> sobre la
+                                piedra clara del anfiteatro.</li>
+                            <li>El menú ya es hamburguesa: buena decisión, pero <b>pierde accesibilidad</b> (ver
+                                P2-04).</li>
+                        </ul>
+
+                        <div class="metrics">
+                            <div><b>72 px</b><span>H1</span></div>
+                            <div><b>1.024</b><span>alto hero</span></div>
+                            <div><b>2</b><span>CTAs</span></div>
+                            <div><b>0</b><span>fade lateral</span></div>
+                            <div><b>768</b><span>breakpoint</span></div>
+                            <div><b>6</b><span>targets &lt;44</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MÓVIL -->
+                <div class="panel" role="tabpanel" id="panel-mobile" aria-labelledby="tab-mobile" tabindex="0"
+                    hidden>
+                    <div>
+                        <figure class="shot">
+                            <div class="frame frame--phone">
+                                <div class="frame__view">
+                                    <img src="assets/shot-mobile-fold.png"
+                                        alt="Primera pantalla en móvil de 390 píxeles: titular a tres líneas sobre la foto y el botón principal asomando por el borde inferior."
+                                        data-zoom="assets/shot-mobile-fold.png"
+                                        data-cap="Móvil · 390×844 · primera pantalla" loading="lazy">
+                                </div>
+                            </div>
+                            <figcaption><span>Móvil · 390×844</span><span>Primera pantalla</span></figcaption>
+                        </figure>
+
+                        <div class="fullshot">
+                            <div class="fullshot__head">
+                                <h3>Página completa</h3>
+                                <span class="hint">↕ desplaza dentro del marco</span>
+                            </div>
+                            <div class="scrollframe">
+                                <img src="assets/shot-mobile-full.png"
+                                    alt="Página completa en móvil, 6.484 píxeles de alto."
+                                    data-zoom="assets/shot-mobile-full.png"
+                                    data-cap="Móvil · 390×844 · página completa (6.484 px)" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diag">
+                        <h3>Diagnóstico</h3>
+                        <ul>
+                            <li><b>El hero (918 px) no cabe en la pantalla (844 px).</b> El CTA principal empieza en
+                                y = 797: se ven 47 px de un botón de 52. El secundario arranca en y = 865 y no se ve
+                                nunca sin hacer scroll.</li>
+                            <li>El titular baja a <b>48 px con interlineado 0,95</b>: las tres líneas se tocan y los
+                                acentos quedan al límite.</li>
+                            <li>La foto del collage (16:9) se recorta a <b>390 × 858</b>: se pierde la composición y
+                                solo sobrevive el centro de la presa.</li>
+                            <li>El párrafo dorado y los botones ocupan casi todo el ancho: <b>no queda respiro</b> y el
+                                texto compite con la imagen.</li>
+                        </ul>
+
+                        <div class="metrics">
+                            <div><b>48 / 45,6</b><span>H1 · ratio 0,95</span></div>
+                            <div><b>918</b><span>hero en 844</span></div>
+                            <div><b>797</b><span>y del CTA</span></div>
+                            <div><b>6.484</b><span>alto página</span></div>
+                            <div><b>44</b><span>botón menú</span></div>
+                            <div><b>0</b><span>scroll X</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALLAZGOS ================= -->
+        <section class="section" id="hallazgos">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="kicker">04 — Hallazgos</p>
+                        <h2>12 cosas que <em>chirrían</em></h2>
+                    </div>
+                    <p class="sec-note">P1 bloquea la conversión · P2 degrada la experiencia · P3 pule el acabado.</p>
+                </div>
+
+                <div class="findings">
+
+                    <!-- P1-01 -->
+                    <article class="finding" data-sev="p1" id="p1-01">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p1">P1 · Crítico</span>
+                                <span class="chip chip--cat">Conversión</span>
+                                <span class="chip chip--cat">Hero</span>
+                            </div>
+                            <h3>El botón que importa no está en la primera pantalla</h3>
+                            <p>En portátil (1366 × 768) el hero mide <b>958 px</b>; en móvil (390 × 844), <b>918
+                                    px</b>. En ambos casos el CTA principal cae por debajo del pliegue. En móvil solo
+                                se ven 47 px de un botón de 52, y el segundo botón empieza en y = 865: fuera de la
+                                pantalla.</p>
+                            <p>Es el único camino de conversión del sitio (no hay formulario en la home). Que no se
+                                vea al cargar es el fallo más caro del informe.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Hero con <code>min-height: min(100svh, 820px)</code> y contenido centrado; en
+                                    móvil, subir el CTA dentro del bloque de texto o fijarlo como barra inferior.
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/shot-laptop-fold.png"
+                                alt="Captura a 1366 por 768 donde se ve el titular y ningún botón de contacto."
+                                data-zoom="assets/shot-laptop-fold.png"
+                                data-cap="1366×768 · el CTA queda por debajo del pliegue" loading="lazy">
+                            <p class="ev-cap"><b>1366 × 768</b> · 958 px de hero en 768 de ventana</p>
+                        </div>
+                    </article>
+
+                    <!-- P1-02 -->
+                    <article class="finding" data-sev="p1" id="p1-02">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p1">P1 · Crítico</span>
+                                <span class="chip chip--cat">Jerarquía</span>
+                                <span class="chip chip--cat">CTA</span>
+                            </div>
+                            <h3>Dos botones idénticos, misma acción, distinto estilo</h3>
+                            <p>El hero contiene <b>dos enlaces con el mismo texto y el mismo destino</b>
+                                (<code>/contacto</code>): uno dorado sólido (282 × 52) y otro fantasma con borde
+                                blanco (260 × 54). Dos primarios compitiendo es lo mismo que ninguno.</p>
+                            <p>El fantasma, además, es ilegible: texto blanco al 100 % sobre la foto clara del
+                                anfiteatro, con un borde al 40 % de opacidad.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Eliminar el secundario. Si hace falta una segunda acción, que sea distinta de
+                                    verdad («Ver oportunidades») y con jerarquía visual menor.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/detail-cta-1366.png"
+                                alt="Detalle del hero con dos botones CUÉNTANOS QUÉ BUSCAS seguidos, uno dorado y otro transparente sobre la fotografía."
+                                data-zoom="assets/detail-cta-1366.png"
+                                data-cap="Dos CTAs consecutivos · mismo href" loading="lazy">
+                            <p class="ev-cap">Mismo <b>href="/contacto"</b> · 282 px y 260 px de ancho</p>
+                        </div>
+                    </article>
+
+                    <!-- P1-03 -->
+                    <article class="finding" data-sev="p1" id="p1-03">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p1">P1 · Crítico</span>
+                                <span class="chip chip--cat">Contraste</span>
+                                <span class="chip chip--cat">Bug CSS</span>
+                            </div>
+                            <h3>Los degradados que protegían el titular no se pintan</h3>
+                            <p>Hay dos capas de <em>scrim</em> sobre el collage con clases del tipo
+                                <code>bg-gradient-to-t from-[hsl(155_45%_5%)] via-[hsl(155_40%_8%)/0.85]</code>.
+                                Medido en el navegador, ambas devuelven <code>background-image: none</code>: la
+                                sintaxis de opacidad <code>/0.85</code> dentro de <code>hsl()</code> no genera el
+                                gradiente en esta versión.</p>
+                            <p>Consecuencia: el H1 blanco de 96 px se apoya directamente en cielo, agua y campo
+                                iluminados. Hay palabras que se leen y palabras que no, según la foto que caiga
+                                detrás.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Sacar la opacidad del corchete (<code>from-[hsl(155_45%_5%)]/85</code>) o escribir
+                                    el degradado en CSS plano. Verificar con <code>getComputedStyle().backgroundImage</code>.
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/detail-hero-type-1366.png"
+                                alt="Recorte del titular sobre el collage: la palabra LOCALIZAMOS se superpone a un prado amarillo muy luminoso."
+                                data-zoom="assets/detail-hero-type-1366.png"
+                                data-cap="Titular sobre prado y cielo · sin scrim" loading="lazy">
+                            <p class="ev-cap">Contraste real <b>variable</b>: depende del píxel de detrás</p>
+                        </div>
+                    </article>
+
+                    <!-- P1-04 -->
+                    <article class="finding" data-sev="p1" id="p1-04">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p1">P1 · Crítico</span>
+                                <span class="chip chip--cat">Marca</span>
+                                <span class="chip chip--cat">Header</span>
+                            </div>
+                            <h3>La marca se rompe: caja blanca y dos estados superpuestos</h3>
+                            <p>El logo es un PNG de 1.600 × 800 <b>con fondo blanco incrustado</b>. Sobre la cabecera
+                                crema y sobre el pie verde oscuro aparece como un rectángulo blanco pegado: se ve en
+                                todas las resoluciones.</p>
+                            <p>Además, el logo y el bloque «OFRECEMOS / BUSCAMOS» comparten la misma caja
+                                (192 × 96 en x = 68, y = 8) y se intercambian con un fundido. En posiciones
+                                intermedias de scroll <b>los dos se ven a la vez</b>, uno encima del otro.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Exportar el logo en SVG o PNG transparente (y una variante clara para el pie).
+                                    Sustituir el fundido por un cambio discreto, sin solape.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/crop-logo.png"
+                                alt="Ampliación de la cabecera: el logo aparece dentro de un rectángulo blanco opaco sobre el fondo crema."
+                                data-zoom="assets/crop-logo.png"
+                                data-cap="Logo con fondo blanco sobre cabecera crema" loading="lazy">
+                            <p class="ev-cap">PNG con <b>fondo #FFFFFF</b> · header #F9F8F5</p>
+                        </div>
+                    </article>
+
+                    <!-- P2-01 -->
+                    <article class="finding" data-sev="p2" id="p2-01">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p2">P2 · Importante</span>
+                                <span class="chip chip--cat">Componente</span>
+                            </div>
+                            <h3>El CTA del header se parte en dos líneas a 1366 px</h3>
+                            <p>El botón mide 235 × 38 px con cuerpo de 12 px: «CUÉNTANOS QUÉ / BUSCAS» en dos líneas
+                                sin aire vertical. En el estado con scroll se queda en 181 × 56 y llega a tres líneas.
+                                Al lado de una navegación de 13 px, parece un componente sin terminar.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd><code>white-space: nowrap</code> + <code>padding</code> real; o acortar el copy a
+                                    «Hablemos»; o esconder el CTA por debajo de 1.440 px.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/crop-cta-wrapped.png"
+                                alt="Ampliación del botón dorado de la cabecera: CUÉNTANOS QUÉ en una línea y BUSCAS en la siguiente."
+                                data-zoom="assets/crop-cta-wrapped.png"
+                                data-cap="235 × 38 px · 12 px · 2 líneas" loading="lazy">
+                            <p class="ev-cap">Alto útil del botón: <b>38 px</b></p>
+                        </div>
+                    </article>
+
+                    <!-- P2-02 -->
+                    <article class="finding" data-sev="p2" id="p2-02">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p2">P2 · Importante</span>
+                                <span class="chip chip--cat">Tipografía</span>
+                            </div>
+                            <h3>Interlineado 1.0 en una tipografía con acentos</h3>
+                            <p>H1 a 96/96, H2 a 60/60, H3 a 48/48 y, en móvil, H1 a 48/45,6 (ratio 0,95). En
+                                Barlow Condensed con mayúsculas acentuadas (É, Ó) y signos de puntuación, el
+                                interlineado a 1.0 hace que las líneas se toquen: el aire que da personalidad al
+                                display desaparece.</p>
+                            <p>Se nota sobre todo en «DINOS QUÉ BUSCAS EN / EXTREMADURA Y TE LO / LOCALIZAMOS.» en
+                                móvil, donde las tres líneas forman un bloque macizo.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Subir a <code>line-height: .98–1.02</code> en desktop y <code>1.02</code> en móvil,
+                                    con <code>text-wrap: balance</code> para evitar viudas.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/shot-mobile-fold.png"
+                                alt="Titular en móvil a tres líneas con muy poco espacio entre líneas."
+                                data-zoom="assets/shot-mobile-fold.png"
+                                data-cap="390 px · 48/45,6 · ratio 0,95" loading="lazy">
+                            <p class="ev-cap">Ratio medido: <b>0,95</b></p>
+                        </div>
+                    </article>
+
+                    <!-- P2-03 -->
+                    <article class="finding" data-sev="p2" id="p2-03">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p2">P2 · Importante</span>
+                                <span class="chip chip--cat">Accesibilidad</span>
+                                <span class="chip chip--cat">Táctil</span>
+                            </div>
+                            <h3>Objetivos táctiles por debajo de 44 px</h3>
+                            <p>Los enlaces de navegación miden <b>20 px de alto</b> y los del pie <b>17 px</b>. El CTA
+                                del hero en móvil, 223 × 20. En total, 11 objetivos pequeños en escritorio y 6 en
+                                móvil.</p>
+                            <p>Con ratón se tolera; con dedo, no. Y el pie es justo donde alguien busca el teléfono o
+                                el aviso legal.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd><code>min-height: 44px</code> + padding vertical en los enlaces de navegación y
+                                    pie, sin cambiar el tamaño del texto.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/crop-footer-links.png"
+                                alt="Pie de página ampliado: el logo sobre un rectángulo blanco y, a la derecha, los enlaces Inicio, Oportunidades, Extremadura, Expertos y Contacto."
+                                data-zoom="assets/crop-footer-links.png"
+                                data-cap="Enlaces de pie · 17 px de alto" loading="lazy">
+                            <p class="ev-cap"><b>17 px</b> de alto · recomendado 44</p>
+                        </div>
+                    </article>
+
+                    <!-- P2-04 -->
+                    <article class="finding" data-sev="p2" id="p2-04">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p2">P2 · Importante</span>
+                                <span class="chip chip--cat">Navegación</span>
+                                <span class="chip chip--cat">A11y</span>
+                            </div>
+                            <h3>El menú móvil se abre, pero no se comporta como un menú</h3>
+                            <p>El botón cambia su etiqueta a «Cerrar menú» (bien), pero <b>no expone
+                                    <code>aria-expanded</code></b>, el panel no tiene <code>role="dialog"</code>, el
+                                foco se queda en el botón y <b>Escape no lo cierra</b>. El scroll de la página tampoco
+                                se bloquea.</p>
+                            <p>En el panel abierto, además, el logo vuelve a superponerse al texto «OFRECEMOS /
+                                BUSCAMOS», que se lee por detrás del recuadro blanco.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Si es un panel desplegable: <code>aria-expanded</code> + <code>aria-controls</code>.
+                                    Si es modal: <code>role="dialog"</code>, foco inicial dentro, trampa de foco,
+                                    Escape y bloqueo de scroll.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev finding__ev--tall">
+                            <img src="assets/detail-menu-open-390.png"
+                                alt="Menú móvil desplegado: el logo se superpone al texto OFRECEMOS BUSCAMOS y los enlaces aparecen en lista."
+                                data-zoom="assets/detail-menu-open-390.png"
+                                data-cap="Menú abierto · 390 px" loading="lazy">
+                            <p class="ev-cap">Sin <b>aria-expanded</b> · Escape no cierra</p>
+                        </div>
+                    </article>
+
+                    <!-- P2-05 -->
+                    <article class="finding" data-sev="p2" id="p2-05">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p2">P2 · Importante</span>
+                                <span class="chip chip--cat">Contraste</span>
+                            </div>
+                            <h3>Textos pequeños que no llegan a AA</h3>
+                            <p>El aviso legal del pie (12 px, blanco al 45 % sobre verde) da <b>4,09:1</b>: por debajo
+                                del 4,5:1 que exige WCAG AA. La etiqueta vertical del hero (11 px, blanco al 60 %
+                                sobre foto) y el CTA fantasma quedan directamente por debajo en las zonas claras.</p>
+                            <p>El resto del sistema cumple con holgura: cuerpo 5,47:1, dorado sobre verde 5,3:1,
+                                botón dorado 5,77:1.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Subir el aviso legal a blanco al 65 % (≈6:1) y eliminar los textos sobre foto que
+                                    no tengan scrim.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/crop-footer-legal.png"
+                                alt="Ampliación del pie: el texto Protección de datos conforme al RGPD en gris verdoso sobre verde oscuro."
+                                data-zoom="assets/crop-footer-legal.png"
+                                data-cap="Aviso legal · 12 px · 4,09:1" loading="lazy">
+                            <p class="ev-cap">Umbral AA: <b>4,5:1</b> · medido 4,09</p>
+                        </div>
+                    </article>
+
+                    <!-- P3-01 -->
+                    <article class="finding" data-sev="p3" id="p3-01">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p3">P3 · Menor</span>
+                                <span class="chip chip--cat">Imágenes</span>
+                            </div>
+                            <h3>La foto del hero se amplía un 119 % y se recorta un 76 % en móvil</h3>
+                            <p>El archivo es 1.600 × 900. A 1.920 px de ancho se muestra a 1.905 × 1.020: se
+                                reescala por encima de su tamaño nativo. En móvil se sirve la misma imagen y se recorta
+                                a 390 × 858: del collage original solo queda la franja central.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd><code>srcset</code> hasta 2.400 px y <code>&lt;picture&gt;</code> con arte
+                                    dirigido para móvil (una foto vertical pensada, no un recorte automático).</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/shot-tablet-fold.png"
+                                alt="Collage en tablet con las fotos laterales cortadas a media imagen."
+                                data-zoom="assets/shot-tablet-fold.png"
+                                data-cap="Collage cortado en 768 px" loading="lazy">
+                            <p class="ev-cap">1.600 px de origen → <b>1.905 px</b> en pantalla</p>
+                        </div>
+                    </article>
+
+                    <!-- P3-02 -->
+                    <article class="finding" data-sev="p3" id="p3-02">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p3">P3 · Menor</span>
+                                <span class="chip chip--cat">Sistema</span>
+                            </div>
+                            <h3>Solo tres breakpoints y ninguno por encima de 1.024</h3>
+                            <p>La hoja de estilos define <code>640</code>, <code>768</code> y <code>1024</code>. No
+                                hay ajustes para 1.280, 1.440 o 1.920: el contenedor se queda en 1.280 y el hero se
+                                estira sin criterio. La tipografía tampoco es fluida: salta de 96 a 72 a 48 px.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Tipografía con <code>clamp()</code> y un contenedor de 1.440 px para pantallas
+                                    grandes.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/shot-pc-fold.png"
+                                alt="Vista a 1920 píxeles con el contenido centrado en 1.280 px y grandes márgenes."
+                                data-zoom="assets/shot-pc-fold.png" data-cap="1920 px · contenedor 1.280"
+                                loading="lazy">
+                            <p class="ev-cap">Contenedor <b>1.280 px</b> en 1.920</p>
+                        </div>
+                    </article>
+
+                    <!-- P3-03 -->
+                    <article class="finding" data-sev="p3" id="p3-03">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p3">P3 · Menor</span>
+                                <span class="chip chip--cat">A11y</span>
+                            </div>
+                            <h3>El foco del teclado es el del navegador</h3>
+                            <p>Con Tab real, todos los elementos muestran <code>outline: auto 1px rgb(16,16,16)</code>.
+                                Sobre el verde <code>#173026</code> del bloque final, un contorno negro de 1 px es
+                                prácticamente invisible.</p>
+                            <p>En la misma pasada: no hay enlace «saltar al contenido», 10 SVG decorativos sin
+                                <code>aria-hidden</code> y ninguna regla de <code>prefers-reduced-motion</code>.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd><code>:focus-visible</code> con anillo dorado de 2 px y offset; skip link;
+                                    <code>aria-hidden="true"</code> en iconos decorativos.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/detail-footer-1366.png"
+                                alt="Bloque oscuro del pie, donde un contorno de foco negro pasaría desapercibido."
+                                data-zoom="assets/detail-footer-1366.png"
+                                data-cap="Foco sobre verde #173026" loading="lazy">
+                            <p class="ev-cap"><b>1 px</b> negro sobre verde oscuro</p>
+                        </div>
+                    </article>
+
+                    <!-- P3-04 -->
+                    <article class="finding" data-sev="p3" id="p3-04">
+                        <div class="finding__body">
+                            <div class="finding__head">
+                                <span class="chip chip--p3">P3 · Menor</span>
+                                <span class="chip chip--cat">Copy</span>
+                            </div>
+                            <h3>Tres verbos distintos para la misma acción</h3>
+                            <p>«DINOS qué buscas» en el H1, «CUÉNTANOS qué buscas» en los botones y «OFRECEMOS /
+                                BUSCAMOS» en la cabecera. Tres formulaciones para un único destino: la página de
+                                contacto.</p>
+                            <p>La repetición no refuerza: dispersa. Un negocio de intermediación vive de que el
+                                mensaje sea inequívoco.</p>
+                            <dl class="fix">
+                                <dt>Arreglo</dt>
+                                <dd>Elegir una fórmula (recomendado: «Cuéntanos qué buscas») y usarla en H1, CTAs y
+                                    cabecera.</dd>
+                            </dl>
+                        </div>
+                        <div class="finding__ev">
+                            <img src="assets/detail-header-1366.png"
+                                alt="Cabecera con el bloque OFRECEMOS BUSCAMOS junto al botón CUÉNTANOS QUÉ BUSCAS."
+                                data-zoom="assets/detail-header-1366.png"
+                                data-cap="Dos mensajes en la misma cabecera" loading="lazy">
+                            <p class="ev-cap">H1 + header + CTA: <b>3 mensajes</b></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DATOS ================= -->
+        <section class="section" id="datos">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="kicker">05 — Datos</p>
+                        <h2>Los números detrás</h2>
+                    </div>
+                    <p class="sec-note">Contraste calculado con la fórmula WCAG 2.1 sobre colores compuestos.</p>
+                </div>
+
+                <div class="datagrid">
+                    <div class="datacard">
+                        <h3>Contraste <span>AA = 4,5:1</span></h3>
+                        <table class="dt">
+                            <thead>
+                                <tr>
+                                    <th>Elemento</th>
+                                    <th>Muestra</th>
+                                    <th>Ratio</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>H1 sobre verde</td>
+                                    <td><span class="swatch" style="background:#fff"></span><span class="swatch"
+                                            style="background:#173026"></span></td>
+                                    <td><span class="ratio" style="--w:100%;--c:#3E6B4F"><i></i>14,12</span></td>
+                                </tr>
+                                <tr>
+                                    <td>H2 sobre crema</td>
+                                    <td><span class="swatch" style="background:#000"></span><span class="swatch"
+                                            style="background:#F9F8F5"></span></td>
+                                    <td><span class="ratio" style="--w:100%;--c:#3E6B4F"><i></i>19,77</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Cuerpo 15 px</td>
+                                    <td><span class="swatch" style="background:#596961"></span><span class="swatch"
+                                            style="background:#F9F8F5"></span></td>
+                                    <td><span class="ratio" style="--w:72%;--c:#3E6B4F"><i></i>5,47</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Dorado sobre verde</td>
+                                    <td><span class="swatch" style="background:#C69739"></span><span class="swatch"
+                                            style="background:#173026"></span></td>
+                                    <td><span class="ratio" style="--w:70%;--c:#3E6B4F"><i></i>5,30</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Botón dorado</td>
+                                    <td><span class="swatch" style="background:#142920"></span><span class="swatch"
+                                            style="background:#C69739"></span></td>
+                                    <td><span class="ratio" style="--w:76%;--c:#3E6B4F"><i></i>5,77</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Aviso legal 12 px</td>
+                                    <td><span class="swatch" style="background:#8B9A90"></span><span class="swatch"
+                                            style="background:#173026"></span></td>
+                                    <td><span class="ratio" style="--w:54%;--c:#A83A22"><i></i>4,09</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="datacard">
+                        <h3>Escala tipográfica <span>medida</span></h3>
+                        <table class="dt">
+                            <thead>
+                                <tr>
+                                    <th>Rol</th>
+                                    <th>Desktop</th>
+                                    <th>Móvil</th>
+                                    <th>Ratio</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>H1</td>
+                                    <td class="mono">96 / 96</td>
+                                    <td class="mono">48 / 45,6</td>
+                                    <td class="fail">1,00 / 0,95</td>
+                                </tr>
+                                <tr>
+                                    <td>H2</td>
+                                    <td class="mono">60 / 60</td>
+                                    <td class="mono">36 / 36</td>
+                                    <td class="fail">1,00</td>
+                                </tr>
+                                <tr>
+                                    <td>H3</td>
+                                    <td class="mono">48 / 48</td>
+                                    <td class="mono">30 / 30</td>
+                                    <td class="fail">1,00</td>
+                                </tr>
+                                <tr>
+                                    <td>Lead</td>
+                                    <td class="mono">18 / 27</td>
+                                    <td class="mono">18 / 27</td>
+                                    <td class="pass">1,50</td>
+                                </tr>
+                                <tr>
+                                    <td>Cuerpo</td>
+                                    <td class="mono">15 / 24,4</td>
+                                    <td class="mono">15 / 24,4</td>
+                                    <td class="pass">1,63</td>
+                                </tr>
+                                <tr>
+                                    <td>Etiqueta</td>
+                                    <td class="mono">12 / 16</td>
+                                    <td class="mono">12 / 16</td>
+                                    <td class="pass">1,33</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="datacard">
+                        <h3>Objetivos táctiles <span>mín. 44 px</span></h3>
+                        <table class="dt">
+                            <thead>
+                                <tr>
+                                    <th>Elemento</th>
+                                    <th>Alto</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Enlace de navegación</td>
+                                    <td class="mono">20 px</td>
+                                    <td class="fail">Insuficiente</td>
+                                </tr>
+                                <tr>
+                                    <td>Enlace de pie</td>
+                                    <td class="mono">17 px</td>
+                                    <td class="fail">Insuficiente</td>
+                                </tr>
+                                <tr>
+                                    <td>CTA hero móvil</td>
+                                    <td class="mono">20 px*</td>
+                                    <td class="fail">Insuficiente</td>
+                                </tr>
+                                <tr>
+                                    <td>Botón de menú</td>
+                                    <td class="mono">44 px</td>
+                                    <td class="pass">Correcto</td>
+                                </tr>
+                                <tr>
+                                    <td>CTA dorado</td>
+                                    <td class="mono">52 px</td>
+                                    <td class="pass">Correcto</td>
+                                </tr>
+                                <tr>
+                                    <td>Bloque de marca</td>
+                                    <td class="mono">96 px</td>
+                                    <td class="pass">Correcto</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="font:400 11px/1.5 var(--mono);color:var(--muted);margin-top:10px">* medido en el
+                            enlace interno del CTA, no en la caja del botón.</p>
+                    </div>
+
+                    <div class="datacard">
+                        <h3>Entrega y peso <span>1 vista</span></h3>
+                        <table class="dt">
+                            <thead>
+                                <tr>
+                                    <th>Métrica</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Peticiones</td>
+                                    <td class="mono">33</td>
+                                </tr>
+                                <tr>
+                                    <td>Peso transferido</td>
+                                    <td class="mono">1,58 MB</td>
+                                </tr>
+                                <tr>
+                                    <td>Peticiones fallidas</td>
+                                    <td class="mono">0</td>
+                                </tr>
+                                <tr>
+                                    <td>Dominios externos</td>
+                                    <td class="mono">4</td>
+                                </tr>
+                                <tr>
+                                    <td>Fuentes</td>
+                                    <td class="mono">2 familias · 5 pesos</td>
+                                </tr>
+                                <tr>
+                                    <td>Imágenes</td>
+                                    <td class="mono">8 · 0 sin alt</td>
+                                </tr>
+                                <tr>
+                                    <td>Errores de consola</td>
+                                    <td class="mono">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LO QUE FUNCIONA ================= -->
+        <section class="section" id="bien">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="kicker">06 — Lo que ya funciona</p>
+                        <h2>No todo es deuda</h2>
+                    </div>
+                    <p class="sec-note">Lo que hay que proteger mientras se arregla el resto.</p>
+                </div>
+
+                <div class="good">
+                    <div>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Un sistema cromático con disciplina</h3>
+                            <p>Crema, verde profundo y dorado. El dorado se reserva para acentos y CTA: no se
+                                desperdicia. Es una paleta reconocible y difícil de imitar sin criterio.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Fotografía que cuenta el territorio</h3>
+                            <p>Industria, dehesa, presa, solar, patrimonio. Las imágenes no decoran: argumentan. Es el
+                                activo más valioso de la marca.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Jerarquía tipográfica clara</h3>
+                            <p>Barlow Condensed para display y Barlow para texto: dos voces, no cinco. Los números
+                                01–05 funcionan como sistema de navegación visual.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Base técnica sólida</h3>
+                            <p>Cero scroll horizontal en las cuatro resoluciones, cero imágenes sin <code>alt</code>,
+                                un solo H1, orden H1→H2→H3 correcto y cero peticiones fallidas.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Ritmo vertical consistente</h3>
+                            <p>Las secciones respiran con el mismo compás y las líneas de 1 px separan sin recargar.
+                                El bloque oscuro final cierra la narrativa con intención.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Peso contenido</h3>
+                            <p>1,58 MB y 33 peticiones para una home con ocho imágenes es razonable. No hay
+                                bibliotecas de animación ni vídeo de fondo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PLAN ================= -->
+        <section class="section" id="plan">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="kicker">07 — Plan</p>
+                        <h2>Qué haría, en qué orden</h2>
+                    </div>
+                    <p class="sec-note">Prioridad por impacto en conversión, no por facilidad.</p>
+                </div>
+
+                <div class="plan">
+                    <div class="phase">
+                        <div class="phase__head"><b>Esta semana</b><span>2–4 h</span></div>
+                        <ol>
+                            <li><b>Reparar los scrims del hero <span class="effort">30 min</span></b><span>Arreglar la
+                                    sintaxis del degradado y verificar con computedStyle.</span></li>
+                            <li><b>Un solo CTA <span class="effort">20 min</span></b><span>Eliminar el botón fantasma
+                                    y su duplicado en el DOM.</span></li>
+                            <li><b>Logo transparente <span class="effort">45 min</span></b><span>SVG o PNG sin fondo +
+                                    variante clara para el pie.</span></li>
+                            <li><b>CTA del header sin partirse <span class="effort">15 min</span></b><span>nowrap y
+                                    padding, o copy más corto.</span></li>
+                            <li><b>Aviso legal a 4,5:1 <span class="effort">10 min</span></b><span>Subir la opacidad
+                                    del blanco al 65 %.</span></li>
+                        </ol>
+                    </div>
+
+                    <div class="phase">
+                        <div class="phase__head"><b>Este mes</b><span>1–2 días</span></div>
+                        <ol>
+                            <li><b>Hero responsive de verdad <span class="effort">4 h</span></b><span>100svh con tope,
+                                    CTA dentro del primer viewport en móvil y portátil.</span></li>
+                            <li><b>Objetivos táctiles de 44 px <span class="effort">3 h</span></b><span>Navegación,
+                                    pie y CTAs, sin tocar el tamaño del texto.</span></li>
+                            <li><b>Menú móvil accesible <span class="effort">4 h</span></b><span>aria-expanded, foco,
+                                    Escape y bloqueo de scroll.</span></li>
+                            <li><b>Arte dirigido en imágenes <span class="effort">3 h</span></b><span>srcset hasta
+                                    2.400 px y una foto vertical pensada para móvil.</span></li>
+                            <li><b>Unificar el mensaje <span class="effort">1 h</span></b><span>Una sola fórmula en H1,
+                                    cabecera y CTAs.</span></li>
+                        </ol>
+                    </div>
+
+                    <div class="phase">
+                        <div class="phase__head"><b>Siguiente iteración</b><span>1 semana</span></div>
+                        <ol>
+                            <li><b>Sistema documentado <span class="effort">2 d</span></b><span>Tokens de color,
+                                    espaciado y tipografía fluida con clamp().</span></li>
+                            <li><b>Contenedor de 1.440 px <span class="effort">4 h</span></b><span>Para que el sitio
+                                    crezca en pantallas grandes sin estirarse.</span></li>
+                            <li><b>Fuentes self-hosted <span class="effort">3 h</span></b><span>Eliminar Google Fonts
+                                    como bloqueo de render.</span></li>
+                            <li><b>Medir conversión <span class="effort">1 d</span></b><span>Eventos en CTA, scroll
+                                    depth y origen de contacto.</span></li>
+                            <li><b>Revisión con lector de pantalla <span class="effort">1 d</span></b><span>Un recorrido
+                                    completo de la home y del flujo de contacto.</span></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ANEXO ================= -->
+        <section class="annex" id="anexo">
+            <div class="wrap">
+                <p class="kicker">08 — Anexo</p>
+                <h2>Ficha técnica de la captura</h2>
+                <p>Todo lo que aparece en este informe se midió en una sesión limpia, sin cookies ni sesión iniciada,
+                    el 22 de noviembre de 2026. Los archivos originales están en <code>assets/</code> junto a este
+                    HTML.</p>
+
+                <table>
+                    <caption class="visually-hidden" style="position:absolute;left:-9999px">Métricas por resolución
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th>Perfil</th>
+                            <th>Viewport</th>
+                            <th>Alto doc.</th>
+                            <th>Hero</th>
+                            <th>H1</th>
+                            <th>CTA (y)</th>
+                            <th>Targets &lt;44</th>
+                            <th>Peso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PC</td>
+                            <td class="mono">1920 × 1080</td>
+                            <td class="mono">5.551</td>
+                            <td class="mono">1.080</td>
+                            <td class="mono">96 / 96</td>
+                            <td class="mono">~1.000</td>
+                            <td class="mono">11</td>
+                            <td class="mono">1,58 MB</td>
+                        </tr>
+                        <tr>
+                            <td>Portátil</td>
+                            <td class="mono">1366 × 768</td>
+                            <td class="mono">5.429</td>
+                            <td class="mono">958</td>
+                            <td class="mono">96 / 96</td>
+                            <td class="mono">&gt; 768</td>
+                            <td class="mono">11</td>
+                            <td class="mono">1,58 MB</td>
+                        </tr>
+                        <tr>
+                            <td>Tablet</td>
+                            <td class="mono">768 × 1024</td>
+                            <td class="mono">5.081</td>
+                            <td class="mono">1.024</td>
+                            <td class="mono">72 / 72</td>
+                            <td class="mono">~890</td>
+                            <td class="mono">6</td>
+                            <td class="mono">1,58 MB</td>
+                        </tr>
+                        <tr>
+                            <td>Móvil</td>
+                            <td class="mono">390 × 844</td>
+                            <td class="mono">6.484</td>
+                            <td class="mono">918</td>
+                            <td class="mono">48 / 45,6</td>
+                            <td class="mono">797 / 865</td>
+                            <td class="mono">6</td>
+                            <td class="mono">1,58 MB</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="foot">
+                    <span>Informe generado con Edge headless + CDP · 24 capturas · 38 métricas · sin cambios en el
+                        sitio</span>
+                    <span>Este HTML también pasa su propio checklist: <a href="#top">volver arriba ↑</a></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Captura ampliada">
+        <div class="lb__bar">
+            <span class="lb__cap" id="lb-cap"></span>
+            <button class="lb__x" id="lb-x" type="button">Cerrar · Esc</button>
+        </div>
+        <div class="lb__wrap"><img id="lb-img" src="" alt=""></div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* ---------- Tabs ---------- */
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+            var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+            function activate(tab) {
+                tabs.forEach(function (t) {
+                    var on = t === tab;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                });
+                panels.forEach(function (p) {
+                    p.hidden = p.id !== tab.getAttribute('aria-controls');
+                });
+            }
+
+            tabs.forEach(function (tab, i) {
+                tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+                tab.addEventListener('click', function () { activate(tab); });
+                tab.addEventListener('keydown', function (e) {
+                    var k = e.key, next = null;
+                    if (k === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+                    if (k === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+                    if (k === 'Home') next = tabs[0];
+                    if (k === 'End') next = tabs[tabs.length - 1];
+                    if (next) { e.preventDefault(); activate(next); next.focus(); }
+                });
+            });
+
+            /* ---------- Lightbox ---------- */
+            var lb = document.getElementById('lb');
+            var lbImg = document.getElementById('lb-img');
+            var lbCap = document.getElementById('lb-cap');
+            var lbX = document.getElementById('lb-x');
+            var lastFocus = null;
+
+            function openLb(img) {
+                lastFocus = img;
+                lbImg.src = img.getAttribute('data-zoom') || img.src;
+                lbImg.alt = img.alt || '';
+                lbCap.textContent = img.getAttribute('data-cap') || img.alt || '';
+                lb.classList.add('on');
+                document.body.style.overflow = 'hidden';
+                lbX.focus();
+            }
+
+            function closeLb() {
+                lb.classList.remove('on');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+                if (lastFocus) lastFocus.focus();
+            }
+
+            document.querySelectorAll('img[data-zoom]').forEach(function (img) {
+                img.addEventListener('click', function () { openLb(img); });
+                img.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img); }
+                });
+                img.tabIndex = 0;
+                img.setAttribute('role', 'button');
+                img.setAttribute('aria-label', 'Ampliar: ' + (img.getAttribute('data-cap') || img.alt));
+            });
+
+            lbX.addEventListener('click', closeLb);
+            lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+            });
+
+            /* ---------- Progress bar ---------- */
+            var bar = document.getElementById('progress');
+            function onScroll() {
+                var h = document.documentElement;
+                var max = h.scrollHeight - h.clientHeight;
+                var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+                bar.style.width = p.toFixed(2) + '%';
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+    </script>
+</body>
+
+</html>
