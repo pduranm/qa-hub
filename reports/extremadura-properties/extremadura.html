@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Auditoría de diseño — Extremadura Properties · 4 resoluciones</title>
+    <title>Extremadura Properties · Mejoras</title>
     <meta name="description"
         content="Auditoría visual de extremaduraproperties.com en PC, portátil, tablet y móvil: 24 capturas, métricas medidas en navegador y 12 hallazgos priorizados." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,6 @@
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
         rel="stylesheet">
     <style>
-        /* ============================================================
-       TOKENS
-       ============================================================ */
         :root {
             --paper: #F4F1E8;
             --paper-2: #EDE9DD;
@@ -1777,8 +1774,10 @@
     <header class="topbar">
         <div class="topbar__in">
             <a class="mark" href="#top">
-                <span class="mark__sq" aria-hidden="true">QA</span>
-                <span class="mark__txt">Informe de diseño<span>Extremadura Properties</span></span>
+
+                <span class="mark__txt">
+                    <h1>Analysis Report & Insights</h1><span>Extremadura Properties</span>
+                </span>
             </a>
             <nav class="topnav" aria-label="Secciones del informe">
                 <a href="#resumen">Resumen</a>
@@ -1795,47 +1794,23 @@
     </header>
 
     <main id="main">
-        <!-- ================= HERO ================= -->
         <section class="hero" id="top">
             <div class="wrap">
                 <div class="hero__grid">
                     <div>
-                        <p class="kicker">Auditoría visual · 22 nov 2026</p>
+                        <p class="kicker">Mejoras visuales · 23 dic 2026</p>
                         <h1>
-                            <span class="thin">extremaduraproperties.com</span>
-                            Cuatro pantallas,<br>una sola verdad
+                            <span class="thin"><a href="https://www.extremaduraproperties.com/">extremaduraproperties.com</a></span>
+                            4 resoluciones<br> PC, Portátil, Tablet, Móvil
                         </h1>
                         <p class="hero__sub">
-                            Cómo se comporta el sitio en <strong>1920, 1366, 768 y 390 px</strong>: 24 capturas
-                            reales, 38 métricas medidas en el DOM y 12 hallazgos ordenados por lo que cuestan.
+                            En este informe se muestra cómo se comporta el sitio en <strong>1920, 1366, 768 y 390
+                                px</strong>: 24 capturas
+                            reales, 38 métricas medidas en el DOM (estructura web) y 12 hallazgos.
                         </p>
-
-                        <dl class="meta">
-                            <div>
-                                <dt>Sitio</dt>
-                                <dd>extremaduraproperties.com</dd>
-                            </div>
-                            <div>
-                                <dt>Stack</dt>
-                                <dd>Tailwind · React</dd>
-                            </div>
-                            <div>
-                                <dt>Resoluciones</dt>
-                                <dd>4 · 1920 → 390</dd>
-                            </div>
-                            <div>
-                                <dt>Capturas</dt>
-                                <dd>24 (fold · mid · full)</dd>
-                            </div>
-                            <div>
-                                <dt>Peso medido</dt>
-                                <dd>1,58 MB · 33 req.</dd>
-                            </div>
-                            <div>
-                                <dt>Cambios aplicados</dt>
-                                <dd>Ninguno (solo lectura)</dd>
-                            </div>
-                        </dl>
+                        <p>Las siglas CTA hacen referencia a 'Call to Action' que es el botón que te lleva a realizar una acción, en nuestro caso será el botón de <strong>Cuéntanos que buscas</strong></p>
+                        <br>
+                        <p>Este informe no está completo, sólo recoge los errores visuales a reparar por tu equipo, si quieres ver más errores, <b>hablamos</b>.</p>
                     </div>
 
                     <aside class="hero__aside">
@@ -1845,8 +1820,7 @@
                                     <p class="scorecard__label">Puntuación global</p>
                                     <p class="verdict">Buena base visual,<br>ejecución frágil</p>
                                 </div>
-                                <div class="donut" role="img"
-                                    aria-label="Puntuación global: 62 sobre 100">
+                                <div class="donut" role="img" aria-label="Puntuación global: 62 sobre 100">
                                     <svg width="116" height="116" viewBox="0 0 116 116" aria-hidden="true">
                                         <circle cx="58" cy="58" r="48" fill="none" stroke="rgba(244,241,232,.14)"
                                             stroke-width="6" />
@@ -1859,8 +1833,8 @@
 
                             <div class="bars">
                                 <div class="bar">
-                                    <span class="bar__name">Tipografía y jerarquía</span><span
-                                        class="bar__val">12 / 20</span>
+                                    <span class="bar__name">Tipografía y jerarquía</span><span class="bar__val">12 /
+                                        20</span>
                                     <span class="bar__track"><span class="bar__fill" style="width:60%"></span></span>
                                 </div>
                                 <div class="bar">
@@ -1878,7 +1852,8 @@
                                     <span class="bar__track"><span class="bar__fill" style="width:65%"></span></span>
                                 </div>
                                 <div class="bar">
-                                    <span class="bar__name">Rendimiento técnico</span><span class="bar__val">8 / 10</span>
+                                    <span class="bar__name">Rendimiento técnico</span><span class="bar__val">8 /
+                                        10</span>
                                     <span class="bar__track"><span class="bar__fill" style="width:80%"></span></span>
                                 </div>
                                 <div class="bar">
@@ -1889,191 +1864,89 @@
 
                             <p class="scorecard__foot">
                                 El sitio no está roto: está <em>a medio rematar</em>. Los tres fallos que más pesan
-                                son de una tarde de trabajo.
+                                son de una tarde de trabajo, ponte en contacto con tu webmaster o Agente digitalizador
+                                en caso de tenerlo y pásale este informe.
                             </p>
                         </div>
                     </aside>
                 </div>
             </div>
-
-            <div class="band" aria-hidden="true">
-                <div class="band__in">
-                    <span>1920 · 1366 · 768 · 390 px</span>
-                    <span>24 capturas</span>
-                    <span>0 scroll horizontal</span>
-                    <span>0 imágenes sin alt</span>
-                    <span>1,58 MB</span>
-                    <span>4 fallos P1</span>
-                </div>
-            </div>
         </section>
 
-        <!-- ================= RESUMEN ================= -->
         <section class="section" id="resumen">
             <div class="wrap">
                 <div class="sec-head">
                     <div>
                         <p class="kicker">01 — Resumen ejecutivo</p>
-                        <h2>La foto general</h2>
+                        <h2>PRIMERAS IMPRESIONES</h2>
                     </div>
-                    <p class="sec-note">Medido en navegador real, no estimado a ojo.</p>
+                    <p class="sec-note">Medido en navegador real.</p>
                 </div>
 
                 <div class="kpis">
                     <div class="kpi kpi--bad">
-                        <div class="kpi__n">2<small>/4</small></div>
+                        <div class="kpi__n">2/4</div>
                         <div class="kpi__l">Resoluciones con el CTA principal fuera de la primera pantalla</div>
                     </div>
                     <div class="kpi kpi--bad">
-                        <div class="kpi__n">2</div>
-                        <div class="kpi__l">CTAs idénticos en el hero, mismo destino, distinto estilo</div>
+                        <div class="kpi__n">Elementos</div>
+                        <div class="kpi__l">Tenemos botones repetidos Cuéntanos que buscas sobre la imagen hero</div>
                     </div>
                     <div class="kpi kpi--warn">
-                        <div class="kpi__n">0<small>px</small></div>
-                        <div class="kpi__l">De degradado oscuro renderizado bajo el titular (scrim roto)</div>
+                        <div class="kpi__n">Idiomas</div>
+                        <div class="kpi__l">Dependiendo de la selección de idioma, se ve de una forma u otra la web.</div>
                     </div>
-                    <div class="kpi kpi--good">
-                        <div class="kpi__n">0</div>
-                        <div class="kpi__l">Scroll horizontal, peticiones fallidas o imágenes sin alt</div>
+                    <div class="kpi kpi--warn">
+                        <div class="kpi__n">Alguna hay</div>
+                        <div class="kpi__l">Faltas ortográficas en textos y títulos.</div>
                     </div>
                 </div>
 
                 <div class="twocol">
                     <div>
                         <p class="lede">
-                            La dirección de arte funciona: fotografía editorial del territorio, una paleta
-                            crema–verde–dorado aplicada con disciplina y una tipografía condensada con carácter.
-                            <strong>El problema no es el gusto, es la ejecución en los bordes</strong>: el hero se
-                            desborda, el degradado que debía proteger el titular no se pinta y la marca se rompe
-                            en dos estados superpuestos.
+                            Elección de colores chapó. Pero imágenes creadas con inteligencia artificial no por favor.
+                            No podemos intentar vender seriedad y confianza y engañar desde primera hora con imágenes de una dehesa hechas por IA.
                         </p>
                         <p class="lede" style="margin-top:18px">
                             En un negocio de captación de inversores, eso no es estética: es fricción justo en el
-                            momento en que alguien decide si confiar.
+                            momento en que alguien decide si confiar o no.
                         </p>
                     </div>
 
                     <div class="quickfix">
-                        <h3>Arreglos de mayor impacto por hora invertida</h3>
+                        <h3>Arreglos que deben ser realizados cuanto antes</h3>
                         <ol>
-                            <li>Reparar los dos degradados del hero (la sintaxis de opacidad no compila).</li>
-                            <li>Quedarse con un solo CTA y subirlo dentro del primer viewport.</li>
-                            <li>Logo sin fondo blanco: PNG/SVG transparente en header y footer.</li>
-                            <li>Evitar que el CTA del header se parta en dos líneas a 1366 px.</li>
+                            <li>Imágenes reales, en Extremadura tenemos bancos de imágenes y fotógrafos muy buenos, vamos a darles trabajo.</li>
+                            <li>Quedarse con un solo CTA sobre la imagen principal. ¿Para qué queremos dos botones que hacen lo mismo, uno al lado del otro?</li>
+                            <li>Logotipo sin fondo blanco: formato PNG/SVG transparente en header y footer.</li>
+                            <li>Evitar que el CTA del header se parta en dos líneas a 1366 píxeles (resoluciones de portátil)</li>
                         </ol>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- ================= MÉTODO ================= -->
-        <section class="section" id="metodo">
-            <div class="wrap">
-                <div class="sec-head">
-                    <div>
-                        <p class="kicker">02 — Método</p>
-                        <h2>Cómo se ha medido</h2>
-                    </div>
-                    <p class="sec-note">Reproducible: mismos anchos, mismo navegador, mismos datos.</p>
-                </div>
-
-                <div class="meth">
-                    <div>
-                        <h3>Captura</h3>
-                        <p>Microsoft Edge en modo headless con emulación de dispositivo vía CDP
-                            (<code>Emulation.setDeviceMetricsOverride</code>). DPR 1, sin cookies, sin sesión.
-                            Para cada ancho: <em>fold</em> (primera pantalla), <em>mid</em> (contenido) y
-                            <em>full page</em>.</p>
-                    </div>
-                    <div>
-                        <h3>Medición</h3>
-                        <p>38 valores leídos del DOM en vivo: alturas de sección, tamaño y caja del H1,
-                            posición del CTA, desbordamientos, contrastes calculados con la fórmula WCAG,
-                            objetivos táctiles y estados de foco con teclado real.</p>
-                    </div>
-                    <div>
-                        <h3>Límites</h3>
-                        <p>No se ha modificado el sitio ni se han probado flujos internos
-                            (<code>/contacto</code>, formularios, CMS). Los tiempos de carga son orientativos:
-                            red local, sin caché previa entre viewports.</p>
-                    </div>
-                </div>
-
-                <table class="vptable">
-                    <caption>Resoluciones probadas</caption>
-                    <thead>
-                        <tr>
-                            <th>Perfil</th>
-                            <th class="num">Ancho × alto</th>
-                            <th class="num">Alto de página</th>
-                            <th class="num">H1</th>
-                            <th class="num">Hero</th>
-                            <th class="num">Scroll X</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><b>PC</b> · escritorio grande</td>
-                            <td class="num">1920 × 1080</td>
-                            <td class="num">5.551 px</td>
-                            <td class="num">96 / 96</td>
-                            <td class="num">1.080 px</td>
-                            <td class="num">0</td>
-                        </tr>
-                        <tr>
-                            <td><b>Portátil</b> · 13"</td>
-                            <td class="num">1366 × 768</td>
-                            <td class="num">5.429 px</td>
-                            <td class="num">96 / 96</td>
-                            <td class="num">958 px</td>
-                            <td class="num">0</td>
-                        </tr>
-                        <tr>
-                            <td><b>Tablet</b> · vertical</td>
-                            <td class="num">768 × 1024</td>
-                            <td class="num">5.081 px</td>
-                            <td class="num">72 / 72</td>
-                            <td class="num">1.024 px</td>
-                            <td class="num">0</td>
-                        </tr>
-                        <tr>
-                            <td><b>Móvil</b> · 390 px</td>
-                            <td class="num">390 × 844</td>
-                            <td class="num">6.484 px</td>
-                            <td class="num">48 / 45,6</td>
-                            <td class="num">918 px</td>
-                            <td class="num">0</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- ================= GALERÍA ================= -->
         <section class="section" id="galeria">
             <div class="wrap">
                 <div class="sec-head">
                     <div>
                         <p class="kicker">03 — Resoluciones</p>
-                        <h2>La misma web, cuatro cuerpos</h2>
+                        <h2>Tenemos problemas en la visualización de la web en diferentes dispositivos</h2>
                     </div>
-                    <p class="sec-note">Pulsa cualquier captura para verla a tamaño completo.</p>
+                    <p class="sec-note">4 resoluciones.</p>
                 </div>
 
                 <div class="tabs" role="tablist" aria-label="Resoluciones analizadas">
                     <button class="tab" role="tab" id="tab-pc" aria-controls="panel-pc" aria-selected="true">
                         PC <span class="tab__w">1920</span>
                     </button>
-                    <button class="tab" role="tab" id="tab-laptop" aria-controls="panel-laptop"
-                        aria-selected="false">
+                    <button class="tab" role="tab" id="tab-laptop" aria-controls="panel-laptop" aria-selected="false">
                         Portátil <span class="tab__w">1366</span>
                     </button>
-                    <button class="tab" role="tab" id="tab-tablet" aria-controls="panel-tablet"
-                        aria-selected="false">
+                    <button class="tab" role="tab" id="tab-tablet" aria-controls="panel-tablet" aria-selected="false">
                         Tablet <span class="tab__w">768</span>
                     </button>
-                    <button class="tab" role="tab" id="tab-mobile" aria-controls="panel-mobile"
-                        aria-selected="false">
+                    <button class="tab" role="tab" id="tab-mobile" aria-controls="panel-mobile" aria-selected="false">
                         Móvil <span class="tab__w">390</span>
                     </button>
                 </div>
@@ -2137,8 +2010,7 @@
                 </div>
 
                 <!-- PORTÁTIL -->
-                <div class="panel" role="tabpanel" id="panel-laptop" aria-labelledby="tab-laptop" tabindex="0"
-                    hidden>
+                <div class="panel" role="tabpanel" id="panel-laptop" aria-labelledby="tab-laptop" tabindex="0" hidden>
                     <div>
                         <figure class="shot">
                             <div class="frame">
@@ -2162,8 +2034,7 @@
                                 <span class="hint">↕ desplaza dentro del marco</span>
                             </div>
                             <div class="scrollframe">
-                                <img src="assets/shot-laptop-full.png"
-                                    alt="Página completa a 1366 píxeles de ancho."
+                                <img src="assets/shot-laptop-full.png" alt="Página completa a 1366 píxeles de ancho."
                                     data-zoom="assets/shot-laptop-full.png"
                                     data-cap="Portátil · 1366×768 · página completa (5.429 px)" loading="lazy">
                             </div>
@@ -2196,8 +2067,7 @@
                 </div>
 
                 <!-- TABLET -->
-                <div class="panel" role="tabpanel" id="panel-tablet" aria-labelledby="tab-tablet" tabindex="0"
-                    hidden>
+                <div class="panel" role="tabpanel" id="panel-tablet" aria-labelledby="tab-tablet" tabindex="0" hidden>
                     <div>
                         <figure class="shot">
                             <div class="frame">
@@ -2221,8 +2091,7 @@
                                 <span class="hint">↕ desplaza dentro del marco</span>
                             </div>
                             <div class="scrollframe">
-                                <img src="assets/shot-tablet-full.png"
-                                    alt="Página completa a 768 píxeles de ancho."
+                                <img src="assets/shot-tablet-full.png" alt="Página completa a 768 píxeles de ancho."
                                     data-zoom="assets/shot-tablet-full.png"
                                     data-cap="Tablet · 768×1024 · página completa (5.081 px)" loading="lazy">
                             </div>
@@ -2254,8 +2123,7 @@
                 </div>
 
                 <!-- MÓVIL -->
-                <div class="panel" role="tabpanel" id="panel-mobile" aria-labelledby="tab-mobile" tabindex="0"
-                    hidden>
+                <div class="panel" role="tabpanel" id="panel-mobile" aria-labelledby="tab-mobile" tabindex="0" hidden>
                     <div>
                         <figure class="shot">
                             <div class="frame frame--phone">
@@ -2377,8 +2245,8 @@
                         <div class="finding__ev">
                             <img src="assets/detail-cta-1366.png"
                                 alt="Detalle del hero con dos botones CUÉNTANOS QUÉ BUSCAS seguidos, uno dorado y otro transparente sobre la fotografía."
-                                data-zoom="assets/detail-cta-1366.png"
-                                data-cap="Dos CTAs consecutivos · mismo href" loading="lazy">
+                                data-zoom="assets/detail-cta-1366.png" data-cap="Dos CTAs consecutivos · mismo href"
+                                loading="lazy">
                             <p class="ev-cap">Mismo <b>href="/contacto"</b> · 282 px y 260 px de ancho</p>
                         </div>
                     </article>
@@ -2396,14 +2264,16 @@
                                 <code>bg-gradient-to-t from-[hsl(155_45%_5%)] via-[hsl(155_40%_8%)/0.85]</code>.
                                 Medido en el navegador, ambas devuelven <code>background-image: none</code>: la
                                 sintaxis de opacidad <code>/0.85</code> dentro de <code>hsl()</code> no genera el
-                                gradiente en esta versión.</p>
+                                gradiente en esta versión.
+                            </p>
                             <p>Consecuencia: el H1 blanco de 96 px se apoya directamente en cielo, agua y campo
                                 iluminados. Hay palabras que se leen y palabras que no, según la foto que caiga
                                 detrás.</p>
                             <dl class="fix">
                                 <dt>Arreglo</dt>
                                 <dd>Sacar la opacidad del corchete (<code>from-[hsl(155_45%_5%)]/85</code>) o escribir
-                                    el degradado en CSS plano. Verificar con <code>getComputedStyle().backgroundImage</code>.
+                                    el degradado en CSS plano. Verificar con
+                                    <code>getComputedStyle().backgroundImage</code>.
                                 </dd>
                             </dl>
                         </div>
@@ -2440,8 +2310,8 @@
                         <div class="finding__ev">
                             <img src="assets/crop-logo.png"
                                 alt="Ampliación de la cabecera: el logo aparece dentro de un rectángulo blanco opaco sobre el fondo crema."
-                                data-zoom="assets/crop-logo.png"
-                                data-cap="Logo con fondo blanco sobre cabecera crema" loading="lazy">
+                                data-zoom="assets/crop-logo.png" data-cap="Logo con fondo blanco sobre cabecera crema"
+                                loading="lazy">
                             <p class="ev-cap">PNG con <b>fondo #FFFFFF</b> · header #F9F8F5</p>
                         </div>
                     </article>
@@ -2466,8 +2336,8 @@
                         <div class="finding__ev">
                             <img src="assets/crop-cta-wrapped.png"
                                 alt="Ampliación del botón dorado de la cabecera: CUÉNTANOS QUÉ en una línea y BUSCAS en la siguiente."
-                                data-zoom="assets/crop-cta-wrapped.png"
-                                data-cap="235 × 38 px · 12 px · 2 líneas" loading="lazy">
+                                data-zoom="assets/crop-cta-wrapped.png" data-cap="235 × 38 px · 12 px · 2 líneas"
+                                loading="lazy">
                             <p class="ev-cap">Alto útil del botón: <b>38 px</b></p>
                         </div>
                     </article>
@@ -2495,8 +2365,8 @@
                         <div class="finding__ev">
                             <img src="assets/shot-mobile-fold.png"
                                 alt="Titular en móvil a tres líneas con muy poco espacio entre líneas."
-                                data-zoom="assets/shot-mobile-fold.png"
-                                data-cap="390 px · 48/45,6 · ratio 0,95" loading="lazy">
+                                data-zoom="assets/shot-mobile-fold.png" data-cap="390 px · 48/45,6 · ratio 0,95"
+                                loading="lazy">
                             <p class="ev-cap">Ratio medido: <b>0,95</b></p>
                         </div>
                     </article>
@@ -2524,8 +2394,8 @@
                         <div class="finding__ev">
                             <img src="assets/crop-footer-links.png"
                                 alt="Pie de página ampliado: el logo sobre un rectángulo blanco y, a la derecha, los enlaces Inicio, Oportunidades, Extremadura, Expertos y Contacto."
-                                data-zoom="assets/crop-footer-links.png"
-                                data-cap="Enlaces de pie · 17 px de alto" loading="lazy">
+                                data-zoom="assets/crop-footer-links.png" data-cap="Enlaces de pie · 17 px de alto"
+                                loading="lazy">
                             <p class="ev-cap"><b>17 px</b> de alto · recomendado 44</p>
                         </div>
                     </article>
@@ -2555,8 +2425,8 @@
                         <div class="finding__ev finding__ev--tall">
                             <img src="assets/detail-menu-open-390.png"
                                 alt="Menú móvil desplegado: el logo se superpone al texto OFRECEMOS BUSCAMOS y los enlaces aparecen en lista."
-                                data-zoom="assets/detail-menu-open-390.png"
-                                data-cap="Menú abierto · 390 px" loading="lazy">
+                                data-zoom="assets/detail-menu-open-390.png" data-cap="Menú abierto · 390 px"
+                                loading="lazy">
                             <p class="ev-cap">Sin <b>aria-expanded</b> · Escape no cierra</p>
                         </div>
                     </article>
@@ -2583,8 +2453,8 @@
                         <div class="finding__ev">
                             <img src="assets/crop-footer-legal.png"
                                 alt="Ampliación del pie: el texto Protección de datos conforme al RGPD en gris verdoso sobre verde oscuro."
-                                data-zoom="assets/crop-footer-legal.png"
-                                data-cap="Aviso legal · 12 px · 4,09:1" loading="lazy">
+                                data-zoom="assets/crop-footer-legal.png" data-cap="Aviso legal · 12 px · 4,09:1"
+                                loading="lazy">
                             <p class="ev-cap">Umbral AA: <b>4,5:1</b> · medido 4,09</p>
                         </div>
                     </article>
@@ -2609,8 +2479,8 @@
                         <div class="finding__ev">
                             <img src="assets/shot-tablet-fold.png"
                                 alt="Collage en tablet con las fotos laterales cortadas a media imagen."
-                                data-zoom="assets/shot-tablet-fold.png"
-                                data-cap="Collage cortado en 768 px" loading="lazy">
+                                data-zoom="assets/shot-tablet-fold.png" data-cap="Collage cortado en 768 px"
+                                loading="lazy">
                             <p class="ev-cap">1.600 px de origen → <b>1.905 px</b> en pantalla</p>
                         </div>
                     </article>
@@ -2653,18 +2523,20 @@
                                 Sobre el verde <code>#173026</code> del bloque final, un contorno negro de 1 px es
                                 prácticamente invisible.</p>
                             <p>En la misma pasada: no hay enlace «saltar al contenido», 10 SVG decorativos sin
-                                <code>aria-hidden</code> y ninguna regla de <code>prefers-reduced-motion</code>.</p>
+                                <code>aria-hidden</code> y ninguna regla de <code>prefers-reduced-motion</code>.
+                            </p>
                             <dl class="fix">
                                 <dt>Arreglo</dt>
                                 <dd><code>:focus-visible</code> con anillo dorado de 2 px y offset; skip link;
-                                    <code>aria-hidden="true"</code> en iconos decorativos.</dd>
+                                    <code>aria-hidden="true"</code> en iconos decorativos.
+                                </dd>
                             </dl>
                         </div>
                         <div class="finding__ev">
                             <img src="assets/detail-footer-1366.png"
                                 alt="Bloque oscuro del pie, donde un contorno de foco negro pasaría desapercibido."
-                                data-zoom="assets/detail-footer-1366.png"
-                                data-cap="Foco sobre verde #173026" loading="lazy">
+                                data-zoom="assets/detail-footer-1366.png" data-cap="Foco sobre verde #173026"
+                                loading="lazy">
                             <p class="ev-cap"><b>1 px</b> negro sobre verde oscuro</p>
                         </div>
                     </article>
@@ -2691,24 +2563,22 @@
                         <div class="finding__ev">
                             <img src="assets/detail-header-1366.png"
                                 alt="Cabecera con el bloque OFRECEMOS BUSCAMOS junto al botón CUÉNTANOS QUÉ BUSCAS."
-                                data-zoom="assets/detail-header-1366.png"
-                                data-cap="Dos mensajes en la misma cabecera" loading="lazy">
+                                data-zoom="assets/detail-header-1366.png" data-cap="Dos mensajes en la misma cabecera"
+                                loading="lazy">
                             <p class="ev-cap">H1 + header + CTA: <b>3 mensajes</b></p>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
-
-        <!-- ================= DATOS ================= -->
         <section class="section" id="datos">
             <div class="wrap">
                 <div class="sec-head">
                     <div>
                         <p class="kicker">05 — Datos</p>
-                        <h2>Los números detrás</h2>
+                        <h2>WCAG 2.1 Control de accesibilidad.</h2>
                     </div>
-                    <p class="sec-note">Contraste calculado con la fórmula WCAG 2.1 sobre colores compuestos.</p>
+                    <p class="sec-note">Esta parte del informe es técnica, para pasar a tu desarrollador o persona responsable del sitio.</p>
                 </div>
 
                 <div class="datagrid">
@@ -2907,13 +2777,12 @@
             </div>
         </section>
 
-        <!-- ================= LO QUE FUNCIONA ================= -->
         <section class="section" id="bien">
             <div class="wrap">
                 <div class="sec-head">
                     <div>
                         <p class="kicker">06 — Lo que ya funciona</p>
-                        <h2>No todo es deuda</h2>
+                        <h2>No todo es malo</h2>
                     </div>
                     <p class="sec-note">Lo que hay que proteger mientras se arregla el resto.</p>
                 </div>
@@ -2923,8 +2792,8 @@
                         <span class="tick" aria-hidden="true">✓</span>
                         <div>
                             <h3>Un sistema cromático con disciplina</h3>
-                            <p>Crema, verde profundo y dorado. El dorado se reserva para acentos y CTA: no se
-                                desperdicia. Es una paleta reconocible y difícil de imitar sin criterio.</p>
+                            <p>Buena elección en cuanto a la gama de colores, tiene una gama cromática parecida a la
+                                bandera extremña, incluyendo el naranja tierra que queda muy bien</p>
                         </div>
                     </div>
                     <div>
@@ -2932,15 +2801,14 @@
                         <div>
                             <h3>Fotografía que cuenta el territorio</h3>
                             <p>Industria, dehesa, presa, solar, patrimonio. Las imágenes no decoran: argumentan. Es el
-                                activo más valioso de la marca.</p>
+                                activo más valioso de la marca, por eso no puede ser creadas con IA.</p>
                         </div>
                     </div>
                     <div>
                         <span class="tick" aria-hidden="true">✓</span>
                         <div>
                             <h3>Jerarquía tipográfica clara</h3>
-                            <p>Barlow Condensed para display y Barlow para texto: dos voces, no cinco. Los números
-                                01–05 funcionan como sistema de navegación visual.</p>
+                            <p>Fuente bien escogida para este mensaje, seriedad y directo al grano.</p>
                         </div>
                     </div>
                     <div>
@@ -2963,8 +2831,9 @@
                         <span class="tick" aria-hidden="true">✓</span>
                         <div>
                             <h3>Peso contenido</h3>
-                            <p>1,58 MB y 33 peticiones para una home con ocho imágenes es razonable. No hay
-                                bibliotecas de animación ni vídeo de fondo.</p>
+                            <p>1,58 MB y 33 peticiones para una home con ocho imágenes es razonable. Me parece correcto,
+                                poner un vídeo puede jugar en tu contra si tienes un hosting que no lo soporta o carga
+                                rápidamente tienes otro problema más.</p>
                         </div>
                     </div>
                 </div>
@@ -3034,91 +2903,7 @@
             </div>
         </section>
 
-        <!-- ================= ANEXO ================= -->
-        <section class="annex" id="anexo">
-            <div class="wrap">
-                <p class="kicker">08 — Anexo</p>
-                <h2>Ficha técnica de la captura</h2>
-                <p>Todo lo que aparece en este informe se midió en una sesión limpia, sin cookies ni sesión iniciada,
-                    el 22 de noviembre de 2026. Los archivos originales están en <code>assets/</code> junto a este
-                    HTML.</p>
-
-                <table>
-                    <caption class="visually-hidden" style="position:absolute;left:-9999px">Métricas por resolución
-                    </caption>
-                    <thead>
-                        <tr>
-                            <th>Perfil</th>
-                            <th>Viewport</th>
-                            <th>Alto doc.</th>
-                            <th>Hero</th>
-                            <th>H1</th>
-                            <th>CTA (y)</th>
-                            <th>Targets &lt;44</th>
-                            <th>Peso</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>PC</td>
-                            <td class="mono">1920 × 1080</td>
-                            <td class="mono">5.551</td>
-                            <td class="mono">1.080</td>
-                            <td class="mono">96 / 96</td>
-                            <td class="mono">~1.000</td>
-                            <td class="mono">11</td>
-                            <td class="mono">1,58 MB</td>
-                        </tr>
-                        <tr>
-                            <td>Portátil</td>
-                            <td class="mono">1366 × 768</td>
-                            <td class="mono">5.429</td>
-                            <td class="mono">958</td>
-                            <td class="mono">96 / 96</td>
-                            <td class="mono">&gt; 768</td>
-                            <td class="mono">11</td>
-                            <td class="mono">1,58 MB</td>
-                        </tr>
-                        <tr>
-                            <td>Tablet</td>
-                            <td class="mono">768 × 1024</td>
-                            <td class="mono">5.081</td>
-                            <td class="mono">1.024</td>
-                            <td class="mono">72 / 72</td>
-                            <td class="mono">~890</td>
-                            <td class="mono">6</td>
-                            <td class="mono">1,58 MB</td>
-                        </tr>
-                        <tr>
-                            <td>Móvil</td>
-                            <td class="mono">390 × 844</td>
-                            <td class="mono">6.484</td>
-                            <td class="mono">918</td>
-                            <td class="mono">48 / 45,6</td>
-                            <td class="mono">797 / 865</td>
-                            <td class="mono">6</td>
-                            <td class="mono">1,58 MB</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="foot">
-                    <span>Informe generado con Edge headless + CDP · 24 capturas · 38 métricas · sin cambios en el
-                        sitio</span>
-                    <span>Este HTML también pasa su propio checklist: <a href="#top">volver arriba ↑</a></span>
-                </div>
-            </div>
-        </section>
     </main>
-
-    <!-- LIGHTBOX -->
-    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Captura ampliada">
-        <div class="lb__bar">
-            <span class="lb__cap" id="lb-cap"></span>
-            <button class="lb__x" id="lb-x" type="button">Cerrar · Esc</button>
-        </div>
-        <div class="lb__wrap"><img id="lb-img" src="" alt=""></div>
-    </div>
 
     <script>
         (function () {
